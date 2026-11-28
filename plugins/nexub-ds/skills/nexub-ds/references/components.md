@@ -1,6 +1,6 @@
 # Component index
 
-Nexub DS v12.6.0. Open `components/<slug>.md` for props, examples and accessibility notes.
+Nexub DS v12.7.0. Open `components/<slug>.md` for props, examples and accessibility notes.
 Never use a component marked deprecated.
 
 ## Components — Actions
@@ -227,6 +227,10 @@ Never use a component marked deprecated.
 ## Diagram
 
 - [Diagram Canvas](components/diagram-canvas.md) `@nexub/diagram`: Nodes and edges on a themed, keyboard-accessible canvas: workflows and mind maps, with automatic layout and a "Show as list" text alternative. From `@nexub/diagram`, on React Flow.
+
+## Generative UI — AI
+
+- [GenUI](components/genui.md) `@nexub/genui`: Renders the UI an agent returns as JSON (cards, tables, badges, alerts, buttons) with Nexub components, safely: validated before render, an allow-list of components and props, no HTML, actions by name. From `@nexub/genui`.
 
 ## Marketing
 

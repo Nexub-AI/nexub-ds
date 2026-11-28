@@ -1,5 +1,5 @@
 {
-  "version": "12.6.0",
+  "version": "12.7.0",
   "standard": "WCAG 2.2 Level AA",
   "method": {
     "automated": "axe-core rules tagged wcag2a, wcag2aa, wcag21a, wcag21aa and wcag22aa, run on every Storybook story in light and dark, and on open popups (menus, listboxes, dialogs), on every pull request; a new violation fails the build.",
@@ -844,6 +844,23 @@
       "keyboard": [],
       "screenReader": [
         "The drawing is hidden from assistive tech; a visually hidden table or caption carries every value."
+      ]
+    },
+    {
+      "slug": "genui",
+      "name": "GenUI",
+      "package": "@nexub/genui",
+      "automated": "pass",
+      "exceptions": [],
+      "keyboard": [
+        "Tab / Enter / Space: Buttons are ordinary Nexub buttons; GenUI adds no keyboard handling of its own."
+      ],
+      "screenReader": [
+        "While streaming the region is `aria-busy`; when it ends, one polite \"Answer ready\" replaces per-token chatter.",
+        "Labels the components need are required by the schema (Button `label`, Table column headers); a node without one is removed, never rendered unlabelled.",
+        "Card titles are headings, shifted by `headingLevel` and clamped to 1–6 so they fit the page’s outline.",
+        "Rendering and streaming never move focus.",
+        "Keyed nodes keep their identity while later siblings stream in, so nothing remounts or loses focus."
       ]
     },
     {

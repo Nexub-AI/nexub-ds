@@ -1,6 +1,6 @@
 {
   "name": "@nexub/icons",
-  "version": "12.6.0",
+  "version": "12.7.0",
   "description": "Icon components for Nexub Design System — tree-shakeable wrappers around Lucide icons with design-system size tokens, for React (web) and React Native (@nexub/icons/native).",
   "type": "module",
   "license": "MIT",
@@ -39,7 +39,7 @@
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "scripts": {
-    "build": "node scripts/gen-native.mjs && tsup",
+    "build": "node scripts/gen-native.mjs && tsup && node ../../scripts/minify-dist.mjs",
     "dev": "tsup --watch",
     "clean": "rm -rf dist",
     "typecheck": "tsc --noEmit",

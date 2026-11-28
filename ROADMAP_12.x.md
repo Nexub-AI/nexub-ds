@@ -4,7 +4,7 @@ Drafted 2026-11-22. Follows [ROADMAP_11.x.md](ROADMAP_11.x.md). 11 releases: thr
 
 **Why it starts at 11.7.** 11.6.0 (2026-11-22) closed the last of the 38 platform gaps and shipped `@nexub/diagram` and `@nexub/elements` at `alpha`. The 11.x plan is finished.
 
-**Shipped.** 11.7.0 (2026-11-24, on `latest`): the quiet release. Its 48-hour soak was removed by the owner the same day; each version now ships on its own once green. 11.8.0 (2026-11-24, on `latest`): native fields. 11.9.0 (2026-11-24, on `latest`): three more elements, the automated screen-reader pass, the opt-in layer file and RFC 12.0. 12.0.0 (2026-11-27, on `latest`): the clean break, RFC 12.0 accepted with changes on 2026-11-26. 12.1.0 (2026-11-27, on `latest`): performance (lean CSS, windowed option lists, React Compiler in CI, the INP gate). 12.2.0 (2026-11-27, on `latest`): the nexub-platform requests (chat, menus and charts). 12.3.0 (2026-11-28, on `latest`): motion presets and haptics, the illustration system, chart storytelling and the `@nexub/genui` RFC. 12.4.0 (2026-11-28, on `latest`): agent parts and streaming states; the `@nexub/genui` package waits for the RFC decision. 12.5.0 (2026-11-28, on `latest`): native screens (larger-screen layouts, templates, Kanban, EventCalendar and charts, the AI parts); the Expo 58.1 move follows in 12.6 or 12.7, once 58.1 is 7 days old. 12.6.0 (2026-11-28, on `latest`): token tiers, the brand builder, APCA beside WCAG 2 and the Figma variables export.
+**Shipped.** 11.7.0 (2026-11-24, on `latest`): the quiet release. Its 48-hour soak was removed by the owner the same day; each version now ships on its own once green. 11.8.0 (2026-11-24, on `latest`): native fields. 11.9.0 (2026-11-24, on `latest`): three more elements, the automated screen-reader pass, the opt-in layer file and RFC 12.0. 12.0.0 (2026-11-27, on `latest`): the clean break, RFC 12.0 accepted with changes on 2026-11-26. 12.1.0 (2026-11-27, on `latest`): performance (lean CSS, windowed option lists, React Compiler in CI, the INP gate). 12.2.0 (2026-11-27, on `latest`): the nexub-platform requests (chat, menus and charts). 12.3.0 (2026-11-28, on `latest`): motion presets and haptics, the illustration system, chart storytelling and the `@nexub/genui` RFC. 12.4.0 (2026-11-28, on `latest`): agent parts and streaming states; the `@nexub/genui` package waits for the RFC decision. 12.5.0 (2026-11-28, on `latest`): native screens (larger-screen layouts, templates, Kanban, EventCalendar and charts, the AI parts); the Expo 58.1 move follows in 12.6 or 12.7, once 58.1 is 7 days old. 12.6.0 (2026-11-28, on `latest`): token tiers, the brand builder, APCA beside WCAG 2 and the Figma variables export. 12.7.0 (2026-11-28, on `latest`): size cuts, the usage scorecard and the migration codemods. The Expo 58.1 move lands after 12.7, from 2026-12-03.
 
 **Direction.** 10.x made the library look better. 11.x closed the gaps the apps worked around. 12.x is about depth: fewer new parts, more of what exists made stable, fast, native and measurable.
 
@@ -172,6 +172,15 @@ The creative layer: what makes a Nexub app recognisable without slowing anyone d
 - **Codemods** for the top workarounds the scanner finds.
 - The scanner's results feed the 13.x plan.
 
+### 12.8 — Generative UI alpha and the size target
+
+Added by the owner on 2026-11-28, after 12.7, from the four decisions below (Decisions 6–9).
+
+- **`@nexub/genui` at `alpha`** (RFC #823, accepted with changes). v1 renders only components that show data: `Card`, `DescriptionList`, `Table`, `Badge`, `Alert` and `StreamingText`, plus `Button` with named actions. Forms and fields come in v1.1, after their own review. The XSS corpus is a required CI check from the first PR. Served by `@nexub/mcp`.
+- **Size target met by minifying, with named exemptions.** Published JavaScript is minified, with source maps. Each entry that still misses "10% below 11.6" gets an exemption in the repo naming the 12.x feature that grew it. No feature is removed to meet the number.
+- **Figma export marked beta** in the docs until a designer has imported the variables into a real Figma file.
+- The Expo 58.1 move follows from 2026-12-03 (once 58.1 is 7 days old), in 12.8 if 12.8 is still open, otherwise in 12.9.
+
 ## Release rules for every version
 
 - **Soak.** ~~A version stays on `staging` for at least 48 hours~~ *(decision 1, reversed by the owner on 2026-11-24)*: each version goes to `production` as soon as staging CI and Mobile are green with no open flake, one version per release. The flake rule stays.
@@ -216,3 +225,10 @@ Answered by the owner on 2026-11-22, accepting every suggestion:
 5. **Order.** As listed. Performance stays at 12.1, after the 12.0 layering decision. If the platform reports slow pages before then, a fix ships as a patch, not by reordering the plan.
 
 The plan as a whole was approved on 2026-11-22. 11.7 starts next.
+
+Answered by the owner on 2026-11-28, after 12.7, accepting every suggestion:
+
+6. **Generative UI.** RFC #823 accepted with changes: a display-only v1 catalog, with forms in v1.1, and the XSS corpus as a required check. Ships at `alpha` in 12.8.
+7. **The 10% size target.** Met by minifying the published code, with source maps. Entries that still miss it get a documented exemption naming the feature that grew them. No features are removed for it.
+8. **Figma CI check** ("Figma variables up to date", added in #844). Approved as a required check.
+9. **Designer import test.** One designer imports the variables into a blank Figma file and checks that aliases resolve, light and dark switch, and the product modes appear. Until then the Figma page says beta.
