@@ -1,5 +1,12 @@
 # @nexub/themes
 
+## 12.8.0
+
+### Patch Changes
+
+- Updated dependencies [eb4c186]
+  - @nexub/tokens@12.8.0
+
 ## 12.7.0
 
 ### Minor Changes
