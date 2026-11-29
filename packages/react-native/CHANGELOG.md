@@ -1,5 +1,15 @@
 # @nexub/react-native
 
+## 12.8.0
+
+### Patch Changes
+
+- Updated dependencies [ed2153b]
+- Updated dependencies [eb4c186]
+  - @nexub/core@12.8.0
+  - @nexub/icons@12.8.0
+  - @nexub/tokens@12.8.0
+
 ## 12.7.0
 
 ### Minor Changes
