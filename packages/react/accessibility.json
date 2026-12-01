@@ -1921,6 +1921,21 @@
       "screenReader": []
     },
     {
+      "slug": "world-map",
+      "name": "World Map",
+      "package": "@nexub/react",
+      "automated": "pass",
+      "exceptions": [],
+      "keyboard": [
+        "Tab: Moves between the points, largest value first.",
+        "Enter / Space: Calls `onSelect` with the country.",
+        "Escape: Hides the tooltip."
+      ],
+      "screenReader": [
+        "A visually hidden table, captioned with the map’s name, lists every country and its value, largest first."
+      ]
+    },
+    {
       "slug": "activity-feed",
       "name": "ActivityFeed",
       "package": "@nexub/patterns",

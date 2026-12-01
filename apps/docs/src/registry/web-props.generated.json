@@ -10182,6 +10182,37 @@
           "description": "Share of the limit that turns the bar to the warning tone."
         }
       ]
+    },
+    "WorldMap": {
+      "file": "components/WorldMap/WorldMap.tsx",
+      "props": [
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "required": false,
+          "default": "'World map' (messages.worldMap)",
+          "description": "The map's accessible name and the hidden table's caption."
+        },
+        {
+          "name": "formatValue",
+          "type": "((value: number) => string)",
+          "required": false,
+          "default": "Intl.NumberFormat in the provider's locale",
+          "description": "Formats `value` when a point has no `label`."
+        },
+        {
+          "name": "onSelect",
+          "type": "((country: string) => void)",
+          "required": false,
+          "description": "Called with a point's `country` (as given) on click, Enter or Space. Makes each point a button."
+        },
+        {
+          "name": "points",
+          "type": "WorldMapPoint[]",
+          "required": true,
+          "description": ""
+        }
+      ]
     }
   },
   "@nexub/patterns": {
