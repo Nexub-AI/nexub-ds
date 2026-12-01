@@ -132,6 +132,8 @@ const OPEN: { id: string; trigger?: string; press?: string }[] = [
   { id: 'ai-messagebubble--card-overflow', trigger: 'button[aria-haspopup=menu]' },
   // 12.2: RadioItem indicator="end" (icon at the start, tick at the inline end).
   { id: 'navigation-dropdownmenu--theme-menu', trigger: 'button' },
+  // 12.9: a row menu in a table's scroll box, portalled by default (story renders it open).
+  { id: 'navigation-dropdownmenu--in-scrolling-table' },
 ];
 const POPUP = '[role=listbox],[role=menu],[role=dialog],[role=alertdialog],[role=grid]:not(table)';
 
@@ -414,6 +416,32 @@ test('a11y 12.2 theme menu: radio items keep role, name and checked state with i
   await trigger.focus();
   await page.keyboard.press('Enter');
   await expect(page.getByRole('menuitemradio', { name: 'Light' })).toHaveAttribute('aria-checked', 'true');
+});
+
+// 12.9: DropdownMenu.Content portals by default. A row menu in a table's scroll box sits outside
+// the scroll region, is not clipped by it, and keyboard use still runs through the trigger.
+test('a11y 12.9 row menu in a scrolling table: portalled, unclipped, keyboard intact', async ({ page }) => {
+  await page.goto('/iframe.html?id=navigation-dropdownmenu--in-scrolling-table&viewMode=story&globals=theme:light;brand:none');
+  await page.waitForFunction(() => document.body.classList.contains('sb-show-main'));
+  const menu = page.getByRole('menu');
+  await expect(menu).toBeVisible();
+  const inRoot = await menu.evaluate((el) => !!el.closest('#storybook-root'));
+  expect(inRoot).toBe(false);
+  // Every item is the topmost element at its centre: nothing (the scroll box, the rows) covers it.
+  for (const item of await menu.getByRole('menuitem').all()) {
+    const top = await item.evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      return !!hit && el.contains(hit);
+    });
+    expect(top).toBe(true);
+  }
+  await page.keyboard.press('Escape');
+  await expect(menu).toHaveCount(0);
+  const trigger = page.getByRole('button', { name: 'Actions for Alan Turing' });
+  await trigger.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('menuitem', { name: 'Edit' })).toBeFocused();
 });
 
 test('a11y 12.2 collapsible sidebar group: a named toggle with aria-expanded hides its items', async ({ page }) => {

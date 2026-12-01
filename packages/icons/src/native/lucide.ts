@@ -78,6 +78,7 @@ import {
   LucideUnlock,
   LucideShield,
   LucideShieldCheck,
+  LucideFingerprint,
   LucideMail,
   LucidePhone,
   LucideMessageSquare,
@@ -225,6 +226,7 @@ export const Lock            = /* @__PURE__ */ createIcon(LucideLock,           
 export const Unlock          = /* @__PURE__ */ createIcon(LucideUnlock,          'Unlock');
 export const Shield          = /* @__PURE__ */ createIcon(LucideShield,          'Shield');
 export const ShieldCheck     = /* @__PURE__ */ createIcon(LucideShieldCheck,     'ShieldCheck');
+export const Fingerprint     = /* @__PURE__ */ createIcon(LucideFingerprint,     'Fingerprint');
 
 // Communication
 export const Mail            = /* @__PURE__ */ createIcon(LucideMail,            'Mail');
