@@ -40,6 +40,6 @@
     "postcss": "^8.5.33",
     "tailwindcss": "^4.3.5",
     "typescript": "~6.0.3",
-    "wrangler": "4.164.0"
+    "wrangler": "4.167.0"
   }
 }
