@@ -42,7 +42,7 @@ export function PageIntro({
   );
 }
 
-export function Eyebrow({ children }: { children: React.ReactNode }) {
+function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
     <Text size="label" weight="semibold" className="uppercase tracking-wider !text-primary">
       {children}

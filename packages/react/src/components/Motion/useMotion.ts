@@ -34,7 +34,7 @@ export function usePrefersReducedMotion(): boolean {
   return useMediaQuery('(prefers-reduced-motion: reduce)');
 }
 
-export type TransitionPhase = 'exited' | 'entering' | 'entered' | 'exiting';
+type TransitionPhase = 'exited' | 'entering' | 'entered' | 'exiting';
 
 export interface UseMotionReturn {
   phase: TransitionPhase;

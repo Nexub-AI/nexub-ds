@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { currencySymbol, formatForDisplay, formatForEditing, fractionDigits, parseMoney } from './money.js';
+import { currencySymbol, formatForDisplay, formatForEditing, fractionDigits, moneyFormatter, parseMoney } from './money.js';
 
 describe('parseMoney', () => {
   it.each([
@@ -15,6 +15,44 @@ describe('parseMoney', () => {
     ['0', 'USD', 'en-US', 0],
   ])('%s (%s, %s) → %s', (text, currency, locale, expected) => {
     expect(parseMoney(text, currency, locale)).toBe(expected);
+  });
+
+  // #634: Arabic narrow symbols contain "." and de-AT groups currency with "." but plain numbers with a space.
+  it.each([
+    ['12.50 ر.س.', 'SAR', 'ar-SA', 12.5],
+    ['١٢٫٥٠ ر.س.', 'SAR', 'ar-SA', 12.5],
+    ['1,234.50 د.إ.\u200f', 'AED', 'ar-AE', 1234.5],
+    ['د.إ. 12.5', 'AED', 'ar-AE', 12.5],
+    ['12.5 د.إ', 'AED', 'ar-AE', 12.5], // symbol typed without its last dot
+    ['١٢٫٥٠٠ د.ك.', 'KWD', 'ar-EG', 12.5],
+    ['1.234,50', 'EUR', 'de-AT', 1234.5],
+    ['€ 1.234,50', 'EUR', 'de-AT', 1234.5],
+    ['1.234', 'EUR', 'de-AT', 1234],
+    ['1.234', 'JPY', 'de-AT', 1234],
+    ['1\u00a0234,50', 'EUR', 'de-AT', 1234.5],
+    ['1 234,5', 'EUR', 'de-AT', 1234.5],
+    ["1'234.50", 'CHF', 'de-CH', 1234.5],
+    ['1’234.50', 'CHF', 'de-CH', 1234.5],
+    ['CHF 1’234.50', 'CHF', 'de-CH', 1234.5],
+  ])('%s (%s, %s) → %s', (text, currency, locale, expected) => {
+    expect(parseMoney(text, currency, locale)).toBe(expected);
+  });
+
+  it.each([
+    ['SAR', 'ar-SA', 12.5],
+    ['AED', 'ar-AE', 1234.5],
+    ['KWD', 'ar-EG', 12.5],
+    ['KWD', 'ar-KW', -1234.567],
+    ['EUR', 'de-AT', 1234.5],
+    ['EUR', 'de-AT', -98765.43],
+    ['CHF', 'de-CH', 1234.5],
+    ['EUR', 'fr-FR', 1234.5],
+    ['EUR', 'de-DE', 1234.5],
+    ['USD', 'en-US', -1234.56],
+    ['INR', 'en-IN', 1234567.89],
+    ['JPY', 'ja-JP', 1234],
+  ])('reads back moneyFormatter output (%s, %s, %s)', (currency, locale, value) => {
+    expect(parseMoney(moneyFormatter(currency, locale).format(value), currency, locale)).toBe(value);
   });
 
   it.each(['', '   ', 'abc', '-', '1.2.3'])('rejects %j', (text) => {
