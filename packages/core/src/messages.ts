@@ -198,6 +198,9 @@ export interface NexubMessages {
   chartNotes: string;
   chartAnnotation: (label: string, at: string) => string;
   chartReferenceLine: (label: string, value: string) => string;
+  /** WorldMap (12.9): the map's name when no `ariaLabel` is given, and the first column of its hidden table. */
+  worldMap: string;
+  worldMapCountry: string;
   /** OTPInput `mode="backup"` (11.2). */
   backupCode: string;
   /** FileUpload per-file progress and cancel. */
@@ -644,6 +647,8 @@ export const defaultMessages: NexubMessages = {
   chartNotes: 'Chart notes',
   chartAnnotation: (label, at) => `${label}: ${at}`,
   chartReferenceLine: (label, value) => `${label}: ${value}`,
+  worldMap: 'World map',
+  worldMapCountry: 'Country',
   backupCode: 'Backup code',
   uploadProgress: (fileName, percent) => `${fileName}, ${percent}% uploaded`,
   cancelUpload: (fileName) => `Cancel upload of ${fileName}`,

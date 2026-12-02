@@ -177,3 +177,82 @@ describe('indicator (12.2)', () => {
     expect(await screen.findByRole('menuitemradio', { name: 'Light' })).toHaveAttribute('aria-checked', 'true');
   });
 });
+
+describe('portal (12.9)', () => {
+  function TableMenu({ portal, wrap, container }: { portal?: boolean; wrap?: boolean; container?: HTMLElement | null }) {
+    const content = (
+      <DropdownMenu.Content portal={portal} container={container}>
+        <DropdownMenu.Item>Edit row</DropdownMenu.Item>
+        <DropdownMenu.Sub>
+          <DropdownMenu.SubTrigger>Move to</DropdownMenu.SubTrigger>
+          <DropdownMenu.SubContent>
+            <DropdownMenu.Item>Archive folder</DropdownMenu.Item>
+          </DropdownMenu.SubContent>
+        </DropdownMenu.Sub>
+      </DropdownMenu.Content>
+    );
+    return (
+      <div data-testid="scroll-box" className="overflow-x-auto">
+        <DropdownMenu.Root>
+          <DropdownMenu.Trigger>Row actions</DropdownMenu.Trigger>
+          {wrap ? <DropdownMenu.Portal>{content}</DropdownMenu.Portal> : content}
+        </DropdownMenu.Root>
+      </div>
+    );
+  }
+
+  it('renders Content outside the trigger container by default', async () => {
+    render(<TableMenu />);
+    await userEvent.setup().click(screen.getByText('Row actions'));
+    const menu = await screen.findByRole('menu');
+    expect(screen.getByTestId('scroll-box')).not.toContainElement(menu);
+    expect(document.body).toContainElement(menu);
+  });
+
+  it('portal={false} renders Content in place, inside the trigger container', async () => {
+    render(<TableMenu portal={false} />);
+    await userEvent.setup().click(screen.getByText('Row actions'));
+    expect(screen.getByTestId('scroll-box')).toContainElement(await screen.findByRole('menu'));
+  });
+
+  it('inside DropdownMenu.Portal it portals once: one menu, outside the container, and it still closes', async () => {
+    const user = userEvent.setup();
+    render(<TableMenu wrap />);
+    await user.click(screen.getByText('Row actions'));
+    const menus = await screen.findAllByRole('menu');
+    expect(menus).toHaveLength(1);
+    expect(screen.getByTestId('scroll-box')).not.toContainElement(menus[0]!);
+    // One popper wrapper, straight in body: no second portal layer.
+    const wrappers = document.querySelectorAll('[data-radix-popper-content-wrapper]');
+    expect(wrappers).toHaveLength(1);
+    expect(wrappers[0]!.parentElement).toBe(document.body);
+    await user.keyboard('{Escape}');
+    await waitFor(() => expect(screen.queryByRole('menu')).not.toBeInTheDocument());
+  });
+
+  it('renders into `container` when given', async () => {
+    const host = document.createElement('div');
+    document.body.appendChild(host);
+    render(<TableMenu container={host} />);
+    await userEvent.setup().click(screen.getByText('Row actions'));
+    expect(host).toContainElement(await screen.findByRole('menu'));
+    host.remove();
+  });
+
+  it('a submenu opens from a portalled menu with the keyboard', async () => {
+    const user = userEvent.setup();
+    render(<TableMenu />);
+    await user.click(screen.getByText('Row actions'));
+    await screen.findByRole('menu');
+    await user.keyboard('{ArrowDown}{ArrowDown}{ArrowRight}');
+    const sub = await screen.findByRole('menuitem', { name: 'Archive folder' });
+    expect(screen.getByTestId('scroll-box')).not.toContainElement(sub);
+    expect(screen.getAllByRole('menu')).toHaveLength(2);
+  });
+
+  it('keeps the sheet marker when portalled', async () => {
+    render(<TableMenu />);
+    await userEvent.setup().click(screen.getByText('Row actions'));
+    expect(await screen.findByRole('menu')).toHaveAttribute('data-nx-sheet', 'auto');
+  });
+});

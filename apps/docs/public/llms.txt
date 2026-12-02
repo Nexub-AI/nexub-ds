@@ -2,7 +2,7 @@
 
 > Token-driven React design system for SaaS products: @nexub/react components, @nexub/patterns composites, @nexub/tokens, @nexub/themes, @nexub/icons. Calm Depth visual language with an optional Liquid Glass material layer.
 
-Version 12.7.0. Install: `npm install @nexub/react @nexub/patterns @nexub/themes @nexub/tokens @nexub/icons`. Full reference for LLMs: https://nexub-ds-docs.pages.dev/llms-full.txt
+Version 12.8.0. Install: `npm install @nexub/react @nexub/patterns @nexub/themes @nexub/tokens @nexub/icons`. Full reference for LLMs: https://nexub-ds-docs.pages.dev/llms-full.txt
 
 ## Docs
 
@@ -180,6 +180,7 @@ Version 12.7.0. Install: `npm install @nexub/react @nexub/patterns @nexub/themes
 - [Usage Bar](https://nexub-ds-docs.pages.dev/components/usage-bar.md): A compact used-of-limit bar with its label inline, for table cells and fact grids.
 - [Usage Tile](https://nexub-ds-docs.pages.dev/components/usage-tile.md): Used of limit: the value, the limit and a bar that warns near and at the limit.
 - [Visually Hidden](https://nexub-ds-docs.pages.dev/components/visually-hidden.md): Content for screen readers only: hidden on screen but still read out (Radix).
+- [World Map](https://nexub-ds-docs.pages.dev/components/world-map.md): A dotted world map with a dot per country, sized by value, such as where your tenants or customers are.
 
 ## Patterns
 

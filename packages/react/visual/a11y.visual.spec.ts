@@ -132,6 +132,8 @@ const OPEN: { id: string; trigger?: string; press?: string }[] = [
   { id: 'ai-messagebubble--card-overflow', trigger: 'button[aria-haspopup=menu]' },
   // 12.2: RadioItem indicator="end" (icon at the start, tick at the inline end).
   { id: 'navigation-dropdownmenu--theme-menu', trigger: 'button' },
+  // 12.9: a row menu in a table's scroll box, portalled by default (story renders it open).
+  { id: 'navigation-dropdownmenu--in-scrolling-table' },
 ];
 const POPUP = '[role=listbox],[role=menu],[role=dialog],[role=alertdialog],[role=grid]:not(table)';
 
@@ -416,6 +418,39 @@ test('a11y 12.2 theme menu: radio items keep role, name and checked state with i
   await expect(page.getByRole('menuitemradio', { name: 'Light' })).toHaveAttribute('aria-checked', 'true');
 });
 
+// 12.9: DropdownMenu.Content portals by default. A row menu in a table's scroll box sits outside
+// the scroll region, is not clipped by it, and keyboard use still runs through the trigger.
+test('a11y 12.9 row menu in a scrolling table: portalled, unclipped, keyboard intact', async ({ page }) => {
+  await page.goto('/iframe.html?id=navigation-dropdownmenu--in-scrolling-table&viewMode=story&globals=theme:light;brand:none');
+  await page.waitForFunction(() => document.body.classList.contains('sb-show-main'));
+  const menu = page.getByRole('menu');
+  await expect(menu).toBeVisible();
+  const inRoot = await menu.evaluate((el) => !!el.closest('#storybook-root'));
+  expect(inRoot).toBe(false);
+  // Let the open animation and positioning settle first: mid-animation an item's centre can sit
+  // somewhere else for a frame, which made this check flaky in CI.
+  await menu.evaluate((el) => Promise.all(el.getAnimations({ subtree: true }).map((a) => a.finished)));
+  // Every item is the topmost element at its centre: nothing (the scroll box, the rows) covers it.
+  // Polled so a late layout frame can't fail it; a menu that is really clipped never passes.
+  for (const item of await menu.getByRole('menuitem').all()) {
+    await expect
+      .poll(() =>
+        item.evaluate((el) => {
+          const r = el.getBoundingClientRect();
+          const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+          return !!hit && el.contains(hit);
+        }),
+      )
+      .toBe(true);
+  }
+  await page.keyboard.press('Escape');
+  await expect(menu).toHaveCount(0);
+  const trigger = page.getByRole('button', { name: 'Actions for Alan Turing' });
+  await trigger.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('menuitem', { name: 'Edit' })).toBeFocused();
+});
+
 test('a11y 12.2 collapsible sidebar group: a named toggle with aria-expanded hides its items', async ({ page }) => {
   await page.goto('/iframe.html?id=navigation-sidebar--collapsible-groups&viewMode=story&globals=theme:light;brand:none');
   await page.waitForFunction(() => document.body.classList.contains('sb-show-main'));
@@ -465,6 +500,26 @@ test('a11y 12.3 chart notes and change callout are text', async ({ page }) => {
   await page.waitForFunction(() => document.body.classList.contains('sb-show-main'));
   await expect(page.getByRole('figure', { name: 'Revenue' })).toHaveAccessibleDescription('Up 18% (+$1,800) since March');
   await expect(page.getByRole('figure', { name: 'Costs' })).toHaveAccessibleDescription('Down 6% (−$300) since January');
+});
+
+// 12.9: WorldMap. A named figure; each point a named button in the tab order (largest first) that
+// Enter selects; the tooltip is drawn but hidden from assistive tech; a captioned table lists all.
+test('a11y 12.9 WorldMap points are named buttons in the tab order, with a hidden table', async ({ page }) => {
+  await page.goto('/iframe.html?id=components-worldmap--selectable&viewMode=story&globals=theme:light;brand:none');
+  await page.waitForFunction(() => document.body.classList.contains('sb-show-main'));
+  const figure = page.getByRole('figure', { name: 'Tenants by country' });
+  await expect(figure.getByRole('button')).toHaveCount(9);
+  await page.keyboard.press('Tab');
+  const us = figure.getByRole('button', { name: 'United States: 128 tenants' });
+  await expect(us).toBeFocused();
+  await expect(figure.locator('[data-world-map-tooltip]')).toHaveAttribute('aria-hidden', 'true');
+  await expect(figure.locator('[data-world-map-tooltip]')).toHaveText('🇺🇸 United States · 128 tenants');
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Enter');
+  await expect(page.getByText('Showing tenants in GB')).toBeVisible();
+  const table = figure.getByRole('table', { name: 'Tenants by country' });
+  await expect(table.getByRole('row')).toHaveCount(10);
+  await expect(table.getByRole('row').nth(1)).toHaveText('United States128 tenants');
 });
 
 // 12.3: a spot illustration is decorative (out of the tree) unless titled, then one named image.
