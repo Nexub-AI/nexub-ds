@@ -174,6 +174,7 @@ import kpiTileEntry from './components/kpi-tile';
 import funnelEntry from './components/funnel';
 import heatmapEntry from './components/heatmap';
 import gaugeEntry from './components/gauge';
+import worldMapEntry from './components/world-map';
 import bentoGridEntry from './patterns/bento-grid';
 
 // ─── 1.7.0 ────────────────────────────────────────────────────────────────────
@@ -394,6 +395,7 @@ export const componentEntries: ComponentEntry[] = [
   funnelEntry,
   heatmapEntry,
   gaugeEntry,
+  worldMapEntry,
   cardEntry,
   mediaCardEntry,
   // Dividers

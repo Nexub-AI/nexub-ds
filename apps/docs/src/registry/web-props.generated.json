@@ -4137,6 +4137,53 @@
         "textValue"
       ]
     },
+    "DropdownMenuContent": {
+      "file": "components/DropdownMenu/DropdownMenu.tsx",
+      "props": [
+        {
+          "name": "container",
+          "type": "HTMLElement",
+          "required": false,
+          "default": "document.body",
+          "description": "12.9: the element the portal renders into (with `portal`)."
+        },
+        {
+          "name": "portal",
+          "type": "boolean",
+          "required": false,
+          "default": "true",
+          "description": "12.9: portals by default; was in place before 12.9. `true` renders the menu in a portal (at the end of `document.body`, or in `container`), so an `overflow` box around the trigger, such as a table's scroll area, no longer clips it. `false` renders it in place, next to the trigger (the old behaviour). Inside `DropdownMenu.Portal` it never portals twice. A portalled menu leaves a scoped theme wrapper (`data-theme` or `data-product` on a block) and takes the page's theme, like `Select`; pass `container` or `portal={false}` to keep the scope."
+        },
+        {
+          "name": "sheet",
+          "type": "false | true | 'auto'",
+          "required": false,
+          "default": "'auto' (pass `sheet={false}` to keep a popover on small screens)",
+          "description": "`true`: bottom sheet. `'auto'`: bottom sheet below the `md` breakpoint, a popover above."
+        }
+      ],
+      "inherited": [
+        "align",
+        "alignOffset",
+        "arrowPadding",
+        "asChild",
+        "avoidCollisions",
+        "collisionBoundary",
+        "collisionPadding",
+        "forceMount",
+        "hideWhenDetached",
+        "loop",
+        "onCloseAutoFocus",
+        "onEscapeKeyDown",
+        "onFocusOutside",
+        "onInteractOutside",
+        "onPointerDownOutside",
+        "side",
+        "sideOffset",
+        "sticky",
+        "updatePositionStrategy"
+      ]
+    },
     "DropdownMenuRadioItem": {
       "file": "components/DropdownMenu/DropdownMenu.tsx",
       "props": [
@@ -10180,6 +10227,37 @@
           "required": false,
           "default": "0.8",
           "description": "Share of the limit that turns the bar to the warning tone."
+        }
+      ]
+    },
+    "WorldMap": {
+      "file": "components/WorldMap/WorldMap.tsx",
+      "props": [
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "required": false,
+          "default": "'World map' (messages.worldMap)",
+          "description": "The map's accessible name and the hidden table's caption."
+        },
+        {
+          "name": "formatValue",
+          "type": "((value: number) => string)",
+          "required": false,
+          "default": "Intl.NumberFormat in the provider's locale",
+          "description": "Formats `value` when a point has no `label`."
+        },
+        {
+          "name": "onSelect",
+          "type": "((country: string) => void)",
+          "required": false,
+          "description": "Called with a point's `country` (as given) on click, Enter or Space. Makes each point a button."
+        },
+        {
+          "name": "points",
+          "type": "WorldMapPoint[]",
+          "required": true,
+          "description": ""
         }
       ]
     }

@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import * as React from 'react';
-import { Monitor, Moon, Sun } from '@nexub/icons';
+import { MoreHorizontal, Monitor, Moon, Sun } from '@nexub/icons';
+import { IconButton } from '../IconButton/index.js';
+import { Table } from '../Table/index.js';
 import { DropdownMenu } from './DropdownMenu.js';
 
 const meta: Meta = {
@@ -78,4 +80,48 @@ export const ThemeMenu: Story = {
       </DropdownMenu.Root>
     );
   },
+};
+
+/** 12.9: `Content` portals by default, so a row menu inside a table's horizontal scroll box
+ *  is drawn above the page instead of being clipped by the box and drawn over the rows.
+ *  Pass `portal={false}` for the old in-place rendering. */
+export const InScrollingTable: Story = {
+  render: () => (
+    <div className="max-w-sm">
+      <Table.Root scrollLabel="Members">
+        <Table.Header>
+          <Table.Row>
+            <Table.Head>Name</Table.Head>
+            <Table.Head>Email</Table.Head>
+            <Table.Head>Role</Table.Head>
+            <Table.Head><span className="sr-only">Actions</span></Table.Head>
+          </Table.Row>
+        </Table.Header>
+        <Table.Body>
+          {['Ada Lovelace', 'Alan Turing'].map((name, i) => (
+            <Table.Row key={name}>
+              <Table.Cell>{name}</Table.Cell>
+              <Table.Cell>{name.split(' ')[0]!.toLowerCase()}@example.com</Table.Cell>
+              <Table.Cell>Admin</Table.Cell>
+              <Table.Cell>
+                <DropdownMenu.Root defaultOpen={i === 1} modal={false}>
+                  <DropdownMenu.Trigger asChild>
+                    <IconButton label={`Actions for ${name}`} size="sm">
+                      <MoreHorizontal size="sm" />
+                    </IconButton>
+                  </DropdownMenu.Trigger>
+                  <DropdownMenu.Content align="end" sheet={false}>
+                    <DropdownMenu.Item>Edit</DropdownMenu.Item>
+                    <DropdownMenu.Item>Reset password</DropdownMenu.Item>
+                    <DropdownMenu.Separator />
+                    <DropdownMenu.Item>Remove</DropdownMenu.Item>
+                  </DropdownMenu.Content>
+                </DropdownMenu.Root>
+              </Table.Cell>
+            </Table.Row>
+          ))}
+        </Table.Body>
+      </Table.Root>
+    </div>
+  ),
 };

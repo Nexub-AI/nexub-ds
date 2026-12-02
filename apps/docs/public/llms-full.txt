@@ -411,6 +411,7 @@ Never use a component marked deprecated.
 - [Table](components/table.md) `@nexub/react`: Semantic HTML table with styled variants.
 - [Usage Bar](components/usage-bar.md) `@nexub/react`: A compact used-of-limit bar with its label inline, for table cells and fact grids.
 - [Usage Tile](components/usage-tile.md) `@nexub/react`: Used of limit: the value, the limit and a bar that warns near and at the limit.
+- [World Map](components/world-map.md) `@nexub/react`: A dotted world map with a dot per country, sized by value, such as where your tenants or customers are.
 
 ## Components — Disclosure
 
@@ -5592,7 +5593,10 @@ A menu of actions opened from a button, built on Radix.
 | --- | --- | --- | --- |
 | `DropdownMenu.Root` | `compound` |  | Holds the open state (`open`, `onOpenChange`, `defaultOpen`, `modal`). |
 | `DropdownMenu.Trigger` | `compound` |  | The button that opens the menu. Use `asChild` with a `Button` or `IconButton`. |
-| `DropdownMenu.Portal / Content` | `compound` |  | Renders the floating menu in a portal (`side`, `align`, `sideOffset` default 4). |
+| `DropdownMenu.Content` | `compound` |  | The floating menu (`side`, `align`, `sideOffset` default 4). Since 12.9 it renders in a portal by itself, so a table's scroll box or any `overflow` parent no longer clips it. |
+| `Content portal` | `boolean` | `true` | 12.9: portals by default; was in place before 12.9. `false` renders the menu in place next to the trigger (the old behaviour), for example to keep a scoped theme. |
+| `Content container` | `HTMLElement \| null` | `document.body` | 12.9: the element the portal renders into. Point it inside a `data-theme` or `data-product` wrapper to keep that theme on the menu. |
+| `DropdownMenu.Portal` | `compound` |  | Optional since 12.9. Wrapping `Content` in it still works and does not portal twice (its `container` and `forceMount` apply). |
 | `DropdownMenu.Item` | `compound` |  | An action (`onSelect`, `disabled`). |
 | `DropdownMenu.CheckboxItem / RadioGroup / RadioItem` | `compound` |  | Toggle and single-choice items (`checked`, `onCheckedChange`; `value`, `onValueChange`). |
 | `RadioItem / CheckboxItem indicator` | `'start' \| 'end'` | `'start'` | 12.2: where the selected mark sits. `end` draws a tick at the inline end and drops the leading slot, so a leading icon sits flush at the start (a Light / Dark / System theme menu). |
@@ -5611,16 +5615,14 @@ export default function Example() {
       <DropdownMenu.Trigger asChild>
         <IconButton variant="ghost" label="More actions"><MoreHorizontal size="sm" /></IconButton>
       </DropdownMenu.Trigger>
-      <DropdownMenu.Portal>
-        <DropdownMenu.Content align="end">
-          <DropdownMenu.Label>Project</DropdownMenu.Label>
-          <DropdownMenu.Item>Rename</DropdownMenu.Item>
-          <DropdownMenu.Item>Duplicate</DropdownMenu.Item>
-          <DropdownMenu.Item disabled>Transfer ownership</DropdownMenu.Item>
-          <DropdownMenu.Separator />
-          <DropdownMenu.Item>Archive</DropdownMenu.Item>
-        </DropdownMenu.Content>
-      </DropdownMenu.Portal>
+      <DropdownMenu.Content align="end">
+        <DropdownMenu.Label>Project</DropdownMenu.Label>
+        <DropdownMenu.Item>Rename</DropdownMenu.Item>
+        <DropdownMenu.Item>Duplicate</DropdownMenu.Item>
+        <DropdownMenu.Item disabled>Transfer ownership</DropdownMenu.Item>
+        <DropdownMenu.Separator />
+        <DropdownMenu.Item>Archive</DropdownMenu.Item>
+      </DropdownMenu.Content>
     </DropdownMenu.Root>
   );
 }
@@ -5640,20 +5642,18 @@ export default function Example() {
       <DropdownMenu.Trigger asChild>
         <Button variant="outlined">View options</Button>
       </DropdownMenu.Trigger>
-      <DropdownMenu.Portal>
-        <DropdownMenu.Content>
-          <DropdownMenu.CheckboxItem checked={showArchived} onCheckedChange={setShowArchived}>
-            Show archived
-          </DropdownMenu.CheckboxItem>
-          <DropdownMenu.Separator />
-          <DropdownMenu.Label>Sort by</DropdownMenu.Label>
-          <DropdownMenu.RadioGroup value={sort} onValueChange={setSort}>
-            <DropdownMenu.RadioItem value="updated">Last updated</DropdownMenu.RadioItem>
-            <DropdownMenu.RadioItem value="name">Name</DropdownMenu.RadioItem>
-            <DropdownMenu.RadioItem value="owner">Owner</DropdownMenu.RadioItem>
-          </DropdownMenu.RadioGroup>
-        </DropdownMenu.Content>
-      </DropdownMenu.Portal>
+      <DropdownMenu.Content>
+        <DropdownMenu.CheckboxItem checked={showArchived} onCheckedChange={setShowArchived}>
+          Show archived
+        </DropdownMenu.CheckboxItem>
+        <DropdownMenu.Separator />
+        <DropdownMenu.Label>Sort by</DropdownMenu.Label>
+        <DropdownMenu.RadioGroup value={sort} onValueChange={setSort}>
+          <DropdownMenu.RadioItem value="updated">Last updated</DropdownMenu.RadioItem>
+          <DropdownMenu.RadioItem value="name">Name</DropdownMenu.RadioItem>
+          <DropdownMenu.RadioItem value="owner">Owner</DropdownMenu.RadioItem>
+        </DropdownMenu.RadioGroup>
+      </DropdownMenu.Content>
     </DropdownMenu.Root>
   );
 }
@@ -5673,22 +5673,74 @@ export default function Example() {
       <DropdownMenu.Trigger asChild>
         <Button variant="outlined">Theme</Button>
       </DropdownMenu.Trigger>
-      <DropdownMenu.Portal>
-        <DropdownMenu.Content>
-          <DropdownMenu.RadioGroup value={theme} onValueChange={setTheme}>
-            <DropdownMenu.RadioItem value="light" indicator="end">
-              <Sun size="sm" /> Light
-            </DropdownMenu.RadioItem>
-            <DropdownMenu.RadioItem value="dark" indicator="end">
-              <Moon size="sm" /> Dark
-            </DropdownMenu.RadioItem>
-            <DropdownMenu.RadioItem value="system" indicator="end">
-              <Monitor size="sm" /> System
-            </DropdownMenu.RadioItem>
-          </DropdownMenu.RadioGroup>
-        </DropdownMenu.Content>
-      </DropdownMenu.Portal>
+      <DropdownMenu.Content>
+        <DropdownMenu.RadioGroup value={theme} onValueChange={setTheme}>
+          <DropdownMenu.RadioItem value="light" indicator="end">
+            <Sun size="sm" /> Light
+          </DropdownMenu.RadioItem>
+          <DropdownMenu.RadioItem value="dark" indicator="end">
+            <Moon size="sm" /> Dark
+          </DropdownMenu.RadioItem>
+          <DropdownMenu.RadioItem value="system" indicator="end">
+            <Monitor size="sm" /> System
+          </DropdownMenu.RadioItem>
+        </DropdownMenu.RadioGroup>
+      </DropdownMenu.Content>
     </DropdownMenu.Root>
+  );
+}
+```
+
+## Example: In a scrolling table
+
+Since 12.9 `Content` renders in a portal by default, so a row menu inside a table's horizontal scroll box is not clipped. A portalled menu leaves a scoped theme wrapper (`data-theme` or `data-product` on a block inside the page) and takes the page theme, as `Select` does; pass `container` (an element inside the wrapper) or `portal={false}` to keep the scope.
+
+```tsx
+import { DropdownMenu, IconButton, Table } from '@nexub/react';
+import { MoreHorizontal } from '@nexub/icons';
+
+const members = [
+  { name: 'Ada Lovelace', email: 'ada@example.com', role: 'Owner' },
+  { name: 'Alan Turing', email: 'alan@example.com', role: 'Admin' },
+];
+
+export default function Example() {
+  return (
+    <div className="max-w-sm">
+      <Table.Root scrollLabel="Members">
+        <Table.Header>
+          <Table.Row>
+            <Table.Head>Name</Table.Head>
+            <Table.Head>Email</Table.Head>
+            <Table.Head>Role</Table.Head>
+            <Table.Head><span className="sr-only">Actions</span></Table.Head>
+          </Table.Row>
+        </Table.Header>
+        <Table.Body>
+          {members.map((m) => (
+            <Table.Row key={m.email}>
+              <Table.Cell>{m.name}</Table.Cell>
+              <Table.Cell>{m.email}</Table.Cell>
+              <Table.Cell>{m.role}</Table.Cell>
+              <Table.Cell>
+                <DropdownMenu.Root>
+                  <DropdownMenu.Trigger asChild>
+                    <IconButton size="sm" label={`Actions for ${m.name}`}><MoreHorizontal size="sm" /></IconButton>
+                  </DropdownMenu.Trigger>
+                  {/* Portals by default (12.9): the table's scroll box does not clip it. */}
+                  <DropdownMenu.Content align="end">
+                    <DropdownMenu.Item>Edit</DropdownMenu.Item>
+                    <DropdownMenu.Item>Reset password</DropdownMenu.Item>
+                    <DropdownMenu.Separator />
+                    <DropdownMenu.Item>Remove</DropdownMenu.Item>
+                  </DropdownMenu.Content>
+                </DropdownMenu.Root>
+              </Table.Cell>
+            </Table.Row>
+          ))}
+        </Table.Body>
+      </Table.Root>
+    </div>
   );
 }
 ```
@@ -14350,6 +14402,129 @@ export default function Example() {
 ```
 
 Related: [icon-button](icon-button.md)
+
+
+---
+
+# World Map
+
+A dotted world map with a dot per country, sized by value, such as where your tenants or customers are.
+
+- Package: `@nexub/react` · Category: Data Display · Status: alpha
+- Import: `import { WorldMap } from '@nexub/react';`
+- Web only: Not ported yet (a 12.9 parity gap). On phones, list the countries and their counts, as the map’s hidden table does.
+- Docs: https://nexub-ds-docs.pages.dev/components/world-map
+
+## When to use
+
+- Where things are, at a glance: tenants, customers or offices by country on a dashboard.
+- A country filter people can pick from the map (`onSelect`), beside a list or table.
+
+## When not to use
+
+- Comparing exact numbers: use BarChart (horizontal), which sorts and labels every value.
+- Places inside a country (cities, addresses): the map has one position per country.
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `points` (required) | `{ country: string; value: number; label?: string }[]` |  | `country` is an ISO 3166-1 alpha-2 code ("SG"; lower case works). Each country gets one dot at its label point, sized by `value` on a square-root scale (3 to 10 units of a 720-wide map). `label` replaces the formatted value in the tooltip and table, e.g. "42 tenants". Unknown codes, Antarctica, repeats and non-numbers are skipped, with a warning in development. |
+| `onSelect` | `(country: string) => void` |  | Called with the point’s `country`, as given, on click, Enter or Space. Each point becomes a button. |
+| `ariaLabel` | `string` | `"World map"` | The map’s accessible name and the caption of its hidden table (`messages.worldMap`). |
+| `formatValue` | `(value: number) => string` | `Intl.NumberFormat` | Formats `value` when a point has no `label`. Defaults to the provider locale’s number format. |
+| `className` | `string` |  | On the `figure`. The map is 100% wide and keeps its 2:1 shape; size it with a max width. |
+
+## Example: Tenants by country
+
+Hover or Tab to a dot for its flag, country name and count.
+
+```tsx
+import { WorldMap } from '@nexub/react';
+
+const tenants = [
+  { country: 'US', value: 128 },
+  { country: 'GB', value: 64 },
+  { country: 'SG', value: 42 },
+  { country: 'IN', value: 37 },
+  { country: 'DE', value: 21 },
+  { country: 'BR', value: 12 },
+  { country: 'AU', value: 9 },
+  { country: 'AE', value: 4 },
+];
+
+export default function Example() {
+  return (
+    <WorldMap
+      className="w-full max-w-3xl"
+      ariaLabel="Tenants by country"
+      points={tenants.map((t) => ({ ...t, label: `${t.value} tenants` }))}
+    />
+  );
+}
+```
+
+## Example: Empty
+
+No points: the map with a "No data" note.
+
+```tsx
+import { WorldMap } from '@nexub/react';
+
+export default function Example() {
+  return <WorldMap className="w-full max-w-3xl" ariaLabel="Tenants by country" points={[]} />;
+}
+```
+
+## Example: Select a country
+
+`onSelect` filters a list; Enter and Space work too.
+
+```tsx
+import * as React from 'react';
+import { WorldMap } from '@nexub/react';
+
+const tenants = [
+  { id: 1, name: 'Acme Logistics', country: 'SG' },
+  { id: 2, name: 'Northwind', country: 'GB' },
+  { id: 3, name: 'Globex', country: 'US' },
+  { id: 4, name: 'Initech', country: 'US' },
+  { id: 5, name: 'Umbrella Health', country: 'DE' },
+];
+
+const counts = Object.entries(
+  tenants.reduce<Record<string, number>>((acc, t) => ({ ...acc, [t.country]: (acc[t.country] ?? 0) + 1 }), {}),
+).map(([country, value]) => ({ country, value, label: `${value} ${value === 1 ? 'tenant' : 'tenants'}` }));
+
+export default function Example() {
+  const [country, setCountry] = React.useState<string | null>(null);
+  const shown = country ? tenants.filter((t) => t.country === country) : tenants;
+  return (
+    <div className="flex w-full max-w-3xl flex-col gap-4">
+      <WorldMap ariaLabel="Tenants by country" points={counts} onSelect={setCountry} />
+      <ul className="m-0 flex flex-col gap-1 ps-4 text-body-md text-on-surface" aria-live="polite">
+        {shown.map((t) => (
+          <li key={t.id}>
+            {t.name} · {t.country}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+```
+
+## Accessibility
+
+- Roles: A `figure` named by `ariaLabel`. Each point is a focusable `img` named "Singapore: 42 tenants", or a `button` with `onSelect`. The land dots and the tooltip are hidden from assistive tech.
+- `Tab`: Moves between the points, largest value first.
+- `Enter / Space`: Calls `onSelect` with the country.
+- `Escape`: Hides the tooltip.
+- A visually hidden table, captioned with the map’s name, lists every country and its value, largest first.
+- Country names come from `Intl.DisplayNames` in the provider locale; the map itself never mirrors in right-to-left pages.
+- Strict CSP: SVG attributes and classes only. The land is a precomputed grid from Natural Earth (public domain), Miller projection, Antarctica cropped; there is no geo library at runtime.
+
+Related: [heatmap](heatmap.md), [bar-chart](bar-chart.md), [country-badge](country-badge.md), [flag](flag.md)
 
 
 ---

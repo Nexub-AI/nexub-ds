@@ -8035,5 +8035,21 @@
       }
     ],
     "states": []
+  },
+  "world-map": {
+    "tag": "WorldMap",
+    "children": "none",
+    "fixed": [
+      "className=\"w-full max-w-3xl\"",
+      "points={…}"
+    ],
+    "controls": [
+      {
+        "kind": "text",
+        "name": "ariaLabel",
+        "initial": "Tenants by country"
+      }
+    ],
+    "states": []
   }
 }
