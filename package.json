@@ -53,6 +53,7 @@
       "hono": "^4.13.16",
       "@expo/cli>zod": "^4.6.6",
       "ws@8": "^8.21.0",
+      "ws@7": "^7.5.14",
       "node-forge@1": "^1.4.3",
       "@hono/node-server@2": "^2.1.6",
       "tmp@0": "^0.2.6",
@@ -64,7 +65,8 @@
       "ignoreGhsas": [
         "GHSA-7pqw-9j4j-h8q3",
         "GHSA-jmr9-qjv8-65gv",
-        "GHSA-fc5q-39xc-vjpf"
+        "GHSA-fc5q-39xc-vjpf",
+        "GHSA-ghv9-86vm-4v8m"
       ]
     }
   }
