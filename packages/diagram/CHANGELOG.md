@@ -1,5 +1,7 @@
 # @nexub/diagram
 
+## 12.9.0
+
 ## 12.8.0
 
 ### Minor Changes

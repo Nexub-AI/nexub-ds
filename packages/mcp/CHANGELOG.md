@@ -1,5 +1,11 @@
 # @nexub/mcp
 
+## 12.9.0
+
+### Patch Changes
+
+- @nexub/genui@12.9.0
+
 ## 12.8.0
 
 ### Minor Changes
