@@ -36,15 +36,25 @@ updates:
       - dependency-name: "@material/material-color-utilities"
         versions: ["0.4.0"]
       # DataTable's public props are react-table 8 types (ColumnDef and the ColumnMeta
-      # augmentation), so v9 is a breaking change for consumers: it goes with a Nexub major, by RFC.
+      # augmentation), so v9 is a breaking change for consumers: it goes with a Nexub major
+      # (held for 13.0), by RFC.
       - dependency-name: "@tanstack/react-table"
+        update-types: ["version-update:semver-major"]
+      # Babel 8 breaks the React Compiler check: babel-plugin-react-compiler needs @babel/types ^7
+      # (Dependabot #877, closed). Remove this when the compiler plugin supports Babel 8.
+      - dependency-name: "@babel/core"
+        update-types: ["version-update:semver-major"]
+      # typescript-eslint 8 declares `typescript <6.1.0`, so TS 7 has no supported lint setup.
+      # Remove this when typescript-eslint accepts TS 7.
+      - dependency-name: typescript
         update-types: ["version-update:semver-major"]
       # v3 renames `changeset tag` to `changeset git-tag` (scripts/publish-tarballs.mjs runs it
       # right after the npm publish) and makes `changeset version` exit 1 with no changesets.
       # Migrate with changesets/action v2 (see the actions block above), then remove this.
       - dependency-name: "@changesets/cli"
         update-types: ["version-update:semver-major"]
-      # eslint-config-next 16 bundles plugins (import, jsx-a11y, react) whose peer range stops
-      # at ESLint 9. Remove this when they declare ESLint 10.
+      # The root workspace (packages' lint) moved to ESLint 10 by hand in 12.10. apps/docs stays on
+      # ESLint 9: eslint-config-next 16 bundles plugins (import, jsx-a11y, react) whose peer range
+      # stops at ESLint 9. Remove this when they declare ESLint 10 and apps/docs moves too.
       - dependency-name: eslint
         update-types: ["version-update:semver-major"]
