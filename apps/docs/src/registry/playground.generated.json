@@ -40,7 +40,23 @@
     "skip": "no controllable props and no states"
   },
   "alert-dialog": {
-    "skip": "no controllable props and no states"
+    "tag": "AlertDialog.Root",
+    "children": "nodes",
+    "fixed": [
+      "open={open}",
+      "onOpenChange={setOpen}"
+    ],
+    "controls": [
+      {
+        "kind": "select",
+        "name": "scrollLock",
+        "options": [
+          "style",
+          "class"
+        ]
+      }
+    ],
+    "states": []
   },
   "alert": {
     "tag": "Alert",
@@ -2614,12 +2630,11 @@
     "controls": [
       {
         "kind": "select",
-        "name": "surface",
+        "name": "scrollLock",
         "options": [
-          "solid",
-          "glass"
-        ],
-        "default": "solid"
+          "style",
+          "class"
+        ]
       }
     ],
     "states": []
@@ -2725,10 +2740,10 @@
         "kind": "select",
         "name": "direction",
         "options": [
-          "bottom",
           "top",
-          "left",
-          "right"
+          "right",
+          "bottom",
+          "left"
         ],
         "default": "bottom"
       },
@@ -4972,8 +4987,8 @@
         "options": [
           "up",
           "down",
-          "left",
-          "right"
+          "right",
+          "left"
         ],
         "default": "up"
       },
@@ -5921,6 +5936,15 @@
     "controls": [
       {
         "kind": "select",
+        "name": "size",
+        "options": [
+          "sm",
+          "md",
+          "lg"
+        ]
+      },
+      {
+        "kind": "select",
         "name": "orientation",
         "options": [
           "horizontal",
@@ -5930,6 +5954,14 @@
       {
         "kind": "switch",
         "name": "disabled"
+      },
+      {
+        "kind": "switch",
+        "name": "invalid"
+      },
+      {
+        "kind": "switch",
+        "name": "readOnly"
       }
     ],
     "states": [
@@ -5940,6 +5972,26 @@
       {
         "prop": "disabled",
         "value": true
+      },
+      {
+        "prop": "invalid",
+        "value": true
+      },
+      {
+        "prop": "readOnly",
+        "value": true
+      },
+      {
+        "prop": "size",
+        "value": "sm"
+      },
+      {
+        "prop": "size",
+        "value": "md"
+      },
+      {
+        "prop": "size",
+        "value": "lg"
       }
     ]
   },
@@ -6267,6 +6319,11 @@
     "children": "nodes",
     "fixed": [],
     "controls": [
+      {
+        "kind": "switch",
+        "name": "clearable",
+        "default": false
+      },
       {
         "kind": "switch",
         "name": "disabled",
@@ -7848,9 +7905,13 @@
         "default": "top"
       },
       {
+        "kind": "switch",
+        "name": "arrow"
+      },
+      {
         "kind": "number",
         "name": "delayDuration",
-        "default": 700
+        "default": 400
       }
     ],
     "states": []

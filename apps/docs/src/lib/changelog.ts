@@ -2,12 +2,12 @@
 // release history: newest version first, each package's changes under it.
 // Pure (no fs) so test/changelog.test.ts can run it under node --test.
 
-export interface ChangelogEntry {
+interface ChangelogEntry {
   /** Markdown body, dedented, commit-hash prefix removed. */
   body: string;
 }
 
-export interface PackageChanges {
+interface PackageChanges {
   name: string;
   entries: ChangelogEntry[];
 }
@@ -21,7 +21,7 @@ const isNoise = (first: string) =>
   first.startsWith('Updated dependencies') || /^@nexub\/[\w-]+@\S+$/.test(first);
 
 /** version → entries for one CHANGELOG.md. */
-export function parseChangelog(md: string): Map<string, ChangelogEntry[]> {
+function parseChangelog(md: string): Map<string, ChangelogEntry[]> {
   const out = new Map<string, ChangelogEntry[]>();
   let entries: ChangelogEntry[] | undefined;
   let current: string[] | undefined;

@@ -15,7 +15,7 @@ const HEADING_GUESS = 28;
 /** max-h-64 on Combobox.List. */
 const VIEWPORT_GUESS = 256;
 
-export interface OptionWindow {
+interface OptionWindow {
   /** First and one-past-last row to render. */
   start: number;
   end: number;
@@ -36,7 +36,7 @@ export interface OptionWindow {
  * kind has one height, measured from the first rendered one. `active` is the active option's
  * cmdk value, for aria-activedescendant.
  */
-export function useOptionWindow(
+function useOptionWindow(
   count: number,
   enabled: boolean,
   active?: string,
@@ -207,7 +207,7 @@ export function moveIndex(
 }
 
 /** A spacer for the rows above or below the window. CSSOM, not a style attribute: strict CSP pages block those. */
-export function OptionSpacer({ height }: { height: number }) {
+function OptionSpacer({ height }: { height: number }) {
   const ref = React.useCallback(
     (el: HTMLDivElement | null) => {
       if (el) el.style.height = `${height}px`;

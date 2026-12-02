@@ -9,7 +9,7 @@ export interface PropDef {
 }
 
 /** Its code and preview are apps/docs/src/examples/<kind>/<slug>/<index>.tsx. */
-export interface ExampleDef {
+interface ExampleDef {
   title: string;
   description?: string;
 }
@@ -17,7 +17,7 @@ export interface ExampleDef {
 /** Lifecycle status, see GOVERNANCE.md → "Status lifecycle". */
 export type ComponentStatus = 'alpha' | 'beta' | 'stable' | 'deprecated';
 
-export interface Deprecation {
+interface Deprecation {
   /** Slug of the replacement component (a page under /components). */
   replacement: string;
   /** The major that removes it, e.g. '3.0'. Removal only ever happens in a major. */
@@ -26,7 +26,7 @@ export interface Deprecation {
   migration: string;
 }
 
-export interface ComponentMeta {
+interface ComponentMeta {
   slug: string;
   title: string;
   description: string;
@@ -83,7 +83,7 @@ export interface MatrixDef {
 
 /* ── Accessibility panel ────────────────────────────────────────────────── */
 
-export interface A11yKeyboardEntry {
+interface A11yKeyboardEntry {
   key: string;
   description: string;
 }

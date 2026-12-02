@@ -22,7 +22,7 @@ export const arrowDirections: Record<string, Direction> = {
 const ROW_TOLERANCE = 8;
 
 /** Reading order: top to bottom, then start to end (right to left in RTL). */
-export function readingOrder(boxes: readonly NodeBox[], rtl = false): string[] {
+function readingOrder(boxes: readonly NodeBox[], rtl = false): string[] {
   return [...boxes]
     .sort((a, b) => {
       if (Math.abs(a.y - b.y) > ROW_TOLERANCE) return a.y - b.y;

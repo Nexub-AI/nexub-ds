@@ -438,18 +438,23 @@
     ]
   },
   "radio-group": {
-    "web": null,
+    "web": "RadioGroupRoot",
     "native": "RadioGroup",
-    "shared": [],
-    "webOnly": [],
-    "onPurpose": [],
-    "nativeOnly": [
+    "shared": [
       "children",
       "defaultValue",
       "disabled",
-      "label",
       "onValueChange",
       "value"
+    ],
+    "webOnly": [
+      "invalid",
+      "readOnly",
+      "size"
+    ],
+    "onPurpose": [],
+    "nativeOnly": [
+      "label"
     ]
   },
   "switch": {
@@ -597,17 +602,22 @@
     ]
   },
   "tooltip": {
-    "web": null,
+    "web": "Tooltip",
     "native": "Tooltip",
-    "shared": [],
-    "webOnly": [],
-    "onPurpose": [],
-    "nativeOnly": [
+    "shared": [
       "children",
       "delayDuration",
-      "duration",
       "label",
       "side"
+    ],
+    "webOnly": [
+      "arrow",
+      "description",
+      "shortcut"
+    ],
+    "onPurpose": [],
+    "nativeOnly": [
+      "duration"
     ]
   },
   "data-table": {
@@ -926,21 +936,24 @@
     ]
   },
   "select": {
-    "web": null,
+    "web": "SelectRoot",
     "native": "Select",
-    "shared": [],
-    "webOnly": [],
-    "onPurpose": [],
-    "nativeOnly": [
+    "shared": [
       "defaultValue",
       "disabled",
+      "onValueChange",
+      "placeholder",
+      "value"
+    ],
+    "webOnly": [
+      "clearable"
+    ],
+    "onPurpose": [],
+    "nativeOnly": [
       "error",
       "helperText",
       "label",
-      "onValueChange",
-      "options",
-      "placeholder",
-      "value"
+      "options"
     ]
   },
   "date-picker": {
@@ -1376,34 +1389,40 @@
     "nativeOnly": []
   },
   "dialog": {
-    "web": null,
+    "web": "DialogRoot",
     "native": "Dialog",
-    "shared": [],
-    "webOnly": [],
+    "shared": [
+      "children",
+      "onOpenChange",
+      "open"
+    ],
+    "webOnly": [
+      "scrollLock"
+    ],
     "onPurpose": [],
     "nativeOnly": [
       "actions",
-      "children",
       "description",
       "dismissible",
-      "onOpenChange",
-      "open",
       "title"
     ]
   },
   "alert-dialog": {
-    "web": null,
+    "web": "AlertDialogRoot",
     "native": "Dialog",
-    "shared": [],
-    "webOnly": [],
+    "shared": [
+      "children",
+      "onOpenChange",
+      "open"
+    ],
+    "webOnly": [
+      "scrollLock"
+    ],
     "onPurpose": [],
     "nativeOnly": [
       "actions",
-      "children",
       "description",
       "dismissible",
-      "onOpenChange",
-      "open",
       "title"
     ]
   },

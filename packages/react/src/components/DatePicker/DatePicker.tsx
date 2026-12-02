@@ -21,7 +21,7 @@ const LazyPeriodPicker = React.lazy(() => import('./PeriodPicker.js'));
  * A date-fns Locale wins (date-fns 'PP'); else with a NexubProvider locale,
  * Intl's medium date; otherwise date-fns 'PP' as before.
  */
-export function formatDate(date: Date, locale: string | undefined, dateLocale?: Locale): string {
+function formatDate(date: Date, locale: string | undefined, dateLocale?: Locale): string {
   if (dateLocale) return format(date, 'PP', { locale: dateLocale });
   return locale ? new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }).format(date) : format(date, 'PP');
 }

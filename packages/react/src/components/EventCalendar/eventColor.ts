@@ -12,7 +12,7 @@ type Rgb = [number, number, number];
 const grey = (v: number) => '#' + v.toString(16).repeat(3);
 export const SURFACE = { light: grey(0xf9), dark: grey(0x13) } as const;
 /** How much of the colour goes into the surface for the container. */
-export const MIX = { light: 0.2, dark: 0.3 } as const;
+const MIX = { light: 0.2, dark: 0.3 } as const;
 const TEXT_TARGET = 4.5 + 0.3;
 /** The start time beside the title is drawn at 80% opacity; the text colour must pass there too. */
 export const TIME_OPACITY = 0.8;

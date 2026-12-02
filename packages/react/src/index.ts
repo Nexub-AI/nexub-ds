@@ -258,18 +258,22 @@ export type { KeyboardShortcutProps } from './components/KeyboardShortcut/index.
 
 // Components — Overlays
 export { Dialog } from './components/Dialog/index.js';
+export type { DialogRootProps } from './components/Dialog/index.js';
 export { AlertDialog, usePrompt } from './components/AlertDialog/index.js';
-export type { AlertDialogConfirmProps, AlertDialogPromptProps, PromptOptions } from './components/AlertDialog/index.js';
+export type { AlertDialogConfirmProps, AlertDialogPromptProps, PromptOptions, AlertDialogRootProps, AlertDialogContentProps } from './components/AlertDialog/index.js';
 export { Popover } from './components/Popover/index.js';
 export { Tooltip } from './components/Tooltip/index.js';
 export { Provider as TooltipProvider } from './components/Tooltip/index.js';
+export type { TooltipProps } from './components/Tooltip/index.js';
 export { HoverCard } from './components/HoverCard/index.js';
 
 // Components — Navigation / Menus
 export { DropdownMenu } from './components/DropdownMenu/index.js';
-export type { DropdownMenuCheckboxItemProps, DropdownMenuContentProps, DropdownMenuRadioItemProps } from './components/DropdownMenu/index.js';
+export type { DropdownMenuCheckboxItemProps, DropdownMenuContentProps, DropdownMenuRadioItemProps, DropdownMenuIndicatorProps } from './components/DropdownMenu/index.js';
 export { ContextMenu } from './components/ContextMenu/index.js';
+export type { ContextMenuContentProps } from './components/ContextMenu/index.js';
 export { Menubar } from './components/Menubar/index.js';
+export type { MenubarContentProps } from './components/Menubar/index.js';
 export { NavigationMenu } from './components/NavigationMenu/index.js';
 export { NavigationRail } from './components/NavigationRail/index.js';
 export type { NavigationRailRootProps, NavigationRailItemProps } from './components/NavigationRail/index.js';
@@ -280,7 +284,9 @@ export type { DrawerRootProps } from './components/Drawer/index.js';
 
 // Components — Form Controls (Radix)
 export { Select } from './components/Select/index.js';
+export type { SelectRootProps, SelectTriggerProps, SelectContentProps, SelectItemProps } from './components/Select/index.js';
 export { Combobox } from './components/Combobox/index.js';
+export type { ComboboxInputProps, ComboboxListProps } from './components/Combobox/index.js';
 export { ComboboxField, ComboboxPicker } from './components/ComboboxField/index.js';
 export type { ComboboxFieldProps, ComboboxPickerProps, ComboboxOption } from './components/ComboboxField/index.js';
 export { Autocomplete } from './components/Autocomplete/index.js';
@@ -320,6 +326,7 @@ export type { ResourceTimelineProps, TimelineResource, ResourceCell, ResourceCel
 export { OrgChart } from './components/OrgChart/index.js';
 export type { OrgChartProps, OrgChartNode } from './components/OrgChart/index.js';
 export { RadioGroup } from './components/RadioGroup/index.js';
+export type { RadioGroupRootProps } from './components/RadioGroup/index.js';
 export { Slider } from './components/Slider/index.js';
 export type { SliderProps, SliderMark } from './components/Slider/index.js';
 export { Toggle, toggleVariants } from './components/Toggle/index.js';
@@ -330,6 +337,7 @@ export type { SegmentedControlProps, SegmentedControlItemProps } from './compone
 
 // Components — Disclosure & Layout (Radix)
 export { Tabs } from './components/Tabs/index.js';
+export type { TabsListProps } from './components/Tabs/index.js';
 export { Accordion } from './components/Accordion/index.js';
 export { Collapsible } from './components/Collapsible/index.js';
 export type { CollapsibleTriggerProps } from './components/Collapsible/index.js';
@@ -390,7 +398,7 @@ export type { TreeViewProps, TreeViewHandle, TreeNode } from './components/TreeV
 export { ResizablePanels } from './components/ResizablePanels/index.js';
 export type { ResizablePanelsProps } from './components/ResizablePanels/index.js';
 export { Stepper } from './components/Stepper/index.js';
-export type { StepperProps, StepperStep } from './components/Stepper/index.js';
+export type { StepperProps, StepperStep, StepperStatus } from './components/Stepper/index.js';
 export { ActionBar } from './components/ActionBar/index.js';
 export type { ActionBarProps } from './components/ActionBar/index.js';
 export { Sortable, SortableGroup } from './components/Sortable/index.js';

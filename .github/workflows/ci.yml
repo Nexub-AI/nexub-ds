@@ -107,6 +107,9 @@ jobs:
       # Every TSX/TS code sample in the docs typechecks against the built packages (8.4).
       - name: Docs code samples typecheck
         run: node apps/docs/scripts/check-samples.mjs
+      # 12.10: no unused files, dependencies or exports (knip.json says what counts as used).
+      - name: Dead code
+        run: pnpm check:dead-code
 
       - name: Typecheck all packages
         run: pnpm turbo typecheck
@@ -257,7 +260,7 @@ jobs:
       # Needs an OIDC token, which fork and Dependabot PRs don't get.
       - name: Set up gitsign
         if: github.event_name == 'push' || (github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]')
-        uses: chainguard-dev/actions/setup-gitsign@d496b2ab65497cac13d77ccd5038b8aae7e8c43b # v1.8.2
+        uses: chainguard-dev/actions/setup-gitsign@2993c8809dbe6a42dd25a9029084911611d971d2 # v1.8.3
 
       - name: Sign and verify a tag (not pushed)
         if: github.event_name == 'push' || (github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]')

@@ -11,7 +11,7 @@ const entry: ComponentEntry = {
     addedIn: '0.0.1',
   },
   props: [
-    { name: 'content', type: 'React.ReactNode', required: true, description: 'Content shown inside the tooltip.' },
+    { name: 'label', type: 'React.ReactNode', required: true, description: 'Content shown inside the tooltip.' },
     { name: 'side', type: "'top' | 'right' | 'bottom' | 'left'", default: "'top'", required: false, description: 'Preferred side to open.' },
     { name: 'delayDuration', type: 'number', default: '700', required: false, description: 'Delay in ms before tooltip opens.' },
   ],
