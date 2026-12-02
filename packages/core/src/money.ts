@@ -57,16 +57,17 @@ export function formatForDisplay(value: number, currency: string, locale?: strin
  */
 export function parseMoney(text: string, currency: string, locale?: string): number | null {
   const plain = new Intl.NumberFormat(locale);
-  const money = moneyFormatter(currency, locale);
   const decimal = part(plain, 1.1, 'decimal') ?? '.';
-  const groups = new Set([part(plain, 10000, 'group'), part(money, 10000, 'group')]);
   // The locale's own digits (ar-EG "١٢٣", fa, bn …) read as 0-9: the field shows them, so it must parse them.
   const digits = [...new Intl.NumberFormat(locale, { useGrouping: false }).format(9876543210)].reverse();
-  let s = text.trim().split(currencySymbol(currency, locale)).join('');
-  // Dots that touch a letter belong to a symbol ("ر.س", "د.إ.", "Rs."), never to the number.
-  s = s.replace(/[\p{L}\p{M}]\.+|\.+(?=[\p{L}\p{M}])/gu, '').replace(/[\s\u00a0\u202f]/g, '');
+  // Dots that touch a letter belong to the currency symbol (ar-SA "ر.س.", ar-AE "د.إ."), never to the number.
+  let s = text.trim().replace(/[\p{L}\p{M}]\.+|\.+(?=[\p{L}\p{M}])|[\s\u00a0\u202f]/gu, '');
   if (digits[0] !== '0') s = s.replace(/\p{Nd}/gu, (d) => (digits.indexOf(d) < 0 ? d : String(digits.indexOf(d))));
-  for (const group of groups) if (group && group !== decimal) s = s.split(group).join('');
+  // Plain numbers and amounts can group differently (de-AT "1 234,5" but "€ 1.234,50"): drop both.
+  for (const fmt of [plain, moneyFormatter(currency, locale)]) {
+    const group = part(fmt, 10000, 'group');
+    if (group && group !== decimal) s = s.split(group).join('');
+  }
   s = s.replace(decimal, '.').replace(/[−–]/g, '-').replace(/[^0-9.-]/g, '');
   const negative = s.startsWith('-');
   s = s.replace(/-/g, '');
