@@ -61,7 +61,7 @@ export function parseMoney(text: string, currency: string, locale?: string): num
   // The locale's own digits (ar-EG "١٢٣", fa, bn …) read as 0-9: the field shows them, so it must parse them.
   const digits = [...new Intl.NumberFormat(locale, { useGrouping: false }).format(9876543210)].reverse();
   // Dots that touch a letter belong to the currency symbol (ar-SA "ر.س.", ar-AE "د.إ."), never to the number.
-  let s = text.trim().replace(/[\p{L}\p{M}]\.+|\.+(?=[\p{L}\p{M}])|[\s\u00a0\u202f]/gu, '');
+  let s = text.trim().replace(/[\p{L}\p{M}]\.+|\.(?=[\p{L}\p{M}])|[\s\u00a0\u202f]/gu, '');
   if (digits[0] !== '0') s = s.replace(/\p{Nd}/gu, (d) => (digits.indexOf(d) < 0 ? d : String(digits.indexOf(d))));
   // Plain numbers and amounts can group differently (de-AT "1 234,5" but "€ 1.234,50"): drop both.
   for (const fmt of [plain, moneyFormatter(currency, locale)]) {
