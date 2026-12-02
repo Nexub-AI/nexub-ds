@@ -18,4 +18,11 @@ describe('cn', () => {
     expect(cn('outline-2', 'outline-[3px]')).toBe('outline-[3px]');
     expect(cn('outline-dashed', 'outline')).toBe('outline');
   });
+
+  it('lets a later text size replace an earlier leading (tailwind-merge 3.7.0 and 3.7.1 alike)', () => {
+    expect(cn('leading-tight', 'text-sm')).toBe('text-sm');
+    expect(cn('leading-none text-body-md')).toBe('text-body-md');
+    // A leading after the size still wins, as Tailwind intends.
+    expect(cn('text-sm', 'leading-tight')).toBe('text-sm leading-tight');
+  });
 });
