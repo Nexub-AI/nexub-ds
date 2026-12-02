@@ -27,8 +27,8 @@ Modal dialog built on Radix UI. Fully accessible with focus trapping and ARIA ro
 | `open` | `boolean` |  | Controlled open state. |
 | `onOpenChange` | `(open: boolean) => void` |  | Callback when open state changes. |
 | `defaultOpen` | `boolean` | `false` | Uncontrolled initial open state. |
-| `surface` | `'solid' \| 'glass'` | `'solid'` | Glass material on Dialog.Content — see Foundations → Materials. |
-| `maxHeight` | `string` |  | 11.5 (Dialog.Content): the tallest the dialog gets before its content scrolls, e.g. "32rem". Set through CSSOM (strict CSP safe). |
+| `Dialog.Content surface` | `'solid' \| 'glass'` | `'solid'` | Glass material — see Foundations → Materials. |
+| `Dialog.Content maxHeight` | `string` |  | 11.5: the tallest the dialog gets before its content scrolls, e.g. "32rem". Set through CSSOM (strict CSP safe). |
 
 ## Example: Default
 

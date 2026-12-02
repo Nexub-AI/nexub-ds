@@ -22,7 +22,6 @@
     "@nexub/themes": "workspace:*",
     "@nexub/tokens": "workspace:*",
     "@xyflow/react": "^12.12.1",
-    "cmdk": "^1.1.1",
     "html-to-image": "^1.11.13",
     "next": "^16.4.6",
     "react": "^19.3.1",

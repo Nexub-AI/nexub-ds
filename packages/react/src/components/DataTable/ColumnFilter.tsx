@@ -10,7 +10,7 @@ import { Input } from '../Input/Input.js';
 import { Checkbox } from '../Checkbox/Checkbox.js';
 import { Button } from '../Button/Button.js';
 
-export type ColumnFilterType = 'text' | 'select' | 'number-range';
+type ColumnFilterType = 'text' | 'select' | 'number-range';
 
 export interface ColumnFilterProps {
   trigger: React.ReactElement;

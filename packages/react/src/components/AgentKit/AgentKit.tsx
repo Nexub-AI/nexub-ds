@@ -165,7 +165,7 @@ export interface DiffViewProps extends React.HTMLAttributes<HTMLDivElement> {
   messages?: Partial<Pick<NexubMessages, 'diffAdded' | 'diffRemoved'>>;
 }
 
-export type DiffLineKind = 'hunk' | 'add' | 'del' | 'ctx';
+type DiffLineKind = 'hunk' | 'add' | 'del' | 'ctx';
 export interface DiffLine {
   kind: DiffLineKind;
   text: string;

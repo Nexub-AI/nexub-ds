@@ -65,6 +65,7 @@ export type { ConversationProps, ConversationMessages, DateSeparatorProps, DateS
 export { PageFrame, defaultPageTemplateMessages, usePageMessages, groupByDay } from './components/PageFrame/index.js';
 export type {
   PageFrameProps,
+  ContentBoundaryProps,
   PageTemplateMessages,
   Transaction,
   ReviewRow,

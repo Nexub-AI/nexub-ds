@@ -11,9 +11,9 @@ import { floatingSurface } from '../../utils/surface.js';
 import { formatPeriod, parsePeriod } from './period.js';
 
 /** 11.1: DatePicker `granularity="month"` (value `'YYYY-MM'`) or `"year"` (value `'YYYY'`). */
-export type PeriodGranularity = 'month' | 'year';
+type PeriodGranularity = 'month' | 'year';
 
-export interface PeriodPickerProps {
+interface PeriodPickerProps {
   granularity: PeriodGranularity;
   value?: string;
   onValueChange?: (value: string | undefined) => void;

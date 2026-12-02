@@ -62,7 +62,7 @@ function num(token: string, full = 1): number {
 }
 
 /** sRGB (0–1 per channel) for hex, rgb(), hsl(), oklab() or oklch(); `null` for anything else. Alpha is ignored. */
-export function parseColor(input: string): Rgb | null {
+function parseColor(input: string): Rgb | null {
   const text = input.trim().toLowerCase();
   if (text.length > 64) return null;
   const hex = /^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/.exec(text);
