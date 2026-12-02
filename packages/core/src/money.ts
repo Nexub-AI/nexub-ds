@@ -49,19 +49,24 @@ export function formatForDisplay(value: number, currency: string, locale?: strin
 
 /**
  * Parses what a person typed into a number, or null when empty/unparseable.
- * The locale's grouping separators are dropped and its decimal separator marks
- * the fraction (so in de-DE "1.234,5" is 1234.5). Rounds to the currency's
+ * The locale's grouping separators (for plain numbers and for currency, which
+ * differ in de-AT) are dropped and its decimal separator marks the fraction
+ * (so in de-DE "1.234,5" is 1234.5). The currency symbol is ignored, including
+ * symbols that contain "." such as ar-SA "ر.س.". Rounds to the currency's
  * fraction digits.
  */
 export function parseMoney(text: string, currency: string, locale?: string): number | null {
   const plain = new Intl.NumberFormat(locale);
+  const money = moneyFormatter(currency, locale);
   const decimal = part(plain, 1.1, 'decimal') ?? '.';
-  const group = part(plain, 10000, 'group');
+  const groups = new Set([part(plain, 10000, 'group'), part(money, 10000, 'group')]);
   // The locale's own digits (ar-EG "١٢٣", fa, bn …) read as 0-9: the field shows them, so it must parse them.
   const digits = [...new Intl.NumberFormat(locale, { useGrouping: false }).format(9876543210)].reverse();
-  let s = text.trim().replace(/[\s\u00a0\u202f]/g, '');
+  let s = text.trim().split(currencySymbol(currency, locale)).join('');
+  // Dots that touch a letter belong to a symbol ("ر.س", "د.إ.", "Rs."), never to the number.
+  s = s.replace(/[\p{L}\p{M}]\.+|\.+(?=[\p{L}\p{M}])/gu, '').replace(/[\s\u00a0\u202f]/g, '');
   if (digits[0] !== '0') s = s.replace(/\p{Nd}/gu, (d) => (digits.indexOf(d) < 0 ? d : String(digits.indexOf(d))));
-  if (group && group !== decimal) s = s.split(group).join('');
+  for (const group of groups) if (group && group !== decimal) s = s.split(group).join('');
   s = s.replace(decimal, '.').replace(/[−–]/g, '-').replace(/[^0-9.-]/g, '');
   const negative = s.startsWith('-');
   s = s.replace(/-/g, '');
