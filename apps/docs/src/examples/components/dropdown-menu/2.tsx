@@ -11,21 +11,19 @@ export default function Example() {
       <DropdownMenu.Trigger asChild>
         <Button variant="outlined">Theme</Button>
       </DropdownMenu.Trigger>
-      <DropdownMenu.Portal>
-        <DropdownMenu.Content>
-          <DropdownMenu.RadioGroup value={theme} onValueChange={setTheme}>
-            <DropdownMenu.RadioItem value="light" indicator="end">
-              <Sun size="sm" /> Light
-            </DropdownMenu.RadioItem>
-            <DropdownMenu.RadioItem value="dark" indicator="end">
-              <Moon size="sm" /> Dark
-            </DropdownMenu.RadioItem>
-            <DropdownMenu.RadioItem value="system" indicator="end">
-              <Monitor size="sm" /> System
-            </DropdownMenu.RadioItem>
-          </DropdownMenu.RadioGroup>
-        </DropdownMenu.Content>
-      </DropdownMenu.Portal>
+      <DropdownMenu.Content>
+        <DropdownMenu.RadioGroup value={theme} onValueChange={setTheme}>
+          <DropdownMenu.RadioItem value="light" indicator="end">
+            <Sun size="sm" /> Light
+          </DropdownMenu.RadioItem>
+          <DropdownMenu.RadioItem value="dark" indicator="end">
+            <Moon size="sm" /> Dark
+          </DropdownMenu.RadioItem>
+          <DropdownMenu.RadioItem value="system" indicator="end">
+            <Monitor size="sm" /> System
+          </DropdownMenu.RadioItem>
+        </DropdownMenu.RadioGroup>
+      </DropdownMenu.Content>
     </DropdownMenu.Root>
   );
 }

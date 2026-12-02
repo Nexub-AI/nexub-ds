@@ -9,19 +9,45 @@ import { floatingSurface, menuContent, menuItem, menuItemFg, menuSurface, menuLa
 
 const Root = RadixDropdownMenu.Root;
 const Trigger = RadixDropdownMenu.Trigger;
-const Portal = RadixDropdownMenu.Portal;
 const Group = RadixDropdownMenu.Group;
 const RadioGroup = RadixDropdownMenu.RadioGroup;
 const Sub = RadixDropdownMenu.Sub;
 
+/** True while rendering inside `DropdownMenu.Portal`, so `Content` does not portal a second time. */
+const InPortalContext = React.createContext(false);
+
+/** Renders the menu in a portal. Since 12.9 `Content` portals by itself, so this wrapper is
+ *  optional; it still works, and `Content` inside it does not portal a second time. */
+function Portal(props: RadixDropdownMenu.DropdownMenuPortalProps) {
+  return (
+    <InPortalContext.Provider value>
+      <RadixDropdownMenu.Portal {...props} />
+    </InPortalContext.Provider>
+  );
+}
+Portal.displayName = 'DropdownMenu.Portal';
+
 export interface DropdownMenuContentProps extends RadixDropdownMenu.DropdownMenuContentProps {
   /** `true`: bottom sheet. `'auto'`: bottom sheet below the `md` breakpoint, a popover above. @default 'auto' (pass `sheet={false}` to keep a popover on small screens) */
   sheet?: SheetProp;
+  /**
+   * 12.9: portals by default; was in place before 12.9. `true` renders the menu in a portal
+   * (at the end of `document.body`, or in `container`), so an `overflow` box around the trigger,
+   * such as a table's scroll area, no longer clips it. `false` renders it in place, next to the
+   * trigger (the old behaviour). Inside `DropdownMenu.Portal` it never portals twice.
+   * A portalled menu leaves a scoped theme wrapper (`data-theme` or `data-product` on a block) and
+   * takes the page's theme, like `Select`; pass `container` or `portal={false}` to keep the scope.
+   * @default true
+   */
+  portal?: boolean;
+  /** 12.9: the element the portal renders into (with `portal`). @default document.body */
+  container?: HTMLElement | null;
 }
 
 const Content = React.forwardRef<HTMLDivElement, DropdownMenuContentProps>(
-  function DropdownMenuContent({ className, sideOffset = 4, collisionPadding = COLLISION_PADDING, sheet = 'auto', ...props }, ref) {
-    return (
+  function DropdownMenuContent({ className, sideOffset = 4, collisionPadding = COLLISION_PADDING, sheet = 'auto', portal = true, container, ...props }, ref) {
+    const inPortal = React.useContext(InPortalContext);
+    const content = (
       <RadixDropdownMenu.Content
         ref={ref}
         sideOffset={sideOffset}
@@ -37,6 +63,17 @@ const Content = React.forwardRef<HTMLDivElement, DropdownMenuContentProps>(
         )}
         {...props}
       />
+    );
+    // The provider sits outside Radix's Portal (its child must be the content element itself)
+    // and resets the flag for a menu nested inside this one's items.
+    return (
+      <InPortalContext.Provider value={false}>
+        {!portal || inPortal ? content : (
+          <RadixDropdownMenu.Portal container={container} forceMount={props.forceMount}>
+            {content}
+          </RadixDropdownMenu.Portal>
+        )}
+      </InPortalContext.Provider>
     );
   },
 );
