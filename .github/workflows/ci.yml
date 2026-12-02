@@ -41,10 +41,10 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      # Fails on known high/critical advisories in any dependency, dev tools included (9.8).
+      # Fails on known moderate, high or critical advisories in any dependency, dev tools included (9.8; moderate since 12.10).
       # The only exceptions are pnpm.auditConfig.ignoreGhsas in package.json, explained in SECURITY.md.
       - name: Dependency audit
-        run: pnpm audit --audit-level=high
+        run: pnpm audit --audit-level=moderate
 
       # Static security lint for the workflows themselves (injection, unpinned actions, token scope).
       - name: Workflow lint (zizmor)
