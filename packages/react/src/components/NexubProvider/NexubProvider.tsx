@@ -7,7 +7,7 @@ import type { Locale } from 'date-fns';
 import { defaultMessages, directionOf, type Direction, type NexubMessages } from '@nexub/core';
 
 // Moved to @nexub/core (shared with @nexub/react-native); re-exported so the public API is unchanged.
-export { defaultMessages, directionOf, type Direction, type NexubMessages };
+export { defaultMessages, type Direction, type NexubMessages };
 
 interface NexubContextValue {
   /** Undefined without a provider, so Intl components keep the user's locale. */

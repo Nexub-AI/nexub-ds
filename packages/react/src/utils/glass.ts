@@ -8,4 +8,3 @@ export const glassSurfaceClass =
   'border bg-[var(--glass-bg)] border-[var(--glass-border)] [-webkit-backdrop-filter:var(--glass-filter)] [backdrop-filter:var(--glass-filter)] [box-shadow:var(--glass-shadow)]';
 
 export type SurfaceValue = 'solid' | 'glass';
-export type GlassThickness = 'thin' | 'regular' | 'thick';

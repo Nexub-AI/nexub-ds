@@ -29,7 +29,6 @@ const budget: Record<string, [max: number, reason: string]> = {
   'components/platform/BrowserFrame.tsx': [2, 'viewport width × scale to fit the column'],
   // Not yet converted (component/pattern pages, examples, motion, react-native,
   // app shell files). Reduce these as those pages move onto the kit.
-  'components/docs/ColorSwatch.tsx': [3, 'swatch colour from props; pending conversion of the rest'],
   'components/docs/ComponentPreview.tsx': [8, 'preview width/background follow the toolbar; pending conversion'],
 };
 

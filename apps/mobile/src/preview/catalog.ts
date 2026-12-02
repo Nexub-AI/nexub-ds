@@ -8,7 +8,7 @@
 // web   = the @nexub/react docs slug of its web twin, or null (mobile-only)
 // kind  = 'component' (has a web twin), 'mobile' (mobile-only), 'primitive'
 
-export type PreviewKind = 'component' | 'mobile' | 'primitive';
+type PreviewKind = 'component' | 'mobile' | 'primitive';
 
 export interface CatalogEntry {
   readonly title: string;

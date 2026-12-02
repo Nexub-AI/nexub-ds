@@ -20,7 +20,7 @@ function read(): Platform | null {
 }
 
 /** The visitor's platform choice, shared by every switch on the page and remembered across pages. */
-export function usePlatform(fallback: Platform): [Platform, (p: Platform) => void] {
+function usePlatform(fallback: Platform): [Platform, (p: Platform) => void] {
   const [platform, setPlatform] = React.useState<Platform>(fallback);
   React.useEffect(() => {
     const sync = () => setPlatform(read() ?? fallback);

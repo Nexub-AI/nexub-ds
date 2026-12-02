@@ -107,6 +107,9 @@ jobs:
       # Every TSX/TS code sample in the docs typechecks against the built packages (8.4).
       - name: Docs code samples typecheck
         run: node apps/docs/scripts/check-samples.mjs
+      # 12.10: no unused files, dependencies or exports (knip.json says what counts as used).
+      - name: Dead code
+        run: pnpm check:dead-code
 
       - name: Typecheck all packages
         run: pnpm turbo typecheck

@@ -7,7 +7,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { controlInvalid } from '../../utils/controlState.js';
 import { spinnerVariants } from '../Spinner/Spinner.js';
 
-export const switchVariants = cva(
+const switchVariants = cva(
   // Off: tonal track with a 2px outline (>= 3:1, WCAG 1.4.11). On: primary.
   // Focus = the global ring (it follows the capsule).
   [
@@ -34,7 +34,7 @@ export const switchVariants = cva(
   }
 );
 
-export const thumbVariants = cva(
+const thumbVariants = cva(
   // The thumb slides on the emphasis preset (expressive fast: a toggle is a key moment).
   [
     'pointer-events-none block rounded-full shadow-elevation-1',

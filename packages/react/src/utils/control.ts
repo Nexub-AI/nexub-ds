@@ -59,4 +59,4 @@ export const disabledText =
 
 // 10.4 state looks live in a small file of their own, so controls that need only
 // them (Checkbox, Switch) do not pull this whole module into their bundle.
-export { controlInvalid, fieldReadOnly, fieldReadOnlyWithin } from './controlState.js';
+export { fieldReadOnly, fieldReadOnlyWithin } from './controlState.js';
