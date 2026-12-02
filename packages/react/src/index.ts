@@ -77,6 +77,8 @@ export { Gauge, Heatmap, Funnel, KpiTile } from './components/Chart/index.js';
 export { ChartToggle } from './components/Chart/index.js';
 export { ChartZoom } from './components/ChartZoom/index.js';
 export type { ChartZoomProps } from './components/ChartZoom/index.js';
+export { WorldMap } from './components/WorldMap/index.js';
+export type { WorldMapProps, WorldMapPoint } from './components/WorldMap/index.js';
 export type { ChartToggleProps } from './components/Chart/index.js';
 export type { GaugeProps, GaugeTone, HeatmapProps, FunnelProps, FunnelDatum, FunnelSeries, KpiTileProps } from './components/Chart/index.js';
 export type { BarChartProps, LineChartProps, DonutChartProps, SparklineProps, ChartLegendProps, ChartSeries, ChartColor, ChartTone, ChartPaint } from './components/Chart/index.js';

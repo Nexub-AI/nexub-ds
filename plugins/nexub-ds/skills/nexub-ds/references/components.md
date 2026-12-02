@@ -59,6 +59,7 @@ Never use a component marked deprecated.
 - [Table](components/table.md) `@nexub/react`: Semantic HTML table with styled variants.
 - [Usage Bar](components/usage-bar.md) `@nexub/react`: A compact used-of-limit bar with its label inline, for table cells and fact grids.
 - [Usage Tile](components/usage-tile.md) `@nexub/react`: Used of limit: the value, the limit and a bar that warns near and at the limit.
+- [World Map](components/world-map.md) `@nexub/react`: A dotted world map with a dot per country, sized by value, such as where your tenants or customers are.
 
 ## Components — Disclosure
 

@@ -495,6 +495,26 @@ test('a11y 12.3 chart notes and change callout are text', async ({ page }) => {
   await expect(page.getByRole('figure', { name: 'Costs' })).toHaveAccessibleDescription('Down 6% (−$300) since January');
 });
 
+// 12.9: WorldMap. A named figure; each point a named button in the tab order (largest first) that
+// Enter selects; the tooltip is drawn but hidden from assistive tech; a captioned table lists all.
+test('a11y 12.9 WorldMap points are named buttons in the tab order, with a hidden table', async ({ page }) => {
+  await page.goto('/iframe.html?id=components-worldmap--selectable&viewMode=story&globals=theme:light;brand:none');
+  await page.waitForFunction(() => document.body.classList.contains('sb-show-main'));
+  const figure = page.getByRole('figure', { name: 'Tenants by country' });
+  await expect(figure.getByRole('button')).toHaveCount(9);
+  await page.keyboard.press('Tab');
+  const us = figure.getByRole('button', { name: 'United States: 128 tenants' });
+  await expect(us).toBeFocused();
+  await expect(figure.locator('[data-world-map-tooltip]')).toHaveAttribute('aria-hidden', 'true');
+  await expect(figure.locator('[data-world-map-tooltip]')).toHaveText('🇺🇸 United States · 128 tenants');
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Enter');
+  await expect(page.getByText('Showing tenants in GB')).toBeVisible();
+  const table = figure.getByRole('table', { name: 'Tenants by country' });
+  await expect(table.getByRole('row')).toHaveCount(10);
+  await expect(table.getByRole('row').nth(1)).toHaveText('United States128 tenants');
+});
+
 // 12.3: a spot illustration is decorative (out of the tree) unless titled, then one named image.
 test('a11y Illustration: decorative by default, one named image with a title', async ({ page }) => {
   await page.goto('/iframe.html?id=components-illustration--kinds&viewMode=story&globals=theme:light;brand:none');
