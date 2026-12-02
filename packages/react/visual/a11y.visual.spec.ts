@@ -427,14 +427,21 @@ test('a11y 12.9 row menu in a scrolling table: portalled, unclipped, keyboard in
   await expect(menu).toBeVisible();
   const inRoot = await menu.evaluate((el) => !!el.closest('#storybook-root'));
   expect(inRoot).toBe(false);
+  // Let the open animation and positioning settle first: mid-animation an item's centre can sit
+  // somewhere else for a frame, which made this check flaky in CI.
+  await menu.evaluate((el) => Promise.all(el.getAnimations({ subtree: true }).map((a) => a.finished)));
   // Every item is the topmost element at its centre: nothing (the scroll box, the rows) covers it.
+  // Polled so a late layout frame can't fail it; a menu that is really clipped never passes.
   for (const item of await menu.getByRole('menuitem').all()) {
-    const top = await item.evaluate((el) => {
-      const r = el.getBoundingClientRect();
-      const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
-      return !!hit && el.contains(hit);
-    });
-    expect(top).toBe(true);
+    await expect
+      .poll(() =>
+        item.evaluate((el) => {
+          const r = el.getBoundingClientRect();
+          const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+          return !!hit && el.contains(hit);
+        }),
+      )
+      .toBe(true);
   }
   await page.keyboard.press('Escape');
   await expect(menu).toHaveCount(0);
