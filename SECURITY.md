@@ -69,7 +69,7 @@ Checked on every PR by `scripts/check-supply-chain.mjs`.
 
 ## Gates
 
-- **Dependency advisories:** no high or critical advisory in any dependency, dev tools included (`pnpm audit --audit-level=high`). Blocking on every PR. An advisory is ignored only when no patched version exists and the vulnerable code can't run in our use of the tool. Each one is listed here and in `pnpm.auditConfig.ignoreGhsas`:
+- **Dependency advisories:** no moderate, high or critical advisory in any dependency, dev tools included (`pnpm audit --audit-level=moderate`; moderate since 12.10, owner decision 2026-12-02). Low advisories are reported but don't block. Blocking on every PR. An advisory is ignored only when no patched version exists and the vulnerable code can't run in our use of the tool. Each one is listed here and in `pnpm.auditConfig.ignoreGhsas`:
 
   | Advisory | Package | Why it can't be reached |
   |---|---|---|

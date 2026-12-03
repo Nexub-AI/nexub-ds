@@ -109,7 +109,7 @@ The packages are on npm but the run is red because the provenance check or the t
 ## 6. A dependency advisory
 
 - **Something we ship** (`pnpm audit --prod`), high or critical: check whether our code reaches the vulnerable function. If it does, or you can't tell in an hour, treat it as our vulnerability (section 1) and release a patch with the updated dependency.
-- **A dev tool**: CI fails on any high or critical advisory (`pnpm audit --audit-level=high`). Upgrade the tool, or add an override in `package.json` for the patched version. Only when no patched version exists and the vulnerable code can't run in our use of the tool, add the advisory id to `pnpm.auditConfig.ignoreGhsas` and the reason to the table in `SECURITY.md`.
+- **A dev tool**: CI fails on any moderate, high or critical advisory (`pnpm audit --audit-level=moderate`). Upgrade the tool, or add an override in `package.json` for the patched version. Only when no patched version exists and the vulnerable code can't run in our use of the tool, add the advisory id to `pnpm.auditConfig.ignoreGhsas` and the reason to the table in `SECURITY.md`.
 
 ## 7. After every incident
 
