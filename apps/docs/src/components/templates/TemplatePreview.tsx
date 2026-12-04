@@ -220,7 +220,7 @@ function Maintenance() {
   );
 }
 
-export const templatePreviews = {
+const templatePreviews = {
   dashboard: Dashboard,
   activity: Activity,
   'transaction-detail': Detail,

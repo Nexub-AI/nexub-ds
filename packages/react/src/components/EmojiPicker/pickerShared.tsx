@@ -18,7 +18,7 @@ import { useNexubMessages } from '../NexubProvider/NexubProvider.js';
 const RECENT_MAX = 16;
 
 /** The stored recent picks, newest first; `[]` when storage is unavailable. */
-export function readRecent(key: string): string[] {
+function readRecent(key: string): string[] {
   try {
     const parsed: unknown = JSON.parse(localStorage.getItem(key) ?? '[]');
     return Array.isArray(parsed) ? parsed.filter((v): v is string => typeof v === 'string').slice(0, RECENT_MAX) : [];
@@ -28,7 +28,7 @@ export function readRecent(key: string): string[] {
 }
 
 /** Puts `value` first in the stored recent picks and returns the new list. */
-export function pushRecent(key: string, value: string): string[] {
+function pushRecent(key: string, value: string): string[] {
   const next = [value, ...readRecent(key).filter((v) => v !== value)].slice(0, RECENT_MAX);
   try {
     localStorage.setItem(key, JSON.stringify(next));

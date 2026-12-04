@@ -26,7 +26,6 @@ export type IconComponent =
   | LucideIcon
   | FC<SVGProps<SVGSVGElement> & { width?: number; height?: number; strokeWidth?: number }>;
 
-export { type LucideIcon };
 
 export function createIcon(Component: IconComponent, displayName: string): FC<IconProps> {
   const NexubIcon = forwardRef<SVGSVGElement, IconProps>(function NexubIcon(

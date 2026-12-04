@@ -1,0 +1,83 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  // The tsup plugin turns every tsup build entry into a knip entry. React and marketing build one
+  // file per source file (bundle: false), so every module would count as public and no unused
+  // export in them would be found. knip takes the entries from each package.json `exports`
+  // (mapped from dist/ back to src/); the entries below add configs and scripts.
+  "tsup": false,
+  // Drawer is also exported as Sheet, on purpose (both names are public).
+  "rules": { "duplicates": "off" },
+  "workspaces": {
+    ".": {
+      "entry": ["scripts/*.mjs", "scripts/fixtures/css-page/Page.tsx"]
+    },
+    "apps/docs": {
+      "entry": [
+        // Loaded with import(`./playground/${slug}.tsx`) and import(`../../examples/${kind}/${slug}/${idx}.tsx`).
+        "src/components/docs/playground/*.tsx",
+        "src/examples/*/*/*.tsx",
+        // Cloudflare Pages Functions, deployed next to the static export.
+        "functions/**/*.ts",
+        // Run by hand, from lighthouserc.json or from the build (see each file's header).
+        "scripts/*.mjs"
+      ]
+    },
+    "apps/mobile": {
+      // knip's expo plugin assumes expo-updates unless app.json turns updates off; the app ships no OTA updates.
+      "ignoreDependencies": ["expo-updates"]
+    },
+    "packages/core": {
+      "entry": ["tsup.config.ts"]
+    },
+    "packages/diagram": {
+      "entry": ["tsup.config.ts"],
+      // Its stories run in packages/react's Storybook, which has @storybook/react.
+      "ignoreDependencies": ["@storybook/react", "@tailwindcss/cli"]
+    },
+    "packages/elements": {
+      "entry": ["tsup.config.ts"],
+      // Stories run in packages/react's Storybook. @nexub/tokens orders the turbo build: the
+      // style test reads tokens/dist/css.
+      "ignoreDependencies": ["@storybook/react", "react", "@nexub/tokens"]
+    },
+    "packages/genui": {
+      "entry": ["tsup.config.ts", "scripts/*.mjs"],
+      "ignoreDependencies": ["@storybook/react"]
+    },
+    "packages/icons": {
+      "entry": ["tsup.config.ts", "scripts/*.mjs"]
+    },
+    "packages/marketing": {
+      "entry": ["tsup.config.ts"],
+      // @tailwindcss/cli: run as node_modules/.bin/tailwindcss by react/scripts/build-nexub-layer.mjs.
+      // @nexub/themes: @import-ed by src/styles.css.
+      "ignoreDependencies": ["@tailwindcss/cli", "@nexub/themes"]
+    },
+    "packages/patterns": {
+      "entry": ["tsup.config.ts"],
+      "ignoreDependencies": ["@storybook/react", "@tailwindcss/cli"]
+    },
+    "packages/react": {
+      "entry": [
+        "tsup.config.ts",
+        "scripts/*.mjs",
+        "visual/*.mjs"
+      ],
+      "playwright": { "config": ["visual/playwright.config.ts"] },
+      // @tailwindcss/cli: run as node_modules/.bin/tailwindcss by scripts/build-nexub-layer.mjs.
+      // babel-plugin-react-compiler: named as a string in vitest.config.ts (test:compiler).
+      "ignoreDependencies": ["@tailwindcss/cli", "babel-plugin-react-compiler"]
+    },
+    "packages/react-native": {
+      "entry": ["babel.build.config.js"],
+      // Optional peer, loaded in a try/catch (src/components/qr.tsx); without it the scanner shows its fallback.
+      "ignoreDependencies": ["expo-camera"],
+      // Jest's own babel-jest, named in the jest transform config.
+      "ignoreUnresolved": ["babel-jest"]
+    },
+    "packages/themes": {
+      // Copied into src/fonts by scripts/build-fonts.mjs; knip does not read that path.
+      "ignoreDependencies": ["@fontsource-variable/plus-jakarta-sans"]
+    }
+  }
+}

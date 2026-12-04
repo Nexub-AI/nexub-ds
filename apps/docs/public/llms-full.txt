@@ -111,7 +111,7 @@ Copy is clear, direct, human and confident. Use sentence case, active voice, con
 
 # Tokens
 
-Nexub DS v12.8.0. Every token is a CSS custom property from `@nexub/tokens/css` (loaded by `@nexub/themes/base`).
+Nexub DS v12.9.0. Every token is a CSS custom property from `@nexub/tokens/css` (loaded by `@nexub/themes/base`).
 The Tailwind preset (`@nexub/tokens/tailwind`) maps them to utilities. Never hardcode a hex, px spacing or shadow that a token covers.
 
 ## Color roles
@@ -352,7 +352,7 @@ Use springs, not durations. Each spring has a paired easing and duration:
 
 # Component index
 
-Nexub DS v12.8.0. Open `components/<slug>.md` for props, examples and accessibility notes.
+Nexub DS v12.9.0. Open `components/<slug>.md` for props, examples and accessibility notes.
 Never use a component marked deprecated.
 
 ## Components — Actions
@@ -5260,8 +5260,8 @@ Modal dialog built on Radix UI. Fully accessible with focus trapping and ARIA ro
 | `open` | `boolean` |  | Controlled open state. |
 | `onOpenChange` | `(open: boolean) => void` |  | Callback when open state changes. |
 | `defaultOpen` | `boolean` | `false` | Uncontrolled initial open state. |
-| `surface` | `'solid' \| 'glass'` | `'solid'` | Glass material on Dialog.Content — see Foundations → Materials. |
-| `maxHeight` | `string` |  | 11.5 (Dialog.Content): the tallest the dialog gets before its content scrolls, e.g. "32rem". Set through CSSOM (strict CSP safe). |
+| `Dialog.Content surface` | `'solid' \| 'glass'` | `'solid'` | Glass material — see Foundations → Materials. |
+| `Dialog.Content maxHeight` | `string` |  | 11.5: the tallest the dialog gets before its content scrolls, e.g. "32rem". Set through CSSOM (strict CSP safe). |
 
 ## Example: Default
 
@@ -13881,7 +13881,7 @@ Floating label that appears on hover. Built on Radix UI Tooltip.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `content` (required) | `React.ReactNode` |  | Content shown inside the tooltip. |
+| `label` (required) | `React.ReactNode` |  | Content shown inside the tooltip. |
 | `side` | `'top' \| 'right' \| 'bottom' \| 'left'` | `'top'` | Preferred side to open. |
 | `delayDuration` | `number` | `700` | Delay in ms before tooltip opens. |
 

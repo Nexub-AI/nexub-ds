@@ -3,7 +3,7 @@
 // slugs that read it under `$extensions["dev.nexub"].docs`). Pure and import-free
 // so the docs tests can run it.
 
-export interface ComponentTokenRow {
+interface ComponentTokenRow {
   /** The CSS custom property, e.g. `--button-filled-bg`. */
   name: string;
   /** DTCG type: `color` or `dimension`. */

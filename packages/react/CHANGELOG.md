@@ -1,5 +1,30 @@
 # @nexub/react
 
+## 12.9.0
+
+### Minor Changes
+
+- 220a55b: `DropdownMenu.Content` now renders in a portal by default; pass `portal={false}` for the old in-place rendering. A menu opened inside a table's scroll box (`overflow-x-auto`) or any other `overflow` parent is no longer clipped or drawn over the rows. This is a fix shipped in a minor: the owner approved the default change for 12.9 (an exception to the "defaults change only in a major" rule, for this change only).
+
+  - New props on `DropdownMenu.Content`: `portal?: boolean` (default `true`) and `container?: HTMLElement | null` (the element the portal renders into, default `document.body`).
+  - `DropdownMenu.Portal` is still exported. Wrapping `Content` in it keeps working and does not portal twice; the wrapper is now optional.
+  - Submenus (`SubContent`) render inside the portalled menu as before. The `sheet` bottom sheet below `md` is unchanged.
+  - Theming: like `Select`, a portalled menu leaves a theme scope set on a block inside the page (`data-theme` or `data-product` on a wrapper, not on `<html>`) and takes the page's theme. To keep a scoped theme, pass `container` (an element inside the scoped wrapper) or `portal={false}`.
+  - Tests that looked for the open menu inside the render container should query `document` / `screen` instead.
+
+- 83fad5e: 12.9 WorldMap.
+
+  - **`@nexub/react`**: new `WorldMap` (`alpha`), a dotted world map with one dot per country, sized by value: `<WorldMap points={[{ country: 'SG', value: 42, label: '42 tenants' }]} onSelect={(code) => …} />`. `country` is an ISO 3166-1 alpha-2 code; dots grow on a square-root scale, and hover or focus shows the flag, the country name (from `Intl.DisplayNames` in the provider locale) and the label or `formatValue(value)`. Every point is in the tab order with a name, Enter and Space call `onSelect`, and a visually hidden table lists every country. Unknown codes are skipped with a warning in development. No geo library: the land is a precomputed grid from Natural Earth (public domain), about 2 kB gzipped. Strict-CSP safe, light and dark, any `data-product`.
+  - **`@nexub/core`**: `worldMap` ("World map") and `worldMapCountry` ("Country") messages, to translate WorldMap's name and table heading.
+  - **Native parity:** gap. `@nexub/react-native` has no WorldMap yet; on phones, list the countries and counts.
+
+### Patch Changes
+
+- Updated dependencies [220a55b]
+- Updated dependencies [83fad5e]
+  - @nexub/icons@12.9.0
+  - @nexub/core@12.9.0
+
 ## 12.8.0
 
 ### Minor Changes

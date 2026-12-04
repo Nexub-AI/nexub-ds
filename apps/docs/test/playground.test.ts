@@ -96,7 +96,7 @@ test('the generated files are up to date and the generator is deterministic', as
 // Pages without a playground or states gallery. A new component must either get a
 // base module from its first example or be added here with the reason the generator gives.
 const NO_PLAYGROUND = [
-  'action-bar', 'alert-dialog', 'app-shell', 'aspect-ratio', 'aurora', 'box', 'breadcrumb', 'check-list', 'combobox',
+  'action-bar', 'app-shell', 'aspect-ratio', 'aurora', 'box', 'breadcrumb', 'check-list', 'combobox',
   'context-menu', 'dropdown-menu', 'filter-builder', 'form', 'form-field', 'keyboard-shortcut', 'menubar', 'motion-reveal',
   'navigation-menu', 'plan-tracker', 'scroll-progress', 'shared-element', 'streaming-text', 'toast',
 ];

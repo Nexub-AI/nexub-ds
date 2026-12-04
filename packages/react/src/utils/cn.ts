@@ -37,6 +37,11 @@ const twMerge = extendTailwindMerge({
       duration: [{ duration: springs }],
       'outline-style': [{ outline: [''] }],
     },
+    // A text size sets its own line height, so it replaces an earlier `leading-*`
+    // (Tailwind 4's `text-sm` is `font-size` plus `line-height`). tailwind-merge
+    // 3.7.1 stopped treating the two as a conflict; components are built and
+    // tested on this rule, so keep it whichever 3.x version the app installs.
+    conflictingClassGroups: { 'font-size': ['leading'] },
   },
 });
 

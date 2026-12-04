@@ -8,8 +8,8 @@ import { useIsomorphicLayoutEffect } from '../../hooks/useIsomorphicLayoutEffect
 import { disabledText, pressable } from '../../utils/control.js';
 import { useNexubMessages } from '../NexubProvider/NexubProvider.js';
 
-export const ZOOM_MIN = 0.25;
-export const ZOOM_MAX = 2;
+const ZOOM_MIN = 0.25;
+const ZOOM_MAX = 2;
 /** The steps the buttons and + / - keys move through, like a browser's zoom. */
 const STEPS = [0.25, 0.33, 0.5, 0.67, 0.75, 0.9, 1, 1.1, 1.25, 1.5, 1.75, 2];
 const stepUp = (z: number) => STEPS.find((s) => s > z + 0.001) ?? ZOOM_MAX;

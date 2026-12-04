@@ -53,7 +53,7 @@ export function palettes() {
 //
 // Primary leads with the Nexub mark's indigo (--color-brand-mark-1) instead of
 // the M3-adjacent #0059c8. It shares Leap's hue family (#6366f1, hue 285).
-export const SIGNATURE_SEED = '#242cdd';
+const SIGNATURE_SEED = '#242cdd';
 // Neutrals instead of the brand-tinted lavender (chroma 4/8 at hue 255):
 // surfaces at zero chroma (true grey), and a faint warm cast (hue 70) only on
 // neutral-variant (secondary text, outlines). HCT tints near-white tones hard,
@@ -126,7 +126,7 @@ const decls = (roles, level, p3 = false) =>
 // under protanopia/deuteranopia/tritanopia simulation in both schemes, and
 // every series clears 3:1 on surface and surface-container (WCAG 1.4.11).
 // generate.test.mjs checks both.
-export const CHART = [
+const CHART = [
   [268, 40, 74],
   [70, 55, 70],
   [165, 40, 74],
@@ -139,9 +139,9 @@ export const CHART = [
 export const chartCategorical = () =>
   CHART.map(([h, l, d]) => [l, d].map((t) => hexFromArgb(Hct.from(h, 80, t).toInt())));
 // Sequential: primary, light → strong (light 90→30, dark 20→80).
-export const CHART_SEQ = [90, 80, 70, 60, 50, 40, 30].map((l, i) => ['primary', l, 20 + i * 10]);
+const CHART_SEQ = [90, 80, 70, 60, 50, 40, 30].map((l, i) => ['primary', l, 20 + i * 10]);
 // Diverging: error → neutral → primary; the midpoint sits near the surface.
-export const CHART_DIV = [
+const CHART_DIV = [
   ['error', 40, 80],
   ['error', 60, 60],
   ['error', 80, 40],
@@ -160,7 +160,7 @@ export const CHART_KEYS = [
 // one per chart series so a category keeps its colour between a chip and a
 // chart. Each has a text colour for surfaces and a container pair; all three
 // clear 4.5:1 in both schemes (generate.test.mjs).
-export const CATEGORIES = ['blue', 'amber', 'emerald', 'pink', 'violet', 'cyan', 'red', 'lime'];
+const CATEGORIES = ['blue', 'amber', 'emerald', 'pink', 'violet', 'cyan', 'red', 'lime'];
 const hct = (h, c, t) => hexFromArgb(Hct.from(h, c, t).toInt());
 export const categoryColors = () =>
   CATEGORIES.map((name, i) => {
