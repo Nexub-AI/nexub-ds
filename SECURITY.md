@@ -75,7 +75,6 @@ Checked on every PR by `scripts/check-supply-chain.mjs`.
   |---|---|---|
   | GHSA-7pqw-9j4j-h8q3, GHSA-jmr9-qjv8-65gv | `extract-zip` (through Lighthouse CI → puppeteer-core) | It unpacks a browser download. Lighthouse CI uses the Chrome already on the runner and never downloads one. Not shipped |
   | GHSA-fc5q-39xc-vjpf | `picomatch` (through Changesets → micromatch, and tinyglobby) | A ReDoS on crafted glob patterns. Only our own build and release globs reach it, never user input. No patched version yet; remove this line when one ships. Not shipped |
-| GHSA-ghv9-86vm-4v8m | `cross-spawn` 7.0 (through Changesets → spawndamnit) | Command injection when spawning batch files on **Windows** only; CI and releases run on Linux, and Changesets only spawns our own git commands. A patched version (7.1.0, 2026-11-28) exists but is younger than the 7-day `minimumReleaseAge`. **Temporary, owner decision 2026-12-02:** on or after 2026-12-05 replace this ignore with a `cross-spawn@7` override to `^7.1.0`. Not shipped |
 
 - **CodeQL:** no open alert of high or critical severity. Blocking on every PR.
 - **OpenSSF Scorecard:** at least `scorecardMin` in `security-gates.json`, which only goes up, toward 8. Blocking on every push to `development`.
