@@ -29,11 +29,16 @@ const gc = vm.runInNewContext('gc') as () => void;
 
 type StoryModule = Parameters<typeof composeStories>[0];
 const modules = import.meta.glob<StoryModule>('./**/*.stories.tsx', { eager: true });
-const stories = Object.entries(modules).flatMap(([file, mod]) =>
-  Object.entries(composeStories(mod) as unknown as Record<string, React.ComponentType>).map(
-    ([name, S]) => [`${file.slice(2)} ${name}`, S] as const,
-  ),
-);
+// LEAK_SHARD=k/n (CI runs 4 shards in parallel) keeps every nth story, starting at the kth.
+const [shard = 1, shards = 1] = (process.env.LEAK_SHARD ?? '1/1').split('/').map(Number);
+const stories = Object.entries(modules)
+  .flatMap(([file, mod]) =>
+    Object.entries(composeStories(mod) as unknown as Record<string, React.ComponentType>).map(
+      ([name, S]) => [`${file.slice(2)} ${name}`, S] as const,
+    ),
+  )
+  .sort(([a], [b]) => (a < b ? -1 : 1))
+  .filter((_, i) => i % shards === shard - 1);
 
 // `file story` → `check` → why it is still listed. Shrink-only: a listed check that passes fails.
 // Checks: listeners, intervals, timeouts, nodes, heap.
@@ -176,8 +181,8 @@ describe.each(stories)('%s', (key, Story) => {
   });
 });
 
-// The harness must see a leak when there is one.
-describe('controls', () => {
+// The harness must see a leak when there is one (first shard only).
+describe.runIf(shard === 1)('controls', () => {
   it('reports a listener, an interval and a node that are never removed', async () => {
     const Leaky = () => {
       React.useEffect(() => {
