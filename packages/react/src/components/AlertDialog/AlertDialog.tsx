@@ -3,7 +3,7 @@
 import * as React from 'react';
 import * as RadixAlertDialog from '@radix-ui/react-alert-dialog';
 import { cn } from '../../utils/cn.js';
-import { dialogSurface, overlaySurface, scrim } from '../../utils/surface.js';
+import { dialogSurface, overlaySurface, scrim } from '../../utils/overlay.js';
 import { Button, buttonVariants } from '../Button/Button.js';
 import { Input } from '../Input/Input.js';
 import { Textarea } from '../Textarea/Textarea.js';

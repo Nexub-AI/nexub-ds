@@ -4,7 +4,7 @@ import * as React from 'react';
 import * as RadixDialog from '@radix-ui/react-dialog';
 import { cn } from '../../utils/cn.js';
 import type { Size } from '../../utils/control.js';
-import { dialogSurface, overlaySurface, scrim } from '../../utils/surface.js';
+import { dialogSurface, overlaySurface, scrim } from '../../utils/overlay.js';
 import { glassSurfaceClass, type SurfaceValue } from '../../utils/glass.js';
 import { ClassLockOverlay, ScrollLockContext, type ScrollLock } from '../../hooks/useClassScrollLock.js';
 import { useMediaQuery } from '../../hooks/useMediaQuery.js';
