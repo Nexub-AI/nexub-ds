@@ -1,5 +1,11 @@
 # @nexub/icons
 
+## 12.10.0
+
+### Patch Changes
+
+- a76d815: `@nexub/icons` now requires `lucide-react` ^1.80.0 and `@nexub/react-native` requires `lucide-react-native` ^1.80.0 (was ^1.74.0). No icon or API changes; the screenshots of every story are unchanged.
+
 ## 12.9.0
 
 ### Minor Changes
