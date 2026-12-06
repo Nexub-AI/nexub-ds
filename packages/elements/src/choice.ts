@@ -27,7 +27,7 @@ const TYPEAHEAD_MS = 500;
 export const fold = (s: string): string => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 
 /** The options written as child `<option>`s, under their `<optgroup>`s. */
-export function childOptions(host: Element): NxOption[] {
+function childOptions(host: Element): NxOption[] {
   return Array.from(host.querySelectorAll('option'), (o) => {
     const group = o.parentElement?.localName === 'optgroup' ? (o.parentElement as HTMLOptGroupElement) : undefined;
     return { value: o.value, label: o.label, disabled: o.disabled || Boolean(group?.disabled), group: group?.label || undefined };
