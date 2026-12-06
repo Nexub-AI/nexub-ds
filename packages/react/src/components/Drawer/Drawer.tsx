@@ -5,7 +5,7 @@ import type * as DialogPrimitive from '@radix-ui/react-dialog';
 import { Slot } from '@radix-ui/react-slot';
 import { Drawer as VaulDrawer } from '../../vendor/vaul.js';
 import { cn } from '../../utils/cn.js';
-import { scrim } from '../../utils/surface.js';
+import { scrim } from '../../utils/overlay.js';
 import { useClassScrollLock } from '../../hooks/useClassScrollLock.js';
 import { glassSurfaceClass, type SurfaceValue } from '../../utils/glass.js';
 

@@ -55,11 +55,6 @@
     "prs": [834],
     "feature": "agent parts: ToolCall states, approval edit path, DiffReview"
   },
-  "react/AppShell": {
-    "release": "12.2",
-    "prs": [804],
-    "feature": "AppShell.Main relative and collapsible Sidebar.Group"
-  },
   "react/Avatar": { "release": "12.2", "prs": [802], "feature": "AgentAvatar (agent identity)" },
   "react/Badge": { "release": "12.2", "prs": [802], "feature": "AgentBadge (agent identity)" },
   "react/Chart": {
@@ -104,5 +99,85 @@
     "release": "12.2",
     "prs": [803],
     "feature": "Conversation DateSeparator, \"Jump to newest\" and a thinking slot"
+  },
+  "react/DropdownMenu": {
+    "release": "12.9",
+    "prs": [880],
+    "feature": "DropdownMenu.Content portals by default (portal and container props, no double portal inside DropdownMenu.Portal); measured 2,473 B in 12.11"
+  },
+  "react/Fieldset": {
+    "release": "12.10",
+    "prs": [891],
+    "feature": "under 1 kB: measured 922 B in 12.11 (16% below 1,100), but budgets round up to 100 B, so it records as 1,000; the cn() text-size/leading rule (#891) is what took it over 900"
+  },
+  "patterns/PageFrame": {
+    "release": "11.7",
+    "prs": [749],
+    "feature": "page template strings split by area (PageFrame/messages/*.ts) so each template entry ships only its own (1.5–2.1 kB smaller each); PageFrame still exports them all (defaultPageTemplateMessages), now as one chunk per area"
+  },
+  "react/ScrollArea": {
+    "release": "none",
+    "prs": [],
+    "feature": "about 1 kB: measured 1,030 B in 12.11 (14% below 1,200), but budgets round up to 100 B, so it records as 1,100; most of it is cn()"
+  },
+  "react/SharedElement": {
+    "release": "none",
+    "prs": [],
+    "feature": "under 1 kB: measured 409 B in 12.11 (18% below 500), but budgets round up to 100 B, so it records as 500"
+  },
+  "react/VisuallyHidden": {
+    "release": "none",
+    "prs": [],
+    "feature": "a one-line re-export of Radix VisuallyHidden: measured 176 B in 12.11, and 100 B rounding can't record it below 200"
+  },
+  "marketing/CTABand": {
+    "release": "none",
+    "prs": [],
+    "feature": "under 1 kB: measured 548 B in 12.11 (9% below 600), but budgets round up to 100 B, so it records as 600"
+  },
+  "marketing/FAQ": {
+    "release": "none",
+    "prs": [],
+    "feature": "under 1 kB: measured 445 B in 12.11 (11% below 500), but budgets round up to 100 B, so it records as 500"
+  },
+  "marketing/Products": {
+    "release": "none",
+    "prs": [],
+    "feature": "under 1 kB: measured 727 B in 12.11 (9% below 800), but budgets round up to 100 B, so it records as 800"
+  },
+  "marketing/Testimonials": {
+    "release": "none",
+    "prs": [],
+    "feature": "under 1 kB: measured 823 B in 12.11 (9% below 900), but budgets round up to 100 B, so it records as 900"
+  },
+  "icons": {
+    "release": "12.9",
+    "prs": [880],
+    "feature": "not grown except the Fingerprint icon (#880); measured 7,759 B in 12.11. What is left is one /* @__PURE__ */ createIcon() per icon, which apps' bundlers need to drop unused icons, and the Nexub mark's path data"
+  },
+  "icons/native": {
+    "release": "12.9",
+    "prs": [880],
+    "feature": "not grown except the Fingerprint icon (#880); measured 7,600 B in 12.11. Same as icons: one /* @__PURE__ */ wrapper per icon and the Nexub mark's path data"
+  },
+  "patterns/styles.css": {
+    "release": "none",
+    "prs": [],
+    "feature": "not grown (measured 5,185 B in 12.11): prebuilt Tailwind utilities for the classes the patterns use, already minified; a 10% cut would mean changing CSS rules"
+  },
+  "marketing/styles.css": {
+    "release": "none",
+    "prs": [],
+    "feature": "not grown (measured 2,893 B in 12.11): prebuilt Tailwind utilities for the marketing sections' classes, already minified; a 10% cut would mean changing CSS rules"
+  },
+  "diagram/styles.css": {
+    "release": "none",
+    "prs": [],
+    "feature": "not grown (measured 4,687 B in 12.11): diagram/theme.css plus the prebuilt utilities the diagram uses, already minified"
+  },
+  "diagram/theme.css": {
+    "release": "none",
+    "prs": [],
+    "feature": "not grown (measured 3,267 B in 12.11): mostly React Flow's own base.css (third-party, imported as is) plus its theming on the Nexub tokens"
   }
 }

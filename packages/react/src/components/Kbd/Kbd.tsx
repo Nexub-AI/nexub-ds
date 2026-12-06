@@ -4,7 +4,8 @@ import { cn } from '../../utils/cn.js';
 export interface KbdProps extends React.HTMLAttributes<HTMLElement> {}
 
 export const Kbd = React.forwardRef<HTMLElement, KbdProps>(
-  ({ className, children, ...rest }, ref) => {
+  // children travel in `rest`.
+  ({ className, ...rest }, ref) => {
     return (
       <kbd
         ref={ref as React.Ref<HTMLElement>}
@@ -19,9 +20,7 @@ export const Kbd = React.forwardRef<HTMLElement, KbdProps>(
           className,
         )}
         {...rest}
-      >
-        {children}
-      </kbd>
+      />
     );
   },
 );
