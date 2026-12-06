@@ -12,6 +12,7 @@ export interface PackageInfo {
   group: string;
 }
 
+/** @public Read by scripts/build-ai-docs.mjs, which imports this file by path. */
 export const PACKAGES: Record<DocsPackage, PackageInfo> = {
   '@nexub/react': { kind: 'components', group: 'Components' },
   '@nexub/patterns': { kind: 'patterns', group: 'Patterns' },

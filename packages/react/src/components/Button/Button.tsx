@@ -12,7 +12,6 @@ import { disabledContainer, disabledText, pressable } from '../../utils/control.
 import { glassSurfaceClass } from '../../utils/glass.js';
 
 export type { ToneValue };
-export { toneTextClasses } from '../../utils/control.js';
 
 // Tone overrides the variant colour with a solid role (or brand palette tone
 // 40/80) and its on-color. Hover/press come from the state layer. Static

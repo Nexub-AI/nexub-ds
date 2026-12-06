@@ -5,7 +5,7 @@ import { SegmentedControl, Text } from '@nexub/react';
 
 export type PreviewBg = 'grid' | 'dotted' | 'solid' | 'transparent';
 export type PreviewWidth = 'full' | '768' | '480' | '360';
-export type PreviewDir = 'ltr' | 'rtl';
+type PreviewDir = 'ltr' | 'rtl';
 
 export interface PreviewToolbarState {
   bg: PreviewBg;

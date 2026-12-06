@@ -19,7 +19,7 @@ export type Level = 'standard' | 'medium' | 'high';
 export type Scheme = 'light' | 'dark';
 
 export const LEVELS: Level[] = ['standard', 'medium', 'high'];
-export const SCHEMES: Scheme[] = ['light', 'dark'];
+const SCHEMES: Scheme[] = ['light', 'dark'];
 export const HEX = /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i;
 
 /** The surfaces an accent is read on (the same list the seed tests check). */

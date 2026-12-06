@@ -620,7 +620,7 @@ export function ExpressiveMoneyInput({
   const sep = new Intl.NumberFormat(loc).format(1.5).replace(/\p{Nd}/gu, '') || '.';
   const [text, setText] = React.useState(value == null ? '' : String(value).replace('.', sep));
   const press = (k: string) => {
-    let next = text;
+    let next: string;
     if (k === 'delete') next = text.slice(0, -1);
     else if (k === sep) next = digits === 0 || text.includes(sep) ? text : (text || '0') + sep;
     else {

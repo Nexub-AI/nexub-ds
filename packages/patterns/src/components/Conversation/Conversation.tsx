@@ -57,7 +57,7 @@ export interface ConversationProps extends Omit<React.HTMLAttributes<HTMLDivElem
 }
 
 /** Within this distance of the bottom counts as "at the bottom". */
-export const STICK_THRESHOLD = 48;
+const STICK_THRESHOLD = 48;
 
 function atBottom(el: HTMLElement) {
   return el.scrollHeight - el.scrollTop - el.clientHeight <= STICK_THRESHOLD;

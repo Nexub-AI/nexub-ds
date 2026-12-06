@@ -10,7 +10,7 @@ Floating label that appears on hover. Built on Radix UI Tooltip.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `content` (required) | `React.ReactNode` |  | Content shown inside the tooltip. |
+| `label` (required) | `React.ReactNode` |  | Content shown inside the tooltip. |
 | `side` | `'top' \| 'right' \| 'bottom' \| 'left'` | `'top'` | Preferred side to open. |
 | `delayDuration` | `number` | `700` | Delay in ms before tooltip opens. |
 

@@ -17,7 +17,7 @@ import type { ComponentStatus } from './types';
 export const NATIVE_STATUS: ComponentStatus = 'alpha';
 
 /** A live preview in apps/mobile (its preview manifest), so a typo fails tsc. */
-export type PreviewSlug =
+type PreviewSlug =
   | keyof typeof previewManifest.components
   | `pattern/${keyof typeof previewManifest.patterns & string}`;
 
