@@ -30,18 +30,4 @@ export default function Example() {
 }
 ```
 
-## Example: With dividers
-
-```tsx
-import { Stack, Separator, Text } from '@nexub/react';
-
-export default function Example() {
-  return (
-    <Stack gap="md" divider={<Separator />} className="w-55">
-      <Text size="body-sm">First item</Text>
-      <Text size="body-sm">Second item</Text>
-      <Text size="body-sm">Third item</Text>
-    </Stack>
-  );
-}
-```
+More examples (With dividers): https://nexub-ds-docs.pages.dev/components/stack

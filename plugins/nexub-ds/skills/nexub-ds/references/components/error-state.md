@@ -31,18 +31,4 @@ export default function Example() {
 }
 ```
 
-## Example: Warning
-
-```tsx
-import { ErrorState } from '@nexub/react';
-
-export default function Example() {
-  return (
-    <ErrorState
-      tone="warning"
-      title="Connection issue"
-      description="Check your network and try again."
-    />
-  );
-}
-```
+More examples (Warning): https://nexub-ds-docs.pages.dev/components/error-state

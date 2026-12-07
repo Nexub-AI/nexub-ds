@@ -26,19 +26,4 @@ export default function Example() {
 }
 ```
 
-## Example: Nested
-
-```tsx
-import { Box, Heading, Text } from '@nexub/react';
-
-export default function Example() {
-  return (
-    <Box className="p-6 bg-surface-container-low rounded-shape-container">
-      <Heading size="h4">Section title</Heading>
-      <Box className="p-3 bg-surface rounded-shape-field mt-2">
-        <Text size="body-sm">Nested box content</Text>
-      </Box>
-    </Box>
-  );
-}
-```
+More examples (Nested): https://nexub-ds-docs.pages.dev/components/box

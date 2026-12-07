@@ -28,28 +28,4 @@ export default function Example() {
 }
 ```
 
-## Example: Read-only
-
-```tsx
-import { Rating } from '@nexub/react';
-
-export default function Example() {
-  return <Rating value={4} readOnly />;
-}
-```
-
-## Example: Sizes
-
-```tsx
-import { Rating } from '@nexub/react';
-
-export default function Example() {
-  return (
-    <div className="flex flex-col gap-2 items-start">
-      <Rating size="sm" value={4} readOnly />
-      <Rating size="md" value={4} readOnly />
-      <Rating size="lg" value={4} readOnly />
-    </div>
-  );
-}
-```
+More examples (Read-only, Sizes): https://nexub-ds-docs.pages.dev/components/rating

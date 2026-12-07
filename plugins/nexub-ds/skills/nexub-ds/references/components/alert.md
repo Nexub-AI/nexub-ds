@@ -40,33 +40,4 @@ export default function Example() {
 }
 ```
 
-## Example: Tones
-
-```tsx
-import { Alert } from '@nexub/react';
-
-export default function Example() {
-  return (
-    <div className="flex flex-col gap-2 items-start w-full max-w-120">
-      <Alert tone="info" title="Info">Informational message.</Alert>
-      <Alert tone="success" title="Success">Operation completed successfully.</Alert>
-      <Alert tone="warning" title="Warning">Something needs your attention.</Alert>
-      <Alert tone="danger" title="Error">Something went wrong.</Alert>
-    </div>
-  );
-}
-```
-
-## Example: Dismissible
-
-```tsx
-import { Alert } from '@nexub/react';
-
-export default function Example() {
-  return (
-    <div className="w-full max-w-120">
-      <Alert tone="success" title="Saved" onClose={() => {}}>Your changes have been saved.</Alert>
-    </div>
-  );
-}
-```
+More examples (Tones, Dismissible): https://nexub-ds-docs.pages.dev/components/alert

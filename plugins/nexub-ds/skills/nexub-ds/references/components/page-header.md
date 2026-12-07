@@ -35,31 +35,6 @@ export default function Example() {
 }
 ```
 
-## Example: With breadcrumb
-
-```tsx
-import { Breadcrumb, Button, PageHeader } from '@nexub/react';
-
-export default function Example() {
-  return (
-    <PageHeader
-      className="w-full"
-      level={2}
-      breadcrumb={
-        <Breadcrumb.Root>
-          <Breadcrumb.List>
-            <Breadcrumb.Item><Breadcrumb.Link href="#">Projects</Breadcrumb.Link></Breadcrumb.Item>
-            <Breadcrumb.Separator />
-            <Breadcrumb.Item><Breadcrumb.Page>Billing service</Breadcrumb.Page></Breadcrumb.Item>
-          </Breadcrumb.List>
-        </Breadcrumb.Root>
-      }
-      title="Billing service"
-      description="Updated 2 hours ago"
-      actions={<Button variant="outlined">Settings</Button>}
-    />
-  );
-}
-```
+More examples (With breadcrumb): https://nexub-ds-docs.pages.dev/components/page-header
 
 Related: [breadcrumb](breadcrumb.md), [app-shell](app-shell.md), [heading](heading.md)

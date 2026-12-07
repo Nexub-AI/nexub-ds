@@ -31,33 +31,4 @@ export default function Example() {
 }
 ```
 
-## Example: Space between
-
-```tsx
-import { Flex, Badge } from '@nexub/react';
-
-export default function Example() {
-  return (
-    <Flex justify="between" className="w-full max-w-80">
-      <Badge tone="success">Active</Badge>
-      <Badge tone="neutral">Draft</Badge>
-    </Flex>
-  );
-}
-```
-
-## Example: Wrap
-
-```tsx
-import { Flex, Badge } from '@nexub/react';
-
-export default function Example() {
-  return (
-    <Flex gap="sm" wrap className="max-w-65">
-      {['React', 'TypeScript', 'Tailwind', 'Radix UI', 'Storybook'].map((t) => (
-        <Badge key={t} tone="info">{t}</Badge>
-      ))}
-    </Flex>
-  );
-}
-```
+More examples (Space between, Wrap): https://nexub-ds-docs.pages.dev/components/flex

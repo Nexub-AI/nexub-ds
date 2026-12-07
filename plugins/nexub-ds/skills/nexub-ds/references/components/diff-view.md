@@ -37,40 +37,7 @@ export default function Example() {
 }
 ```
 
-## Example: DiffReview: review file by file
-
-DiffReview (beta, 12.4) lists an agent’s changed files. Each file collapses, shows its added and removed line counts, and has its own Accept and Reject; the summary counts what is accepted, rejected and still to review.
-
-```tsx
-import * as React from 'react';
-import { DiffReview, type DiffDecision } from '@nexub/react';
-
-const files = [
-  {
-    file: 'templates/reminder.ts',
-    diff: `@@ -3,4 +3,4 @@
- export const reminder = {
--  subject: 'Invoice overdue',
-+  subject: 'A friendly reminder about your invoice',
-   tone: 'polite',
- };`,
-  },
-  {
-    file: 'jobs/schedule.ts',
-    diff: `@@ -10,3 +10,4 @@
- export const schedule = {
--  cadence: 'daily',
-+  cadence: 'weekly',
-+  skipWeekends: true,
- };`,
-  },
-];
-
-export default function Example() {
-  const [decisions, setDecisions] = React.useState<Record<string, DiffDecision>>({});
-  return <DiffReview className="w-full" files={files} decisions={decisions} onDecisionsChange={setDecisions} />;
-}
-```
+More examples (DiffReview: review file by file): https://nexub-ds-docs.pages.dev/components/diff-view
 
 ## Accessibility
 

@@ -36,42 +36,6 @@ export default function Example() {
 }
 ```
 
-## Example: With CheckListItem
-
-```tsx
-import { CheckList, CheckListItem } from '@nexub/react';
-
-export default function Example() {
-  return (
-    <CheckList aria-label="Password requirements">
-      <CheckListItem>At least 12 characters</CheckListItem>
-      <CheckListItem>One number <span className="text-on-surface-muted">(0–9)</span></CheckListItem>
-      <CheckListItem>Not used on another account</CheckListItem>
-    </CheckList>
-  );
-}
-```
-
-## Example: Done and pending
-
-Setup steps with a status each.
-
-```tsx
-import { CheckList } from '@nexub/react';
-
-export default function Example() {
-  return (
-    <CheckList
-      aria-label="Workspace setup"
-      items={[
-        { label: 'Create workspace', status: 'done' },
-        { label: 'Connect bank account', status: 'done' },
-        { label: 'Invite your team', status: 'pending' },
-        { label: 'Send first invoice', status: 'pending' },
-      ]}
-    />
-  );
-}
-```
+More examples (With CheckListItem, Done and pending): https://nexub-ds-docs.pages.dev/components/check-list
 
 Related: [plan-tracker](plan-tracker.md)

@@ -16,16 +16,4 @@ export default function Example() {
 }
 ```
 
-## Example: In heading
-
-```tsx
-import { Heading, TextGradient } from '@nexub/react';
-
-export default function Example() {
-  return (
-    <Heading size="h2">
-      <TextGradient>Build faster, ship consistently</TextGradient>
-    </Heading>
-  );
-}
-```
+More examples (In heading): https://nexub-ds-docs.pages.dev/components/text-gradient

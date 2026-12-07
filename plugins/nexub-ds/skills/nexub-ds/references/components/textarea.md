@@ -27,28 +27,4 @@ export default function Example() {
 }
 ```
 
-## Example: Sizes
-
-```tsx
-import { Textarea } from '@nexub/react';
-
-export default function Example() {
-  return (
-    <div className="flex flex-col gap-2 items-start w-70">
-      <Textarea size="sm" placeholder="Small" rows={2} />
-      <Textarea size="md" placeholder="Medium" rows={3} />
-      <Textarea size="lg" placeholder="Large" rows={4} />
-    </div>
-  );
-}
-```
-
-## Example: Invalid
-
-```tsx
-import { Textarea } from '@nexub/react';
-
-export default function Example() {
-  return <div className="w-70"><Textarea invalid placeholder="This field has an error" /></div>;
-}
-```
+More examples (Sizes, Invalid): https://nexub-ds-docs.pages.dev/components/textarea

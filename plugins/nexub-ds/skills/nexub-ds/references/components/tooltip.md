@@ -30,18 +30,4 @@ export default function Example() {
 }
 ```
 
-## Example: Sides
-
-```tsx
-import { TooltipProvider, Tooltip, Button } from '@nexub/react';
-
-export default function Example() {
-  return (
-    <TooltipProvider>
-      <Tooltip label="This is a tooltip" side="top">
-        <Button variant="outlined">Hover me</Button>
-      </Tooltip>
-    </TooltipProvider>
-  );
-}
-```
+More examples (Sides): https://nexub-ds-docs.pages.dev/components/tooltip
