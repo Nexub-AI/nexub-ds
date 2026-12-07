@@ -115,7 +115,10 @@ function a11yReport() {
   };
 }
 
-function componentMd(e) {
+// The plugin copy keeps only the first example and links the rest: the Claude plugin
+// directory takes at most 500 KiB of text from an organization that isn't Verified
+// (12.10.0 was refused at 626 KiB). llms-full.txt keeps every example (full = true).
+function componentMd(e, { full = false } = {}) {
   const { meta, props, examples, usage, a11y } = e;
   const out = [`# ${meta.title}`, ''];
   if (meta.status === 'deprecated') {
@@ -142,10 +145,14 @@ function componentMd(e) {
     out.push('');
   }
   const kind = docsKind(meta.package);
-  for (const [i, ex] of examples.entries()) {
+  const shown = full ? examples : examples.slice(0, 1);
+  for (const [i, ex] of shown.entries()) {
     out.push(`## Example: ${ex.title}`, '');
     if (ex.description) out.push(ex.description, '');
     out.push('```tsx', exampleCode(examplesDir, kind, meta.slug, i), '```', '');
+  }
+  if (shown.length < examples.length) {
+    out.push(`More examples (${examples.slice(shown.length).map((ex) => ex.title).join(', ')}): ${docsUrl(e)}`, '');
   }
   if (a11y) {
     out.push('## Accessibility', '');
@@ -349,7 +356,7 @@ function llmsTxt() {
 }
 
 const llmsFullTxt = (files) =>
-  [stripFrontmatter(readFileSync(join(skill, 'SKILL.md'), 'utf8')), files['tokens.md'], files['components.md'], ...entries.map((e) => files[`components/${e.meta.slug}.md`]), files['react-native.md']].join('\n\n---\n\n');
+  [stripFrontmatter(readFileSync(join(skill, 'SKILL.md'), 'utf8')), files['tokens.md'], files['components.md'], ...entries.map((e) => componentMd(e, { full: true })), files['react-native.md']].join('\n\n---\n\n');
 
 // ─── Write / check ───────────────────────────────────────────────────────────
 
@@ -370,6 +377,18 @@ const outputs = {
   [join(root, 'packages/react/accessibility.json')]: JSON.stringify(a11yReport(), null, 2) + '\n',
 };
 
+// Plugin text budget: the directory limit is 512,000 bytes of non-image text for an
+// organization that isn't Verified. Fail 12,000 bytes before it, so CI stops a release the directory would refuse.
+const PLUGIN_TEXT_BUDGET = 500_000;
+const pluginText = Object.entries(outputs)
+  .filter(([p]) => p.startsWith(plugin))
+  .reduce((n, [, s]) => n + Buffer.byteLength(s), 0)
+  + ['README.md', 'skills/nexub-ds/SKILL.md'].reduce((n, f) => n + statSync(join(plugin, f)).size, 0);
+if (pluginText > PLUGIN_TEXT_BUDGET) {
+  console.error(`ai-docs: plugin text is ${pluginText} bytes, over the ${PLUGIN_TEXT_BUDGET}-byte budget (directory limit 512,000 for unverified organizations).`);
+  process.exit(1);
+}
+
 if (process.argv.includes('--check')) {
   const expected = new Set(Object.keys(outputs));
   const stale = Object.entries(outputs).filter(([p, s]) => !existsSync(p) || readFileSync(p, 'utf8') !== s).map(([p]) => p);
@@ -380,12 +399,12 @@ if (process.argv.includes('--check')) {
     for (const p of [...stale, ...orphans]) console.error(`  ${relative(root, p)}`);
     process.exit(1);
   }
-  console.log(`ai-docs: up to date (${Object.keys(outputs).length} files, v${version})`);
+  console.log(`ai-docs: up to date (${Object.keys(outputs).length} files, v${version}, plugin text ${pluginText} bytes)`);
 } else {
   rmSync(join(refs, 'components'), { recursive: true, force: true });
   for (const [p, s] of Object.entries(outputs)) {
     mkdirSync(dirname(p), { recursive: true });
     writeFileSync(p, s);
   }
-  console.log(`ai-docs: wrote ${Object.keys(outputs).length} files (v${version})`);
+  console.log(`ai-docs: wrote ${Object.keys(outputs).length} files (v${version}, plugin text ${pluginText} bytes)`);
 }

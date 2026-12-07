@@ -64,27 +64,7 @@ export default function Example() {
 }
 ```
 
-## Example: Several stages
-
-```tsx
-import { StageCounter } from '@nexub/react';
-
-export default function Example() {
-  return (
-    <StageCounter
-      aria-label="Filter orders by stage"
-      multiple
-      defaultValue={['new', 'packing']}
-      stages={[
-        { value: 'new', label: 'New', count: 18 },
-        { value: 'packing', label: 'Packing', count: 7 },
-        { value: 'shipped', label: 'Shipped', count: 342, failed: 2 },
-        { value: 'returned', label: 'Returned', count: 4, tone: 'danger' },
-      ]}
-    />
-  );
-}
-```
+More examples (Several stages): https://nexub-ds-docs.pages.dev/components/stage-counter
 
 ## Accessibility
 

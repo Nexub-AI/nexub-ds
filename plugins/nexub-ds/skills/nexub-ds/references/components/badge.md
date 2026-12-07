@@ -48,56 +48,7 @@ export default function Example() {
 }
 ```
 
-## Example: Variants
-
-```tsx
-import { Badge } from '@nexub/react';
-
-export default function Example() {
-  return (
-    <div className="flex gap-2 flex-wrap items-center justify-center">
-      <Badge variant="solid" tone="success">Solid</Badge>
-      <Badge variant="soft" tone="info">Soft</Badge>
-      <Badge variant="outline" tone="warning">Outline</Badge>
-    </div>
-  );
-}
-```
-
-## Example: With leading dot
-
-```tsx
-import { Badge } from '@nexub/react';
-
-export default function Example() {
-  return (
-    <div className="flex gap-2 flex-wrap items-center justify-center">
-      {(['success', 'danger', 'warning'] as const).map((t) => (
-        <Badge key={t} tone={t} leadingIcon={<span className="w-1.5 h-1.5 rounded-full bg-current inline-block" />}>
-          {t === 'success' ? 'Online' : t === 'danger' ? 'Offline' : 'Away'}
-        </Badge>
-      ))}
-    </div>
-  );
-}
-```
-
-## Example: Agent badge
-
-AgentBadge (12.2, beta) labels an AI agent in a chat header ("AI on your own key", "Buttons only"): a soft Badge with a leading sparkle. Pair it with `AgentAvatar`.
-
-```tsx
-import { AgentBadge } from '@nexub/react';
-
-export default function Example() {
-  return (
-    <div className="flex gap-2 flex-wrap items-center justify-center">
-      <AgentBadge>AI on your own key</AgentBadge>
-      <AgentBadge tone="info">Buttons only</AgentBadge>
-    </div>
-  );
-}
-```
+More examples (Variants, With leading dot, Agent badge): https://nexub-ds-docs.pages.dev/components/badge
 
 ## Accessibility
 

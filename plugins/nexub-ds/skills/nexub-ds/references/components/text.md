@@ -27,39 +27,4 @@ export default function Example() {
 }
 ```
 
-## Example: Sizes
-
-```tsx
-import { Text } from '@nexub/react';
-
-export default function Example() {
-  return (
-    <div className="flex flex-col gap-1.5 items-start">
-      <Text size="body-lg">Body Large — spacious reading.</Text>
-      <Text size="body">Body — default paragraph.</Text>
-      <Text size="body-sm">Body Small — compact content.</Text>
-      <Text size="caption">Caption — supporting info.</Text>
-    </div>
-  );
-}
-```
-
-## Example: Tones
-
-```tsx
-import { Text } from '@nexub/react';
-
-export default function Example() {
-  return (
-    <div className="flex flex-col gap-1.5 items-start">
-      <Text tone="default">Default</Text>
-      <Text tone="secondary">Secondary</Text>
-      <Text tone="muted">Muted</Text>
-      <Text tone="subtle">Subtle</Text>
-      <Text tone="danger">Danger</Text>
-      <Text tone="success">Success</Text>
-      <Text tone="warning">Warning</Text>
-    </div>
-  );
-}
-```
+More examples (Sizes, Tones): https://nexub-ds-docs.pages.dev/components/text

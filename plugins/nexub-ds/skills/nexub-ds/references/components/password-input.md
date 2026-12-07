@@ -28,12 +28,4 @@ export default function Example() {
 }
 ```
 
-## Example: Invalid
-
-```tsx
-import { PasswordInput } from '@nexub/react';
-
-export default function Example() {
-  return <div className="w-70"><PasswordInput invalid placeholder="Password is too short" /></div>;
-}
-```
+More examples (Invalid): https://nexub-ds-docs.pages.dev/components/password-input

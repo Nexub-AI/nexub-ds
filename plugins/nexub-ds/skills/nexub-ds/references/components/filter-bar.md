@@ -43,23 +43,4 @@ export default function Example() {
 }
 ```
 
-## Example: Without search
-
-`search={false}`.
-
-```tsx
-import { FilterBar } from '@nexub/patterns';
-import { Badge, Button } from '@nexub/react';
-
-export default function Example() {
-  return (
-    <div className="w-full max-w-120">
-      <FilterBar
-        search={false}
-        filters={<Badge tone="neutral">Status: Open</Badge>}
-        actions={<Button variant="outlined" size="sm">Export</Button>}
-      />
-    </div>
-  );
-}
-```
+More examples (Without search): https://nexub-ds-docs.pages.dev/patterns/filter-bar

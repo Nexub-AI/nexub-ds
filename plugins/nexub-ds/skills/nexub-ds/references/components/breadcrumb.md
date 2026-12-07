@@ -39,47 +39,4 @@ export default function Example() {
 }
 ```
 
-## Example: With ellipsis
-
-```tsx
-import { Breadcrumb } from '@nexub/react';
-
-export default function Example() {
-  return (
-    <Breadcrumb.Root>
-      <Breadcrumb.List>
-        <Breadcrumb.Item><Breadcrumb.Link href="/">Home</Breadcrumb.Link></Breadcrumb.Item>
-        <Breadcrumb.Separator />
-        <Breadcrumb.Item><Breadcrumb.Ellipsis /></Breadcrumb.Item>
-        <Breadcrumb.Separator />
-        <Breadcrumb.Item><Breadcrumb.Link href="/components/navigation">Navigation</Breadcrumb.Link></Breadcrumb.Item>
-        <Breadcrumb.Separator />
-        <Breadcrumb.Item><Breadcrumb.Page>Breadcrumb</Breadcrumb.Page></Breadcrumb.Item>
-      </Breadcrumb.List>
-    </Breadcrumb.Root>
-  );
-}
-```
-
-## Example: Auto-collapse
-
-Breadcrumb.Trail moves the middle of a long path into a menu.
-
-```tsx
-import { Breadcrumb } from '@nexub/react';
-
-export default function Example() {
-  return (
-    <Breadcrumb.Trail
-      maxItems={3}
-      items={[
-        { label: 'Home', href: '/' },
-        { label: 'Acme', href: '/' },
-        { label: 'Billing', href: '/' },
-        { label: 'Invoices', href: '/' },
-        { label: 'INV-2041' },
-      ]}
-    />
-  );
-}
-```
+More examples (With ellipsis, Auto-collapse): https://nexub-ds-docs.pages.dev/components/breadcrumb

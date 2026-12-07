@@ -45,67 +45,7 @@ export default function Example() {
 }
 ```
 
-## Example: Custom prompt and limits
-
-```tsx
-import { FileUpload, Text } from '@nexub/react';
-
-export default function Example() {
-  return (
-    <FileUpload.Root
-      accept={['.csv']}
-      maxFiles={1}
-      maxSize={5 * 1024 * 1024}
-      validate={(file) => (file.name.includes(' ') ? 'Rename the file without spaces.' : null)}
-      className="w-full max-w-120"
-    >
-      <FileUpload.Dropzone>
-        <Text size="body-sm"><span className="font-semibold text-primary">Choose a CSV</span> or drop it here</Text>
-        <Text size="caption" tone="muted">One file, up to 5 MB</Text>
-      </FileUpload.Dropzone>
-      <FileUpload.List>
-        <FileUpload.Item index={0} />
-      </FileUpload.List>
-    </FileUpload.Root>
-  );
-}
-```
-
-## Example: Trigger, camera and busy
-
-No drop zone: a button, a paperclip, the phone camera, and a busy compact zone.
-
-```tsx
-import * as React from 'react';
-import { Button, FileUpload } from '@nexub/react';
-
-export default function Example() {
-  const [files, setFiles] = React.useState<File[]>([]);
-  return (
-    <div className="flex w-full max-w-md flex-col gap-4">
-      <FileUpload.Root accept={['.csv']} maxFiles={1} files={files} onFilesChange={setFiles}>
-        <div className="flex items-center gap-2">
-          <FileUpload.Trigger>Import CSV</FileUpload.Trigger>
-          <FileUpload.Trigger iconOnly aria-label="Attach a file" />
-        </div>
-        <FileUpload.List>
-          {files.map((f, i) => (
-            <FileUpload.Item key={f.name + i} index={i} />
-          ))}
-        </FileUpload.List>
-      </FileUpload.Root>
-      <FileUpload.Root accept={['image/*']} capture="environment" maxFiles={1}>
-        <FileUpload.Trigger asChild>
-          <Button variant="tonal">Take a photo</Button>
-        </FileUpload.Trigger>
-      </FileUpload.Root>
-      <FileUpload.Root busy progress={60}>
-        <FileUpload.Dropzone size="sm" />
-      </FileUpload.Root>
-    </div>
-  );
-}
-```
+More examples (Custom prompt and limits, Trigger, camera and busy): https://nexub-ds-docs.pages.dev/components/file-upload
 
 ## Accessibility
 

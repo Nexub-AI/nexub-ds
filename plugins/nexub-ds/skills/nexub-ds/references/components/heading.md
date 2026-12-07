@@ -26,37 +26,4 @@ export default function Example() {
 }
 ```
 
-## Example: Scale
-
-```tsx
-import { Heading } from '@nexub/react';
-
-export default function Example() {
-  return (
-    <div className="flex flex-col gap-2 items-start">
-      <Heading size="h1">Heading 1</Heading>
-      <Heading size="h2">Heading 2</Heading>
-      <Heading size="h3">Heading 3</Heading>
-      <Heading size="h4">Heading 4</Heading>
-      <Heading size="h5">Heading 5</Heading>
-    </div>
-  );
-}
-```
-
-## Example: Tones
-
-```tsx
-import { Heading } from '@nexub/react';
-
-export default function Example() {
-  return (
-    <div className="flex flex-col gap-2 items-start">
-      <Heading tone="info">Info tone</Heading>
-      <Heading tone="success">Success tone</Heading>
-      <Heading tone="warning">Warning tone</Heading>
-      <Heading tone="danger">Danger tone</Heading>
-    </div>
-  );
-}
-```
+More examples (Scale, Tones): https://nexub-ds-docs.pages.dev/components/heading

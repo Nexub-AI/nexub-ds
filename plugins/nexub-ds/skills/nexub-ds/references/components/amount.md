@@ -28,19 +28,6 @@ export default function Example() {
 }
 ```
 
-## Example: Gains and losses
-
-```tsx
-import { Amount } from '@nexub/react';
-
-export default function Example() {
-  return (
-    <div className="flex gap-4">
-      <Amount value={312.4} currency="USD" tone="auto" signDisplay="exceptZero" />
-      <Amount value={-89.99} currency="USD" tone="auto" />
-    </div>
-  );
-}
-```
+More examples (Gains and losses): https://nexub-ds-docs.pages.dev/components/amount
 
 Related: [money-input](money-input.md), [number-ticker](number-ticker.md)

@@ -38,20 +38,7 @@ export default function Example() {
 }
 ```
 
-## Example: Disabled
-
-```tsx
-import { CheckboxCard } from '@nexub/react';
-
-export default function Example() {
-  return (
-    <div className="flex flex-col gap-3 items-stretch w-80">
-      <CheckboxCard title="SSO" description="Available on Enterprise." disabled />
-      <CheckboxCard title="Data residency" description="Included in your plan." defaultChecked disabled />
-    </div>
-  );
-}
-```
+More examples (Disabled): https://nexub-ds-docs.pages.dev/components/checkbox-card
 
 ## Accessibility
 

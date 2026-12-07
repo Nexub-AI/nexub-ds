@@ -55,62 +55,7 @@ export default function Example() {
 }
 ```
 
-## Example: Groups and a none option
-
-```tsx
-import { ComboboxField } from '@nexub/react';
-
-const people = [
-  { value: 'u1', label: 'Aisha Rahman', description: 'Finance lead', keywords: ['aisha@nexub.test'], group: 'Finance' },
-  { value: 'u2', label: 'Ben Ong', description: 'Accountant', group: 'Finance' },
-  { value: 'u3', label: 'Chen Wei', description: 'Account executive', group: 'Sales' },
-  { value: 'u4', label: 'Dana Lee', description: 'On leave', group: 'Sales', disabled: true },
-];
-
-export default function Example() {
-  return (
-    <div className="w-full max-w-sm">
-      <ComboboxField label="Manager" noneOption="No manager" options={people} error="Pick who approves leave" />
-    </div>
-  );
-}
-```
-
-## Example: Server search
-
-```tsx
-import * as React from 'react';
-import { ComboboxField, type ComboboxOption } from '@nexub/react';
-
-const companies: ComboboxOption[] = ['Acme Corp', 'Apex Labs', 'Nexub Pte Ltd', 'Zeta Holdings'].map((label, i) => ({ value: `c${i}`, label }));
-
-export default function Example() {
-  const [options, setOptions] = React.useState<ComboboxOption[]>([]);
-  const [loading, setLoading] = React.useState(false);
-  const [value, setValue] = React.useState<string | null>('c2');
-  const timer = React.useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  return (
-    <div className="w-full max-w-sm">
-      <ComboboxField
-        label="Company"
-        options={options}
-        loading={loading}
-        value={value}
-        onValueChange={setValue}
-        selectedOption={companies.find((o) => o.value === value)}
-        onSearch={(text) => {
-          clearTimeout(timer.current);
-          setLoading(true);
-          timer.current = setTimeout(() => {
-            setOptions(companies.filter((o) => o.label.toLowerCase().includes(text.toLowerCase())));
-            setLoading(false);
-          }, 300);
-        }}
-      />
-    </div>
-  );
-}
-```
+More examples (Groups and a none option, Server search): https://nexub-ds-docs.pages.dev/components/combobox-field
 
 ## Accessibility
 

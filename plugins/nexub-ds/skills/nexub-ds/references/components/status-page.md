@@ -31,15 +31,4 @@ export default function Example() {
 }
 ```
 
-## Example: Server error with Retry
-
-```tsx
-import { StatusPage } from '@nexub/patterns';
-
-// Call your data layer's refetch here.
-const retry = () => {};
-
-export default function Example() {
-  return <StatusPage as="div" kind="serverError" code="500" onRetry={retry} />;
-}
-```
+More examples (Server error with Retry): https://nexub-ds-docs.pages.dev/patterns/status-page

@@ -25,28 +25,4 @@ export default function Example() {
 }
 ```
 
-## Example: Variants
-
-```tsx
-import { Link } from '@nexub/react';
-
-export default function Example() {
-  return (
-    <div className="flex gap-4 flex-wrap items-center justify-center">
-      <Link href="#" variant="default">Default</Link>
-      <Link href="#" variant="muted">Muted</Link>
-      <Link href="#" variant="underlined">Underline</Link>
-    </div>
-  );
-}
-```
-
-## Example: External
-
-```tsx
-import { Link } from '@nexub/react';
-
-export default function Example() {
-  return <Link href="#" external>Open in new tab</Link>;
-}
-```
+More examples (Variants, External): https://nexub-ds-docs.pages.dev/components/link

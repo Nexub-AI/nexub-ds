@@ -28,12 +28,4 @@ export default function Example() {
 }
 ```
 
-## Example: Range
-
-```tsx
-import { Slider } from '@nexub/react';
-
-export default function Example() {
-  return <div className="w-60"><Slider defaultValue={[20, 80]} min={0} max={100} /></div>;
-}
-```
+More examples (Range): https://nexub-ds-docs.pages.dev/components/slider

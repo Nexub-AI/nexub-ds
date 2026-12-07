@@ -30,21 +30,6 @@ export default function Example() {
 }
 ```
 
-## Example: Prose width
-
-```tsx
-import { Container, Heading, Text } from '@nexub/react';
-
-export default function Example() {
-  return (
-    <Container size="prose" paddingX={false}>
-      <Heading level={3}>Release notes</Heading>
-      <Text size="body-sm" tone="secondary" className="mt-2">
-        The prose size caps lines at about 65 characters, a comfortable measure for reading long text.
-      </Text>
-    </Container>
-  );
-}
-```
+More examples (Prose width): https://nexub-ds-docs.pages.dev/components/container
 
 Related: [section](section.md), [box](box.md), [stack](stack.md)

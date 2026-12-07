@@ -37,18 +37,6 @@ export default function Example() {
 }
 ```
 
-## Example: Outlined
-
-```tsx
-import { SplitButton, DropdownMenu } from '@nexub/react';
-
-export default function Example() {
-  return (
-    <SplitButton variant="outlined" menuLabel="More export options" menu={<DropdownMenu.Item>CSV</DropdownMenu.Item>}>
-      Export
-    </SplitButton>
-  );
-}
-```
+More examples (Outlined): https://nexub-ds-docs.pages.dev/components/split-button
 
 Related: [button](button.md), [button-group](button-group.md), [dropdown-menu](dropdown-menu.md)
