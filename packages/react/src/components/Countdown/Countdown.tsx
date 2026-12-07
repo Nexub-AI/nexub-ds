@@ -2,7 +2,8 @@
 
 import * as React from 'react';
 import { cn } from '../../utils/cn.js';
-import { toneTextClasses, type Size } from '../../utils/control.js';
+import type { Size } from '../../utils/control.js';
+import { toneTextClasses } from '../../utils/tone.js';
 import { useIsomorphicLayoutEffect } from '../../hooks/useIsomorphicLayoutEffect.js';
 import { useNexubMessages } from '../NexubProvider/NexubProvider.js';
 import { Badge } from '../Badge/Badge.js';

@@ -59,28 +59,7 @@ export default function Example() {
 }
 ```
 
-## Example: Statuses and actions
-
-For "all done", give every step `status: 'complete'`. 12.0 removed `current={-1}`; `nexub-migrate --rules changes-in-12` rewrites it.
-
-```tsx
-import { Button, Stepper } from '@nexub/react';
-
-export default function Example() {
-  return (
-    <Stepper
-      className="w-full"
-      current={2}
-      steps={[
-        { label: 'Details', status: 'complete' },
-        { label: 'Identity', status: 'skipped', description: 'Not needed for this plan' },
-        { label: 'Bank check', status: 'error', description: 'The bank rejected the account', actions: <Button size="sm" variant="outlined">Retry</Button> },
-        { label: 'Payout', status: 'upcoming' },
-      ]}
-    />
-  );
-}
-```
+More examples (Statuses and actions): https://nexub-ds-docs.pages.dev/components/stepper
 
 ## Accessibility
 

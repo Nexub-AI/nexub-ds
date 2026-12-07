@@ -45,56 +45,7 @@ export default function Example() {
 }
 ```
 
-## Example: Labelled field
-
-`CurrencyField` adds `label`, `description` and `error`, as ComboboxField.
-
-```tsx
-import * as React from 'react';
-import { CurrencyField } from '@nexub/react';
-
-export default function Example() {
-  const [currency, setCurrency] = React.useState<string | null>('USD');
-  return (
-    <div className="w-full max-w-sm">
-      <CurrencyField
-        label="Billing currency"
-        description="Invoices are issued in this currency"
-        priority={['USD', 'EUR', 'GBP', 'MYR', 'SGD']}
-        priorityLabel="Common"
-        restLabel="All currencies"
-        value={currency}
-        onValueChange={setCurrency}
-      />
-    </div>
-  );
-}
-```
-
-## Example: Next to an amount
-
-MoneyInput `currencySlot` puts the picker before the amount.
-
-```tsx
-import * as React from 'react';
-import { CurrencySelect, MoneyInput } from '@nexub/react';
-
-export default function Example() {
-  const [currency, setCurrency] = React.useState('EUR');
-  const [amount, setAmount] = React.useState<number | null>(1250);
-  return (
-    <div className="w-full max-w-md">
-      <MoneyInput
-        aria-label="Amount"
-        currency={currency}
-        value={amount}
-        onValueChange={setAmount}
-        currencySlot={<CurrencySelect aria-label="Currency" value={currency} onValueChange={(c) => c && setCurrency(c)} />}
-      />
-    </div>
-  );
-}
-```
+More examples (Labelled field, Next to an amount): https://nexub-ds-docs.pages.dev/components/currency-select
 
 ## Accessibility
 

@@ -1,5 +1,22 @@
 # @nexub/react
 
+## 12.10.0
+
+### Minor Changes
+
+- e4d2e72: 12.10 prop types.
+
+  - **`@nexub/react`**: `SelectRootProps`, `SelectTriggerProps`, `SelectContentProps`, `SelectItemProps`, `TooltipProps`, `DialogRootProps`, `AlertDialogRootProps`, `AlertDialogContentProps`, `TabsListProps`, `RadioGroupRootProps`, `ComboboxInputProps`, `ComboboxListProps`, `DropdownMenuIndicatorProps`, `ContextMenuContentProps`, `MenubarContentProps` and `StepperStatus` are now exported from the package root (and from `@nexub/react/<Component>`), so wrappers can type their props without `React.ComponentProps<typeof …>`.
+  - **`@nexub/patterns`**: `ContentBoundaryProps` (`errorFallback` and `onError`, which `PageFrame` takes) is now exported from the package root.
+
+### Patch Changes
+
+- 8333907: Text keeps the line height of its size again when the app has tailwind-merge 3.7.1 or later installed. 3.7.1 stopped letting a text size class (`text-sm`, `text-body-md`) replace an earlier `leading-*` class, so some components (fields, checkboxes, choice lists, page templates) rendered tighter text. `cn()` now keeps that rule for every 3.x version, and `@nexub/react` requires `tailwind-merge` ^3.7.1.
+- Updated dependencies [a76d815]
+- Updated dependencies [96b4260]
+  - @nexub/icons@12.10.0
+  - @nexub/core@12.10.0
+
 ## 12.9.0
 
 ### Minor Changes

@@ -25,34 +25,4 @@ export default function Example() {
 }
 ```
 
-## Example: Usage
-
-```tsx
-import { EyebrowChip } from '@nexub/react';
-
-export default function Example() {
-  return (
-    <div className="flex flex-col gap-2 items-start">
-      <EyebrowChip>Now available</EyebrowChip>
-      <h2 className="m-0 text-headline-sm font-bold text-on-surface">Version 2.0</h2>
-    </div>
-  );
-}
-```
-
-## Example: Gradient and live (marketing mode)
-
-Inside `data-mode="marketing"`.
-
-```tsx
-import { EyebrowChip } from '@nexub/react';
-
-export default function Example() {
-  return (
-    <div data-mode="marketing" className="flex flex-wrap items-center gap-3">
-      <EyebrowChip variant="gradient" tone="info">Now in Vietnam</EyebrowChip>
-      <EyebrowChip variant="gradient" tone="success" live>Live</EyebrowChip>
-    </div>
-  );
-}
-```
+More examples (Usage, Gradient and live (marketing mode)): https://nexub-ds-docs.pages.dev/components/eyebrow-chip

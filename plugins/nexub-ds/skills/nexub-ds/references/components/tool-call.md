@@ -35,22 +35,7 @@ export default function Example() {
 }
 ```
 
-## Example: Run time, error and Retry
-
-A finished call shows how long it took; a failed one opens on its error and offers Retry.
-
-```tsx
-import { ToolCall } from '@nexub/react';
-
-export default function Example() {
-  return (
-    <div className="flex w-full flex-col gap-2">
-      <ToolCall name="draft_email" status="done" duration={1240} input={{ to: 'ap@acme.example' }} output="Draft saved" />
-      <ToolCall name="send_email" status="failed" duration={30000} input={{ to: 'ap@acme.example' }} error="SMTP timeout after 30 s" onRetry={() => {}} />
-    </div>
-  );
-}
-```
+More examples (Run time, error and Retry): https://nexub-ds-docs.pages.dev/components/tool-call
 
 ## Accessibility
 

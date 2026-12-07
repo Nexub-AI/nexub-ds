@@ -30,15 +30,7 @@ export default function Example() {
 }
 ```
 
-## Example: Compact, before the label
-
-```tsx
-import { SwitchField } from '@nexub/react';
-
-export default function Example() {
-  return <SwitchField label="Email me a weekly summary" layout="start" size="sm" />;
-}
-```
+More examples (Compact, before the label): https://nexub-ds-docs.pages.dev/components/switch-field
 
 ## Accessibility
 

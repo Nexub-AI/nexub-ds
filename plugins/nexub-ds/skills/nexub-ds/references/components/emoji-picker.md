@@ -44,50 +44,7 @@ export default function Example() {
 }
 ```
 
-## Example: Panel in a popover
-
-```tsx
-import * as React from 'react';
-import { Button, EmojiPickerPanel, Popover } from '@nexub/react';
-
-export default function Example() {
-  const [reaction, setReaction] = React.useState('👍');
-  const [open, setOpen] = React.useState(false);
-  return (
-    <Popover.Root open={open} onOpenChange={setOpen}>
-      <Popover.Trigger asChild>
-        <Button variant="outlined">React {reaction}</Button>
-      </Popover.Trigger>
-      <Popover.Content className="p-0">
-        <EmojiPickerPanel
-          aria-label="Reactions"
-          value={reaction}
-          onValueChange={(e) => {
-            setReaction(e);
-            setOpen(false);
-          }}
-        />
-      </Popover.Content>
-    </Popover.Root>
-  );
-}
-```
-
-## Example: States
-
-```tsx
-import { EmojiPicker } from '@nexub/react';
-
-export default function Example() {
-  return (
-    <div className="flex flex-wrap gap-4">
-      <EmojiPicker aria-label="Invalid" invalid />
-      <EmojiPicker aria-label="Read-only" readOnly defaultValue="📚" />
-      <EmojiPicker aria-label="Disabled" disabled defaultValue="🎯" />
-    </div>
-  );
-}
-```
+More examples (Panel in a popover, States): https://nexub-ds-docs.pages.dev/components/emoji-picker
 
 ## Accessibility
 

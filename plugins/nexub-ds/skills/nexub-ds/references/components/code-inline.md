@@ -28,16 +28,4 @@ export default function Example() {
 }
 ```
 
-## Example: In prose
-
-```tsx
-import { Text, Code } from '@nexub/react';
-
-export default function Example() {
-  return (
-    <Text>
-      Use the <Code>useTheme()</Code> hook to access the current theme from any component.
-    </Text>
-  );
-}
-```
+More examples (In prose): https://nexub-ds-docs.pages.dev/components/code-inline

@@ -39,33 +39,6 @@ export default function Example() {
 }
 ```
 
-## Example: With range
-
-```tsx
-import { NumberInput } from '@nexub/react';
-
-export default function Example() {
-  return <div className="w-45"><NumberInput defaultValue={5} min={0} max={10} /></div>;
-}
-```
-
-## Example: Can be empty
-
-`nullable`: cleared means null. The limits apply on blur.
-
-```tsx
-import * as React from 'react';
-import { NumberInput } from '@nexub/react';
-
-export default function Example() {
-  const [value, setValue] = React.useState<number | null>(null);
-  return (
-    <div className="flex w-56 flex-col gap-2">
-      <NumberInput nullable aria-label="Seat limit" placeholder="No limit" min={15} max={500} step="any" showSteppers value={value} onValueChange={setValue} />
-      <span className="text-body-sm text-on-surface-muted">{value === null ? 'No limit (null)' : `${value} seats`}</span>
-    </div>
-  );
-}
-```
+More examples (With range, Can be empty): https://nexub-ds-docs.pages.dev/components/number-input
 
 Related: [number-input-element](number-input-element.md), [money-input](money-input.md), [slider](slider.md)
