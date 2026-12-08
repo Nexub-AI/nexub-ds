@@ -1,5 +1,7 @@
 # @nexub/core
 
+## 12.10.1
+
 ## 12.10.0
 
 ### Patch Changes
