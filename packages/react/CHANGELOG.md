@@ -1,5 +1,13 @@
 # @nexub/react
 
+## 12.10.1
+
+### Patch Changes
+
+- c82ba07: Smaller `Drawer`, `Popover`, `Dialog`, `AlertDialog`, `CommandPalette`, `Heading`, `HelperText`, `Label`, `EyebrowChip`, `Countdown` and `Kbd` entries, same behaviour: the bundled vaul (Drawer, Sheet) is minified with terser, the modal and the floating surface styles load separately, and the text components no longer load the field styles.
+  - @nexub/icons@12.10.1
+  - @nexub/core@12.10.1
+
 ## 12.10.0
 
 ### Minor Changes

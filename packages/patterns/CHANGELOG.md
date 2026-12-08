@@ -1,5 +1,7 @@
 # @nexub/patterns
 
+## 12.10.1
+
 ## 12.10.0
 
 ### Minor Changes
