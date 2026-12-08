@@ -55,40 +55,7 @@ export default function Example() {
 }
 ```
 
-## Example: Columns
-
-Two columns from the sm breakpoint up, one below.
-
-```tsx
-import { RadioCardGroup, RadioCard } from '@nexub/react';
-
-export default function Example() {
-  return (
-    <RadioCardGroup aria-label="Billing" columns={2} defaultValue="yearly" className="w-full">
-      <RadioCard value="monthly" title="Monthly" description="Billed every month." />
-      <RadioCard value="yearly" title="Yearly" description="Two months free." />
-    </RadioCardGroup>
-  );
-}
-```
-
-## Example: Disabled
-
-Disable one card, or pass `disabled` to the group to disable all of them.
-
-```tsx
-import { RadioCardGroup, RadioCard } from '@nexub/react';
-
-export default function Example() {
-  return (
-    <RadioCardGroup aria-label="Region" columns={2} defaultValue="eu" className="w-full">
-      <RadioCard value="eu" title="Europe" description="Frankfurt" />
-      <RadioCard value="us" title="United States" description="Virginia" />
-      <RadioCard value="ap" title="Asia Pacific" description="Coming soon" disabled />
-    </RadioCardGroup>
-  );
-}
-```
+More examples (Columns, Disabled): https://nexub-ds-docs.pages.dev/components/radio-card
 
 ## Accessibility
 

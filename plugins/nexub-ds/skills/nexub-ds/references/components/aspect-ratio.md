@@ -31,30 +31,6 @@ export default function Example() {
 }
 ```
 
-## Example: Ratios
-
-```tsx
-import { AspectRatio } from '@nexub/react';
-
-const ratios = [
-  { ratio: 1, label: '1 : 1' },
-  { ratio: 4 / 3, label: '4 : 3' },
-  { ratio: 3 / 4, label: '3 : 4' },
-];
-
-export default function Example() {
-  return (
-    <div className="grid w-full max-w-120 grid-cols-3 items-start gap-3">
-      {ratios.map(({ ratio, label }) => (
-        <AspectRatio key={label} ratio={ratio} className="rounded-shape-container">
-          <div className="flex h-full w-full items-center justify-center bg-surface-container-high text-label-md text-on-surface-variant">
-            {label}
-          </div>
-        </AspectRatio>
-      ))}
-    </div>
-  );
-}
-```
+More examples (Ratios): https://nexub-ds-docs.pages.dev/components/aspect-ratio
 
 Related: [media-card](media-card.md), [box](box.md)

@@ -34,23 +34,7 @@ export default function Example() {
 }
 ```
 
-## Example: Custom label and sizes
-
-Name the step when you know it. `label={null}` keeps only the shape.
-
-```tsx
-import { ThinkingIndicator } from '@nexub/react';
-
-export default function Example() {
-  return (
-    <div className="flex flex-col gap-4 items-start">
-      <ThinkingIndicator label="Searching 4 sources" />
-      <ThinkingIndicator size="sm" />
-      <ThinkingIndicator size="sm" label={null} />
-    </div>
-  );
-}
-```
+More examples (Custom label and sizes): https://nexub-ds-docs.pages.dev/components/thinking-indicator
 
 ## Accessibility
 

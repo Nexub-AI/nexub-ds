@@ -58,33 +58,4 @@ export default function Example() {
 }
 ```
 
-## Example: Vertical
-
-orientation="vertical": the indicator slides on the inline-end edge, and arrow up/down move between tabs.
-
-```tsx
-import { Tabs } from '@nexub/react';
-
-export default function Example() {
-  return (
-    <div className="w-105">
-      <Tabs.Root defaultValue="profile" orientation="vertical">
-        <Tabs.List aria-label="Account">
-          <Tabs.Trigger value="profile">Profile</Tabs.Trigger>
-          <Tabs.Trigger value="security">Security</Tabs.Trigger>
-          <Tabs.Trigger value="billing">Billing</Tabs.Trigger>
-        </Tabs.List>
-        <Tabs.Content value="profile">
-          <div className="p-3 text-body-sm text-on-surface-variant">Name, photo and contact details.</div>
-        </Tabs.Content>
-        <Tabs.Content value="security">
-          <div className="p-3 text-body-sm text-on-surface-variant">Password, passkeys and sessions.</div>
-        </Tabs.Content>
-        <Tabs.Content value="billing">
-          <div className="p-3 text-body-sm text-on-surface-variant">Plan, invoices and payment method.</div>
-        </Tabs.Content>
-      </Tabs.Root>
-    </div>
-  );
-}
-```
+More examples (Vertical): https://nexub-ds-docs.pages.dev/components/tabs

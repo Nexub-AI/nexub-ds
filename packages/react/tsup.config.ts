@@ -62,7 +62,10 @@ export default defineConfig([
     noExternal: ['vaul'],
     // Third-party code: minified here, with no source map (8.7, B1). Our own modules are
     // minified after the build with maps (12.8, minify-dist), one file per source file.
-    minify: true,
+    // 12.11: terser (two compress passes) instead of esbuild's minifier: about 450 B less gzip
+    // for every Drawer and Sheet. `directives: false` keeps 'use client' (terser drops it).
+    minify: 'terser',
+    terserOptions: { compress: { directives: false, passes: 2 } },
     esbuildPlugins: [vaulWithoutStyleInjection],
     banner: { js: "'use client';" },
   },

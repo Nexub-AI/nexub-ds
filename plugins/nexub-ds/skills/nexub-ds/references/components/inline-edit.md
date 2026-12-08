@@ -43,28 +43,7 @@ export default function Example() {
 }
 ```
 
-## Example: Editable page title
-
-A headline inside an `h2`, capped at 40 characters.
-
-```tsx
-import * as React from 'react';
-import { InlineEdit } from '@nexub/react';
-
-export default function Example() {
-  const [title, setTitle] = React.useState('Quarterly roadmap');
-  return (
-    <InlineEdit
-      as="h2"
-      size="headline"
-      maxLength={40}
-      label="Page title"
-      value={title}
-      onSave={(next) => setTitle(next.trim() || title)}
-    />
-  );
-}
-```
+More examples (Editable page title): https://nexub-ds-docs.pages.dev/components/inline-edit
 
 ## Accessibility
 

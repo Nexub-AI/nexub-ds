@@ -25,29 +25,4 @@ export default function Example() {
 }
 ```
 
-## Example: Tones
-
-```tsx
-import { Progress } from '@nexub/react';
-
-export default function Example() {
-  return (
-    <div className="flex flex-col gap-2.5 items-start w-70">
-      <Progress value={80} tone="success" />
-      <Progress value={55} tone="info" />
-      <Progress value={30} tone="warning" />
-      <Progress value={20} tone="danger" />
-    </div>
-  );
-}
-```
-
-## Example: Animated
-
-```tsx
-import { Progress } from '@nexub/react';
-
-export default function Example() {
-  return <div className="w-70"><Progress value={40} animated tone="info" /></div>;
-}
-```
+More examples (Tones, Animated): https://nexub-ds-docs.pages.dev/components/progress

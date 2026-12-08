@@ -28,34 +28,4 @@ export default function Example() {
 }
 ```
 
-## Example: Attached
-
-```tsx
-import { ButtonGroup, Button } from '@nexub/react';
-
-export default function Example() {
-  return (
-    <ButtonGroup attached>
-      <Button variant="outlined">Left</Button>
-      <Button variant="outlined">Center</Button>
-      <Button variant="outlined">Right</Button>
-    </ButtonGroup>
-  );
-}
-```
-
-## Example: Vertical
-
-```tsx
-import { ButtonGroup, Button } from '@nexub/react';
-
-export default function Example() {
-  return (
-    <ButtonGroup orientation="vertical">
-      <Button variant="outlined">Option A</Button>
-      <Button variant="outlined">Option B</Button>
-      <Button variant="outlined">Option C</Button>
-    </ButtonGroup>
-  );
-}
-```
+More examples (Attached, Vertical): https://nexub-ds-docs.pages.dev/components/button-group

@@ -134,18 +134,18 @@ jobs:
   # (`pnpm --filter @nexub/react test:visual:docker --update-snapshots`), so
   # font rendering matches pixel for pixel.
   visual:
-    name: Visual regression & contrast (${{ matrix.shard }}/3)
+    name: Visual regression & contrast (${{ matrix.shard }}/5)
     # Skip on promotion, Version Packages and back-merge PRs: they carry code that
     # already passed this job on development (push), so it only slowed releases.
     if: github.event_name == 'push' || (github.base_ref == 'development' && github.head_ref != 'production')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     # ~4,300 tests took ~26 min on one runner (2 workers), on the edge of the timeout.
-    # Three shards run them in parallel; each shard builds what it needs (~3 min).
+    # Five shards run them in parallel (12.11; three took 13-22 min); each shard builds what it needs (~5 min).
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3]
+        shard: [1, 2, 3, 4, 5]
     container:
       image: mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579
       options: --ipc=host
@@ -178,7 +178,7 @@ jobs:
       - name: Visual regression & contrast
         env:
           FLAKE_REPORT_FILE: ${{ github.workspace }}/flake-report.json
-        run: pnpm --filter @nexub/react test:visual --project=storybook --project=perf --project=docs --shard=${{ matrix.shard }}/3
+        run: pnpm --filter @nexub/react test:visual --project=storybook --project=perf --project=docs --shard=${{ matrix.shard }}/5
 
       # 11.7: the tests that passed only on retry, for the "Flake issue" job.
       - name: Upload flake report
@@ -270,10 +270,15 @@ jobs:
   # timers, DOM nodes and heap must not grow), then one docs session runs for a minute
   # (soak.spec.ts; the 30-minute run is nightly, soak.yml).
   resilience:
-    name: Resilience (leaks & soak)
+    name: Resilience (leaks ${{ matrix.shard }}/4${{ matrix.shard == 1 && ' & soak' || '' }})
     if: github.event_name == 'push' || (github.base_ref == 'development' && github.head_ref != 'production')
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 30
+    # 12.11: the leak test took ~27 min on one runner; four shards split the stories.
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
     container:
       image: mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579
       options: --ipc=host
@@ -299,12 +304,16 @@ jobs:
         run: pnpm turbo build --filter='./packages/*'
 
       - name: Leak test (1,000 mounts per story)
+        env:
+          LEAK_SHARD: ${{ matrix.shard }}/4
         run: pnpm --filter @nexub/react test:leaks
 
       - name: Build docs (static export)
+        if: matrix.shard == 1
         run: pnpm --filter @nexub/docs build
 
       - name: Soak (docs, 1 min)
+        if: matrix.shard == 1
         run: pnpm --filter @nexub/react test:visual --project=soak
 
   # 9.1: the same Storybook and docs export in WebKit (Safari stand-in) and Firefox:

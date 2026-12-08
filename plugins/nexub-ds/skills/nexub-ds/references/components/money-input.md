@@ -26,14 +26,6 @@ export default function Example() {
 }
 ```
 
-## Example: German separators
-
-```tsx
-import { MoneyInput } from '@nexub/react';
-
-export default function Example() {
-  return <MoneyInput aria-label="Betrag" currency="EUR" locale="de-DE" defaultValue={1234.5} />;
-}
-```
+More examples (German separators): https://nexub-ds-docs.pages.dev/components/money-input
 
 Related: [amount](amount.md), [number-input](number-input.md), [input](input.md)

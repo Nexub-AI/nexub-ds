@@ -30,20 +30,6 @@ export default function Example() {
 }
 ```
 
-## Example: Sizes
-
-```tsx
-import { CountryBadge } from '@nexub/react';
-
-export default function Example() {
-  return (
-    <div className="flex flex-wrap items-center gap-2">
-      <CountryBadge code="JP" size="sm" />
-      <CountryBadge code="JP" size="md" />
-      <CountryBadge code="JP" size="lg" />
-    </div>
-  );
-}
-```
+More examples (Sizes): https://nexub-ds-docs.pages.dev/components/country-badge
 
 Related: [flag](flag.md), [badge](badge.md)

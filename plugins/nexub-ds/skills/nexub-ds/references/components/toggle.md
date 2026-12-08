@@ -26,17 +26,4 @@ export default function Example() {
 }
 ```
 
-## Example: Outline variants
-
-```tsx
-import { Toggle } from '@nexub/react';
-
-export default function Example() {
-  return (
-    <div className="flex gap-2 flex-wrap items-center justify-center">
-      <Toggle variant="outline">Italic</Toggle>
-      <Toggle variant="outline" defaultPressed>Bold</Toggle>
-    </div>
-  );
-}
-```
+More examples (Outline variants): https://nexub-ds-docs.pages.dev/components/toggle

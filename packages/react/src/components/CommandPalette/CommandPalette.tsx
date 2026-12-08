@@ -6,7 +6,7 @@ import { Command, useCommandState } from 'cmdk';
 import { Search } from '@nexub/icons';
 import { cn } from '../../utils/cn.js';
 import { useNexubMessages } from '../NexubProvider/NexubProvider.js';
-import { overlaySurface, scrim } from '../../utils/surface.js';
+import { overlaySurface, scrim } from '../../utils/overlay.js';
 import { useClassScrollLock } from '../../hooks/useClassScrollLock.js';
 import { useMediaQuery } from '../../hooks/useMediaQuery.js';
 import { useControllableState } from '../../hooks/useControllableState.js';

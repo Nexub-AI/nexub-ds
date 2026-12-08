@@ -44,37 +44,7 @@ export default function Example() {
 }
 ```
 
-## Example: Categories
-
-```tsx
-import { IconPicker } from '@nexub/react';
-
-const categories = [
-  { label: 'Files', icons: ['FileText', 'Folder', 'Paperclip', 'Download'] },
-  { label: 'People', icons: ['User', 'Users', 'Mail', 'Phone'] },
-  { label: 'Time', icons: ['Calendar', 'CalendarDays', 'Clock', 'Bell'] },
-];
-
-export default function Example() {
-  return <IconPicker aria-label="Category icon" categories={categories} defaultValue="Folder" />;
-}
-```
-
-## Example: States
-
-```tsx
-import { IconPicker } from '@nexub/react';
-
-export default function Example() {
-  return (
-    <div className="flex flex-wrap gap-4">
-      <IconPicker aria-label="Invalid" invalid />
-      <IconPicker aria-label="Read-only" readOnly defaultValue="Star" />
-      <IconPicker aria-label="Disabled" disabled defaultValue="Bell" />
-    </div>
-  );
-}
-```
+More examples (Categories, States): https://nexub-ds-docs.pages.dev/components/icon-picker
 
 ## Accessibility
 

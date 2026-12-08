@@ -28,20 +28,6 @@ export default function Example() {
 }
 ```
 
-## Example: Sizes
-
-```tsx
-import { SuccessCheck } from '@nexub/react';
-
-export default function Example() {
-  return (
-    <div className="flex items-center gap-4">
-      <SuccessCheck size="sm" label="Saved" />
-      <SuccessCheck size="md" label="Saved" />
-      <SuccessCheck size="lg" label="Saved" />
-    </div>
-  );
-}
-```
+More examples (Sizes): https://nexub-ds-docs.pages.dev/components/success-check
 
 Related: [celebrate](celebrate.md), [toast](toast.md)

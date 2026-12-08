@@ -41,22 +41,7 @@ export default function Example() {
 }
 ```
 
-## Example: Backup code
-
-```tsx
-import * as React from 'react';
-import { OTPInput } from '@nexub/react';
-
-export default function Example() {
-  const [done, setDone] = React.useState(false);
-  return (
-    <form className="flex w-full max-w-xs flex-col gap-2">
-      <OTPInput mode="backup" name="recoveryCode" autoFocus={false} onComplete={() => setDone(true)} />
-      <p className="text-body-sm text-on-surface-muted">{done ? 'Checking the code…' : 'Enter one of your 12-character backup codes'}</p>
-    </form>
-  );
-}
-```
+More examples (Backup code): https://nexub-ds-docs.pages.dev/components/otp-input
 
 ## Accessibility
 

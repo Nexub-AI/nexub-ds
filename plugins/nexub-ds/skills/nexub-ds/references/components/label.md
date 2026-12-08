@@ -25,27 +25,4 @@ export default function Example() {
 }
 ```
 
-## Example: Required
-
-```tsx
-import { Label } from '@nexub/react';
-
-export default function Example() {
-  return <Label required>Email address</Label>;
-}
-```
-
-## Example: With input
-
-```tsx
-import { Label, Input } from '@nexub/react';
-
-export default function Example() {
-  return (
-    <div className="flex flex-col gap-1 items-start w-70">
-      <Label htmlFor="email-ex">Email</Label>
-      <Input id="email-ex" type="email" placeholder="you@example.com" />
-    </div>
-  );
-}
-```
+More examples (Required, With input): https://nexub-ds-docs.pages.dev/components/label

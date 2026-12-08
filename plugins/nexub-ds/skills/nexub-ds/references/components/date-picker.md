@@ -40,51 +40,6 @@ export default function Example() {
 }
 ```
 
-## Example: With value
-
-```tsx
-import { DatePicker } from '@nexub/react';
-
-export default function Example() {
-  return <DatePicker value={new Date('2026-01-15')} onValueChange={() => {}} />;
-}
-```
-
-## Example: With constraints
-
-```tsx
-import { DatePicker } from '@nexub/react';
-
-export default function Example() {
-  return (
-    <DatePicker
-      aria-label="Schedule for"
-      placeholder="Select a future date…"
-      minDate={new Date()}
-      maxDate={new Date(Date.now() + 90 * 24 * 60 * 60 * 1000)}
-    />
-  );
-}
-```
-
-## Example: Month and year
-
-Pay periods and tax years: `'2026-11'` and `'2026'`.
-
-```tsx
-import * as React from 'react';
-import { DatePicker } from '@nexub/react';
-
-export default function Example() {
-  const [month, setMonth] = React.useState<string | undefined>('2026-11');
-  const [year, setYear] = React.useState<string | undefined>();
-  return (
-    <div className="flex w-full max-w-xs flex-col gap-3">
-      <DatePicker granularity="month" aria-label="Pay period" value={month} onValueChange={setMonth} />
-      <DatePicker granularity="year" aria-label="Tax year" value={year} onValueChange={setYear} />
-    </div>
-  );
-}
-```
+More examples (With value, With constraints, Month and year): https://nexub-ds-docs.pages.dev/components/date-picker
 
 Related: [date-picker-element](date-picker-element.md), [date-range-picker](date-range-picker.md), [date-time-picker](date-time-picker.md)

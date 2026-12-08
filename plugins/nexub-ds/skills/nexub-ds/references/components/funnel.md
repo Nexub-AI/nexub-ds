@@ -33,49 +33,7 @@ export default function Example() {
 }
 ```
 
-## Example: Conversion and drop-off
-
-`show="both"` with `tableView`.
-
-```tsx
-import { Funnel } from '@nexub/react';
-
-export default function Example() {
-  return (
-    <Funnel
-      className="w-full"
-      title="Signup funnel, October"
-      show="both"
-      tableView
-      data={[{ label: 'Visited', value: 12400 }, { label: 'Started signup', value: 4100 }, { label: 'Verified email', value: 2900 }, { label: 'First payment', value: 1240 }]}
-    />
-  );
-}
-```
-
-## Example: Several series
-
-Web and app side by side, with conversion.
-
-```tsx
-import { Funnel } from '@nexub/react';
-
-export default function Example() {
-  return (
-    <Funnel
-      className="w-full"
-      title="Signup funnel by channel"
-      show="conversion"
-      series={[{ key: 'value', label: 'Web' }, { key: 'app', label: 'App', color: 3 }]}
-      data={[
-        { label: 'Visited', value: 12400, values: { app: 8200 } },
-        { label: 'Started signup', value: 4100, values: { app: 3900 } },
-        { label: 'First payment', value: 1240, values: { app: 1500 } },
-      ]}
-    />
-  );
-}
-```
+More examples (Conversion and drop-off, Several series): https://nexub-ds-docs.pages.dev/components/funnel
 
 ## Accessibility
 
