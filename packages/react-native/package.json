@@ -82,7 +82,7 @@
     "@nexub/core": "workspace:*",
     "@nexub/icons": "workspace:*",
     "@nexub/tokens": "workspace:*",
-    "lucide-react-native": "^1.80.0"
+    "lucide-react-native": "^1.85.0"
   },
   "peerDependencies": {
     "expo-camera": ">=58.0.0",
@@ -115,7 +115,7 @@
     }
   },
   "devDependencies": {
-    "@testing-library/react-native": "^14.1.0",
+    "@testing-library/react-native": "^14.1.1",
     "@types/jest": "^30.0.0",
     "@types/react": "~19.3.3",
     "expo": "~58.1.0",
@@ -126,11 +126,11 @@
     "react": "19.3.1",
     "react-native": "0.88.1",
     "react-native-builder-bob": "^0.44.1",
-    "react-native-gesture-handler": "~3.5.0",
-    "react-native-reanimated": "4.7.2",
+    "react-native-gesture-handler": "~3.5.1",
+    "react-native-reanimated": "4.8.0",
     "react-native-safe-area-context": "~5.11.1",
-    "react-native-svg": "15.16.1",
-    "react-native-worklets": "0.13.1",
+    "react-native-svg": "15.16.2",
+    "react-native-worklets": "0.14.1",
     "typescript": "~6.0.3",
     "@react-native-community/datetimepicker": "9.3.0",
     "expo-screen-capture": "~58.0.6"
