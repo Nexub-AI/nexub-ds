@@ -7,6 +7,7 @@ import { ComponentPreview } from '@/components/docs/ComponentPreview';
 import { CodeBlock } from '@/components/docs/CodeBlock';
 import { PropsTable } from '@/components/docs/PropsTable';
 import { LivePreview } from '@/components/docs/LivePreview';
+import { PreloadModules } from '@/components/docs/LazyModule';
 import { UsageGrid } from '@/components/docs/UsageGrid';
 import { CopyButton } from '@/components/docs/CopyButton';
 import { MarkdownActions } from '@/components/docs/MarkdownActions';
@@ -46,6 +47,7 @@ export default async function PatternPage({ params }: Props) {
 
   return (
     <div className="docs-prose">
+      <PreloadModules kind="patterns" slug={slug} examples={examples.length} />
       <PageIntro
         eyebrow={`Patterns · ${meta.category}`}
         title={meta.title}

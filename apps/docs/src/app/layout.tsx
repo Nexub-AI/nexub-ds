@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { ThemeScript } from '@nexub/react';
 import { ClientProviders } from '@/components/ClientProviders';
-import { searchIndex } from '@/registry/index';
 import { TRUSTED_TYPES_POLICY } from '@/lib/trusted';
 import { SITE_URL } from './site';
 import '@/styles/globals.css';
@@ -43,7 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="expect" href="#nx-content-end" blocking="render" />
       </head>
       <body className="m-0" suppressHydrationWarning>
-        <ClientProviders searchIndex={searchIndex}>
+        <ClientProviders>
           {children}
         </ClientProviders>
         <div id="nx-content-end" hidden />
