@@ -224,8 +224,13 @@ export function ThemeProvider({
     return () => mq.removeEventListener('change', sync);
   }, []);
 
+  // The first pass applies the stored choice, not the default the state starts from: the
+  // default ('system') would remove the data-theme ThemeScript set, and the re-render that
+  // restores it can suspend (a lazy chunk below), leaving the wrong theme on screen.
+  const themeApplied = React.useRef(false);
   useIsomorphicLayoutEffect(() => {
-    applyTheme(theme);
+    applyTheme(themeApplied.current ? theme : readStorage(storageKey, theme));
+    themeApplied.current = true;
   }, [theme]);
 
   useIsomorphicLayoutEffect(() => {
