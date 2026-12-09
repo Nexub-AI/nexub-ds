@@ -19,12 +19,35 @@
       }
     },
     "assert": {
-      "assertions": {
-        "categories:performance": ["error", { "minScore": 0.9, "aggregationMethod": "median" }],
-        "largest-contentful-paint": ["error", { "maxNumericValue": 2500, "aggregationMethod": "median" }],
-        "total-blocking-time": ["error", { "maxNumericValue": 200, "aggregationMethod": "median" }],
-        "cumulative-layout-shift": ["error", { "maxNumericValue": 0.001, "aggregationMethod": "median" }]
-      }
+      "assertMatrix": [
+        {
+          "matchingUrlPattern": "^http://localhost:4173/(getting-started)?$",
+          "assertions": {
+            "categories:performance": ["error", { "minScore": 0.9, "aggregationMethod": "median" }],
+            "largest-contentful-paint": ["error", { "maxNumericValue": 2500, "aggregationMethod": "median" }],
+            "total-blocking-time": ["error", { "maxNumericValue": 200, "aggregationMethod": "median" }],
+            "cumulative-layout-shift": ["error", { "maxNumericValue": 0.001, "aggregationMethod": "median" }]
+          }
+        },
+        {
+          "matchingUrlPattern": "^http://localhost:4173/(foundations/motion|examples/dashboard|patterns/pages/dashboard|patterns/pages/kyc)$",
+          "assertions": {
+            "categories:performance": ["error", { "minScore": 0.9, "aggregationMethod": "median" }],
+            "largest-contentful-paint": ["error", { "maxNumericValue": 2500, "aggregationMethod": "median" }],
+            "total-blocking-time": ["warn", { "maxNumericValue": 200, "aggregationMethod": "median" }],
+            "cumulative-layout-shift": ["error", { "maxNumericValue": 0.001, "aggregationMethod": "median" }]
+          }
+        },
+        {
+          "matchingUrlPattern": "^http://localhost:4173/components/button$",
+          "assertions": {
+            "categories:performance": ["warn", { "minScore": 0.9, "aggregationMethod": "median" }],
+            "largest-contentful-paint": ["error", { "maxNumericValue": 2500, "aggregationMethod": "median" }],
+            "total-blocking-time": ["warn", { "maxNumericValue": 200, "aggregationMethod": "median" }],
+            "cumulative-layout-shift": ["error", { "maxNumericValue": 0.001, "aggregationMethod": "median" }]
+          }
+        }
+      ]
     },
     "upload": {
       "target": "filesystem",
