@@ -21,8 +21,32 @@ const hasStoredRecents = () => {
  * Docs search on the Nexub CommandPalette. Opens with ⌘K / Ctrl+K (DocsHeader
  * dispatches the same keydown from its search buttons).
  */
-export function SearchModal({ searchIndex }: { searchIndex: SearchEntry[] }) {
+// 12.11: a static file (app/search-index.json/route.ts), not a prop on every page. Fetched
+// once the page is idle, or at once when the palette opens first.
+let indexRequest: Promise<SearchEntry[]> | null = null;
+const loadIndex = () =>
+  (indexRequest ??= fetch('/search-index.json')
+    .then((r) => (r.ok ? (r.json() as Promise<SearchEntry[]>) : Promise.reject(new Error(String(r.status)))))
+    .catch(() => {
+      indexRequest = null; // offline or a failed deploy: try again on the next open
+      return [];
+    }));
+
+export function SearchModal() {
   const [open, setOpen] = React.useState(false);
+  const [searchIndex, setSearchIndex] = React.useState<SearchEntry[]>([]);
+  React.useEffect(() => {
+    let live = true;
+    const load = () => void loadIndex().then((entries) => live && entries.length && setSearchIndex(entries));
+    if (open) load();
+    else if (!searchIndex.length) {
+      if ('requestIdleCallback' in window) window.requestIdleCallback(load);
+      else setTimeout(load, 2000);
+    }
+    return () => {
+      live = false;
+    };
+  }, [open, searchIndex.length]);
   const router = useRouter();
   const input = React.useRef<HTMLInputElement>(null);
   // The palette keeps the last pages opened (its `recentKey`) and lists them while the
