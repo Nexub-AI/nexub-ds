@@ -11,9 +11,10 @@ import { Hct, TonalPalette, argbFromHex, hexFromArgb } from '@material/material-
 /** @typedef {'standard' | 'medium' | 'high'} ContrastLevel */
 
 // 5/15/25/35/45/65/76/85 exist for data-contrast="medium" (halfway tones).
+// 13.0 adds the Calm Depth tones (9, 14, 19, 26, 36, 37, 48, 53, 56, 74, 77, 88, 89, 97).
 export const TONES = [
-  0, 4, 5, 6, 9, 10, 12, 14, 15, 17, 19, 20, 22, 24, 25, 26, 28, 30, 31, 35, 36, 37, 40, 41, 42, 43, 45, 46, 48, 50, 51, 53, 54, 56, 60, 62, 64, 65,
-  66, 70, 72, 74, 75, 76, 77, 78, 80, 82, 83, 84, 85, 87, 88, 89, 90, 92, 94, 95, 96, 97, 98, 99, 100,
+  0, 4, 5, 6, 9, 10, 12, 14, 15, 17, 19, 20, 22, 24, 25, 26, 30, 35, 36, 37, 40, 45, 48, 50, 53, 56, 60, 65, 70, 72, 74, 76, 77, 80, 85, 87,
+  88, 89, 90, 92, 94, 95, 96, 97, 98, 99, 100,
 ];
 
 /** Tonal palette from a hex colour: its own hue and chroma (brand fidelity).
