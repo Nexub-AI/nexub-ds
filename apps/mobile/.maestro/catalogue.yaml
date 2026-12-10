@@ -64,7 +64,7 @@ appId: ai.nexub.mobile
 - runFlow:
     file: subflows/wait-for.yaml
     env:
-      TEXT: "You send"
+      TEXT: "Full name"
       ROW: "Inputs.*"
 - runFlow:
     file: subflows/scroll-to.yaml
