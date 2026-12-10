@@ -472,6 +472,17 @@
       "screenReader": []
     },
     {
+      "slug": "count-badge",
+      "name": "Count Badge",
+      "package": "@nexub/react",
+      "automated": "pass",
+      "exceptions": [],
+      "keyboard": [],
+      "screenReader": [
+        "Reads \"140 unread\" even when the badge shows 99+."
+      ]
+    },
+    {
       "slug": "countdown",
       "name": "Countdown",
       "package": "@nexub/react",
@@ -1066,6 +1077,21 @@
       "exceptions": [],
       "keyboard": [],
       "screenReader": []
+    },
+    {
+      "slug": "list-row",
+      "name": "List Row",
+      "package": "@nexub/react",
+      "automated": "pass",
+      "exceptions": [],
+      "keyboard": [
+        "Tab: Moves to the row (buttons and links). Options are moved by the listbox you build around them.",
+        "Enter / Space: Activates the row."
+      ],
+      "screenReader": [
+        "The row reads its title, time, second line and the unread state (\"3 unread\" or \"Unread\") as one name.",
+        "Selected rows are `aria-current` (buttons and links) or `aria-selected` (options)."
+      ]
     },
     {
       "slug": "logo",

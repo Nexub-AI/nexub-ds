@@ -7,17 +7,20 @@ import type { CategoryColor } from '@nexub/core';
 import { cn } from '../../utils/cn.js';
 import { safeSrc } from '../../utils/safeHref.js';
 import { useNexubMessages } from '../NexubProvider/NexubProvider.js';
+import { personHue, type PersonHue } from '../../utils/personHue.js';
 
 export const avatarVariants = cva(
-  'relative inline-flex items-center justify-center shrink-0 rounded-[var(--avatar-radius,9999px)] overflow-hidden bg-[var(--avatar-bg,var(--color-surface-container-high))] text-[var(--avatar-fg,var(--color-on-surface-muted))] font-medium select-none',
+  // 13.0: not clipped, so the status dot and the story ring draw in full; the image clips itself.
+  'relative inline-flex items-center justify-center shrink-0 rounded-[var(--avatar-radius,9999px)] bg-[var(--avatar-bg,var(--color-surface-container-high))] text-[var(--avatar-fg,var(--color-on-surface-muted))] font-medium select-none',
   {
     variants: {
       size: {
-        xs: 'h-6 w-6 text-[0.625rem]',
+        // 13.0: 22 / 32 / 40 / 48 / 58px.
+        xs: 'h-[1.375rem] w-[1.375rem] text-[0.625rem]',
         sm: 'h-8 w-8 text-label-sm tracking-normal',
         md: 'h-10 w-10 text-body-sm',
         lg: 'h-12 w-12 text-body-md',
-        xl: 'h-16 w-16 text-title-lg tracking-normal',
+        xl: 'h-[3.625rem] w-[3.625rem] text-title-lg tracking-normal',
       },
     },
     defaultVariants: {
@@ -34,10 +37,29 @@ const badgeSizeMap: Record<string, string> = {
   xl: 'h-3.5 w-3.5',
 };
 
+// 13.0: the dot's 2.5px ring and the story ring's 2.5px gap are in the surface behind (ringColor).
+const DOT_RING = 'shadow-[0_0_0_0.15625rem_var(--avatar-ring-color,var(--color-surface-container-low))]';
+const STORY_RING: Record<'new' | 'seen', string> = {
+  new: 'shadow-[0_0_0_0.15625rem_var(--avatar-ring-color,var(--color-surface-container-low)),0_0_0_0.3125rem_var(--color-ring-new)]',
+  seen: 'shadow-[0_0_0_0.15625rem_var(--avatar-ring-color,var(--color-surface-container-low)),0_0_0_0.3125rem_var(--color-outline-variant)]',
+};
+
+// Static strings, so Tailwind sees every hue.
+const PERSON: Record<PersonHue, string> = {
+  1: 'bg-[var(--color-person-1-container)] text-[var(--color-on-person-1-container)]',
+  2: 'bg-[var(--color-person-2-container)] text-[var(--color-on-person-2-container)]',
+  3: 'bg-[var(--color-person-3-container)] text-[var(--color-on-person-3-container)]',
+  4: 'bg-[var(--color-person-4-container)] text-[var(--color-on-person-4-container)]',
+  5: 'bg-[var(--color-person-5-container)] text-[var(--color-on-person-5-container)]',
+  6: 'bg-[var(--color-person-6-container)] text-[var(--color-on-person-6-container)]',
+  7: 'bg-[var(--color-person-7-container)] text-[var(--color-on-person-7-container)]',
+  8: 'bg-[var(--color-person-8-container)] text-[var(--color-on-person-8-container)]',
+};
+
 export type AvatarStatus = 'online' | 'away' | 'busy' | 'offline';
 
 const statusColor: Record<AvatarStatus, string> = {
-  online: 'bg-[var(--color-success)]',
+  online: 'bg-[var(--color-online)]',
   away: 'bg-[var(--color-warning)]',
   busy: 'bg-[var(--color-error)]',
   offline: 'bg-[var(--color-outline)]',
@@ -72,6 +94,22 @@ export interface AvatarProps
   badgeColor?: string;
   /** Presence dot, added to the accessible name ("Ada Lovelace, Away"). Replaces `badge` when both are set. */
   status?: AvatarStatus;
+  /**
+   * 13.0: a stable person id (user id or email). The initials get that person's hue,
+   * `--color-person-N-container` with N = `personHue(person)`, the same on web and native.
+   * Wins over `category`. Images are not affected.
+   */
+  person?: string;
+  /**
+   * 13.0: a story ring, 2.5px wide with a 2.5px gap of `ringColor`, drawn outside the avatar's box.
+   * `new` = `--color-ring-new`, `seen` = `--color-outline-variant`. @default 'none'
+   */
+  ring?: 'new' | 'seen' | 'none';
+  /**
+   * 13.0: the surface behind the avatar, used for the status dot's ring and the story ring's gap.
+   * Any CSS colour. @default 'var(--color-surface-container-low)'
+   */
+  ringColor?: string;
 }
 
 export const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>(
@@ -86,10 +124,25 @@ export const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>(
       badge,
       badgeColor,
       status,
+      person,
+      ring = 'none',
+      ringColor,
       ...props
     },
-    ref,
+    forwardedRef,
   ) => {
+    // ringColor goes through the CSSOM, not a style attribute, so a strict CSP allows it.
+    const ref = React.useCallback(
+      (el: HTMLSpanElement | null) => {
+        if (el) {
+          if (ringColor) el.style.setProperty('--avatar-ring-color', ringColor);
+          else el.style.removeProperty('--avatar-ring-color');
+        }
+        if (typeof forwardedRef === 'function') forwardedRef(el);
+        else if (forwardedRef) forwardedRef.current = el;
+      },
+      [ringColor, forwardedRef],
+    );
     const src = safeSrc(srcProp);
     // Remember which src failed, so a new src gets a fresh try.
     const [failedSrc, setFailedSrc] = React.useState<string>();
@@ -103,7 +156,8 @@ export const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>(
       },
       [],
     );
-    const category = categoryProp === 'auto' ? autoCategory(name) : categoryProp;
+    const hue = person !== undefined ? personHue(person) : undefined;
+    const category = hue ? undefined : categoryProp === 'auto' ? autoCategory(name) : categoryProp;
     const messages = useNexubMessages();
     const statusLabel = status ? messages.presence[status] : undefined;
     const label = [name, statusLabel].filter(Boolean).join(', ') || undefined;
@@ -125,9 +179,13 @@ export const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>(
       <span
         ref={ref}
         data-category={category}
+        data-person={hue}
+        data-ring={ring === 'none' ? undefined : ring}
         className={cn(
           avatarVariants({ size }),
           category && 'bg-[var(--nx-cat-container)] text-[var(--nx-on-cat-container)]',
+          hue && PERSON[hue],
+          ring !== 'none' && STORY_RING[ring],
           className,
         )}
         aria-label={label}
@@ -141,7 +199,7 @@ export const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>(
             alt={name ?? ''}
             ref={hideUntilLoaded}
             className={cn(
-              'h-full w-full object-cover transition-opacity duration-effects-default ease-effects-default',
+              'h-full w-full rounded-[inherit] object-cover transition-opacity duration-effects-default ease-effects-default',
               pendingSrc === src && 'opacity-0',
             )}
             onLoad={() => setPendingSrc(undefined)}
@@ -150,7 +208,7 @@ export const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>(
         ) : initials ? (
           <span aria-hidden="true">{initials}</span>
         ) : fallback ? (
-          fallback
+          <span className="inline-flex h-full w-full items-center justify-center overflow-hidden rounded-[inherit]">{fallback}</span>
         ) : (
           /* Generic user icon */
           <svg
@@ -168,7 +226,9 @@ export const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>(
             // Keyed on the status, so the pop replays on every change.
             key={status}
             className={cn(
-              'absolute bottom-0 end-0 rounded-full ring-2 ring-[var(--color-surface)]',
+              // 13.0: outside any clipping, so the dot and its ring show in full at every size.
+              'absolute bottom-0 end-0 rounded-full',
+              DOT_RING,
               statusChanged.current && 'nx-tick',
               badgeSizeMap[size ?? 'md'],
               status ? statusColor[status] : (badgeColor ?? 'bg-[var(--color-success)]'),

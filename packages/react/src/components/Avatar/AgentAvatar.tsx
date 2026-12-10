@@ -53,7 +53,7 @@ export const AgentAvatar = React.forwardRef<HTMLSpanElement, AgentAvatarProps>(
         data-category={category}
         className={cn(
           avatarVariants({ size: s }),
-          'overflow-visible [--avatar-radius:22.5%] [--avatar-fg:var(--color-primary)]',
+          'overflow-visible [--avatar-radius:22.5%] [--avatar-fg:var(--color-primary-text)]',
           category && 'bg-[var(--nx-cat-container)] text-[var(--nx-on-cat-container)]',
           className,
         )}

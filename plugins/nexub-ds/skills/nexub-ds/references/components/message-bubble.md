@@ -30,6 +30,15 @@ One message in a conversation. User messages sit in a bubble at the end; assista
 | `onRetry` | `() => void` |  | With `status="error"`, adds a Retry button. |
 | `collapse` | `number \| false` | `false` | 12.2: clamp the content to this many lines. Only when it is taller does a "Read more" / "Show less" toggle appear, with a fade at the clamped edge. Keep MessageActions outside a collapsed bubble, or the clamp hides it. |
 | `messages` | `Partial<MessageStrings>` |  | Local string overrides, including `readMore`, `showLess`, `showAll` and `moreActions` (12.2). |
+| `variant` | `'text' \| 'image' \| 'file' \| 'voice'` | `'text'` | 13.0: the content. `image`: an `<img>` child fills the bubble, clipped by its corners (tail kept). `file`: a `MessageFile` child. `voice`: a `MessageVoice` child. |
+| `grouped` | `'first' \| 'middle' \| 'last'` |  | 13.0: the bubble's place in a run from one sender. The name shows on the first; the avatar, the 4px tail corner and `time` on the last. Leave unset for a lone bubble. |
+| `time` | `ReactNode` |  | 13.0: under the bubble, e.g. "09:41". A run of grouped bubbles shares one, under the last. |
+| `reactions` | `{ emoji: string; count?: number; label?: string }[]` |  | 13.0: a small pill over the bottom edge (surface-elevated, elevation-1), read as "Reactions: Heart 2". Hearts are drawn in `--color-like`. |
+| `MessageFile fileName / size` | `string` |  | 13.0: a file card for `variant="file"`: an icon tile, the name and the formatted size. |
+| `MessageFile href / onDownload` | `string / () => void` |  | The download link (unsafe URLs are dropped) or a download button. Named "Download Q3 report.pdf". |
+| `MessageVoice duration` | `string` |  | 13.0: a voice message for `variant="voice"`. Required: the formatted length, e.g. "0:42". |
+| `MessageVoice waveform / progress` | `number[] / number` |  | Bar heights (0–1; a default shape without it) and how much has played (0–1). Played bars are on-primary-container, the rest outline-variant. |
+| `MessageVoice playing / onPlayToggle` | `boolean / () => void` |  | The play / pause button in primary-container; hidden without `onPlayToggle`. |
 | `MessageActions text` | `string` |  | Text Copy puts on the clipboard. |
 | `MessageActions copy` | `boolean` | `true` | Set false to hide Copy. |
 | `MessageActions feedback / defaultFeedback / onFeedback` | `'up' \| 'down' \| null` |  | Thumbs up/down appear when `onFeedback` is set. Pressing the active one clears it. |
@@ -69,7 +78,7 @@ export default function Example() {
 }
 ```
 
-More examples (Failed to send, Group thread, Your avatar and long messages, MessageCard, Highlight): https://nexub-ds-docs.pages.dev/components/message-bubble
+More examples (Failed to send, Group thread, Your avatar and long messages, MessageCard, Highlight, People chat): https://nexub-ds-docs.pages.dev/components/message-bubble
 
 ## Accessibility
 

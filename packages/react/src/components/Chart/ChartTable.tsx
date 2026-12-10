@@ -23,7 +23,7 @@ export interface ChartTableViewProps {
 export function ChartTableView({ caption, columns, rows, label, defaultOpen, className }: ChartTableViewProps) {
   return (
     <details data-chart-table="" open={defaultOpen} className={cn('group/table text-body-sm', className)}>
-      <summary className="nx-state-layer inline-flex cursor-pointer select-none items-center gap-1 rounded-shape-control px-2 py-1 text-label-md text-primary">
+      <summary className="nx-state-layer inline-flex cursor-pointer select-none items-center gap-1 rounded-shape-control px-2 py-1 text-label-md text-[var(--color-primary-text)]">
         {label ?? defaultMessages.showAsTable}
       </summary>
       <div className="mt-2 w-full overflow-auto">

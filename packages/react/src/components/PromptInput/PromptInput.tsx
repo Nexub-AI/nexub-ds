@@ -261,7 +261,8 @@ export const PromptInput = React.forwardRef<HTMLTextAreaElement, PromptInputProp
     const box = (
       <div
         className={cn(
-          'flex flex-col gap-2 p-3 rounded-shape-overlay border border-[var(--color-outline-variant)] bg-[var(--color-surface-container-low)] text-[var(--color-on-surface)]',
+          // 13.0: a composer is a filled field: surface-container, no border at rest, 24px corners.
+          'flex flex-col gap-2 p-3 rounded-shape-overlay border border-transparent bg-[var(--color-surface-container)] text-[var(--color-on-surface)]',
           'transition-[border-color,box-shadow] duration-effects-fast ease-effects-fast',
           fieldFocusWithin,
           fieldDisabledWithin,

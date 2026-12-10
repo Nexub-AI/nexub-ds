@@ -21,6 +21,11 @@ export const textareaVariants = cva(
         md: 'px-3.5 py-2 text-body-md min-h-20',
         lg: 'px-4 py-2.5 text-body-md min-h-24',
       },
+      // 13.0: `filled` is for composers only: surface-container, no border, 24px corners.
+      variant: {
+        outlined: '',
+        filled: 'rounded-shape-overlay border-transparent hover:border-transparent bg-[var(--field-filled-bg,var(--color-surface-container))]',
+      },
       invalid: {
         true: fieldInvalid,
       },
@@ -33,6 +38,7 @@ export const textareaVariants = cva(
     },
     defaultVariants: {
       size: 'md',
+      variant: 'outlined',
       resize: 'vertical',
     },
   },
@@ -51,6 +57,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
     {
       className,
       size,
+      variant,
       invalid,
       resize = 'vertical',
       autoGrow = false,
@@ -73,7 +80,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
     };
 
     const sharedClass = cn(
-      textareaVariants({ size, invalid, resize: autoGrow ? 'none' : resize }),
+      textareaVariants({ size, variant, invalid, resize: autoGrow ? 'none' : resize }),
       className,
     );
 

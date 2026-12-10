@@ -11,13 +11,15 @@ import type { ToneValue } from '../Button/Button.js';
 import { usePointerSheen } from '../../hooks/usePointerSheen.js';
 
 export const cardVariants = cva(
-  // In-flow content: tone + a soft alpha hairline, no shadow (shadows are for floating layers).
+  // 13.0 Calm Depth: in-flow cards are surface-container-low on the surface. No border in light
+  // (--color-edge is transparent there); dark gets a 1px --color-edge and a top highlight (CARD_HIGHLIGHT).
   // A CardLink inside stretches over the card; the card then carries its focus ring.
-  'rounded-[var(--card-radius,var(--shape-container))] bg-[var(--card-bg,var(--color-surface-elevated))] border border-[color:var(--card-border,color-mix(in_srgb,var(--color-outline-variant)_60%,transparent))] text-[var(--card-fg,var(--color-on-surface))] has-[[data-card-link]]:relative has-[[data-card-link]:focus-visible]:outline has-[[data-card-link]:focus-visible]:outline-3 has-[[data-card-link]:focus-visible]:outline-offset-2 has-[[data-card-link]:focus-visible]:outline-[var(--color-primary)]',
+  'rounded-[var(--card-radius,var(--shape-container))] bg-[var(--card-bg,var(--color-surface-container-low))] border border-[color:var(--card-border,var(--color-edge))] text-[var(--card-fg,var(--color-on-surface))] has-[[data-card-link]]:relative has-[[data-card-link]:focus-visible]:outline has-[[data-card-link]:focus-visible]:outline-3 has-[[data-card-link]:focus-visible]:outline-offset-2 has-[[data-card-link]:focus-visible]:outline-[var(--color-primary)]',
   {
     variants: {
       variant: {
-        flat: '',
+        // Light: the faint --elevation-0-5 lift; dark: none.
+        flat: 'shadow-[var(--elevation-0-5)]',
         surface: 'bg-[var(--card-bg,var(--color-surface-elevated))] shadow-elevation-1',
         // Lift on hover (spring, elevation 1 → 2), sink on press, state layer
         // tint; see .nx-lift in themes/base.css.
@@ -42,6 +44,11 @@ export const cardVariants = cva(
     },
   },
 );
+
+// 13.0: the dark top highlight (inset 0 1px 0 oklch(1 0 0 / .06)) as a 1px top band, so it
+// never has to share a box-shadow list with --elevation-0-5 (which is `none` in dark). Solid cards only.
+const CARD_HIGHLIGHT =
+  'bg-[linear-gradient(to_bottom,light-dark(transparent,oklch(1_0_0/0.06))_1px,transparent_1px)]';
 
 const toneBorderMap: Record<ToneValue, string> = {
   neutral: '',
@@ -83,7 +90,7 @@ export const Card = React.forwardRef<HTMLDivElement, CardProps>(
     return (
       <Comp
         ref={ref}
-        className={cn(cardVariants({ variant, surface }), toneStyle, sheen && 'nx-sheen', effect === 'tilt' && 'nx-tilt', className)}
+        className={cn(cardVariants({ variant, surface }), surface !== 'glass' && variant !== 'showcase' && CARD_HIGHLIGHT, toneStyle, sheen && 'nx-sheen', effect === 'tilt' && 'nx-tilt', className)}
         onPointerMove={handlePointerMove}
         data-tone={tone}
         data-variant={variant ?? 'flat'}

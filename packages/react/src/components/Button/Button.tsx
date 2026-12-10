@@ -65,7 +65,7 @@ export const buttonVariants = cva(
         subtle: `bg-[var(--color-surface-container-high)] text-[var(--color-on-surface)] ${disabledContainer}`,
         destructive: `bg-[var(--color-error)] text-[var(--color-on-error)] ${disabledContainer}`,
         accent: `bg-[var(--color-tertiary)] text-[var(--color-on-tertiary)] ${disabledContainer}`,
-        link: `bg-transparent text-[var(--color-primary)] underline underline-offset-[0.3em] ${disabledText}`,
+        link: `bg-transparent text-[var(--color-primary-text)] underline underline-offset-[0.3em] ${disabledText}`,
       },
       // The control ladder (density-aware: data-density="compact" shrinks it).
       size: {

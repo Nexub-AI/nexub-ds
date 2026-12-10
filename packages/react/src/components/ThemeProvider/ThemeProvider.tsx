@@ -61,7 +61,10 @@ export interface ThemeProviderProps {
   seed?: string;
   /** Accent family the seed recolours: 'primary' (default) or 'tertiary' (product brand). */
   seedTarget?: 'primary' | 'tertiary';
-  /** Expression set on <html> when it has no data-expression. Needs `@nexub/themes/vivid` for Vivid. @default 'vivid' */
+  /**
+   * Expression set on <html> when it has no data-expression. 13.0: Calm is the default; Vivid is for
+   * marketing surfaces only and needs `@nexub/themes/vivid`. @default 'calm'
+   */
   defaultExpression?: 'vivid' | 'calm';
 }
 
@@ -194,12 +197,12 @@ export function ThemeProvider({
   glassStorageKey = 'nexub-glass',
   seed,
   seedTarget = 'primary',
-  defaultExpression = 'vivid',
+  defaultExpression = 'calm',
 }: ThemeProviderProps) {
   useSeedTheme(seed, seedTarget);
 
-  // 5.0: Vivid is the default expression. An app keeps Calm with
-  // defaultExpression="calm" or by setting data-expression on <html> itself
+  // 13.0: Calm is the default expression (it was Vivid from 5.0 to 12.x). A marketing site opts
+  // into Vivid with defaultExpression="vivid" or by setting data-expression on <html> itself
   // (set it in server HTML to avoid a first paint in Calm).
   useIsomorphicLayoutEffect(() => {
     const html = document.documentElement;

@@ -226,7 +226,7 @@ export const KycPage = React.forwardRef<HTMLElement, KycPageProps>(function KycP
         onFilesChange={(files) => set(field, files[0])}
       >
         <FileUpload.Dropzone>
-          <span className="text-body-sm font-semibold text-[var(--color-primary)]">{text}</span>
+          <span className="text-body-sm font-semibold text-[var(--color-primary-text)]">{text}</span>
         </FileUpload.Dropzone>
         <FileUpload.List>
           <FileUpload.Item index={0} />

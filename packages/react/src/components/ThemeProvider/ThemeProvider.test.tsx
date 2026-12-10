@@ -45,19 +45,19 @@ beforeEach(() => {
 // ─── Tests ────────────────────────────────────────────────────────────────────
 
 describe('ThemeProvider', () => {
-  it('5.0: defaults <html> to Vivid but keeps an expression the app set', () => {
+  it('13.0: defaults <html> to Calm but keeps an expression the app set', () => {
     const html = document.documentElement;
     const { unmount } = render(<ThemeProvider>x</ThemeProvider>);
-    expect(html.getAttribute('data-expression')).toBe('vivid');
-    unmount();
-    html.setAttribute('data-expression', 'calm');
-    render(<ThemeProvider>x</ThemeProvider>);
     expect(html.getAttribute('data-expression')).toBe('calm');
+    unmount();
+    html.setAttribute('data-expression', 'vivid');
+    render(<ThemeProvider>x</ThemeProvider>);
+    expect(html.getAttribute('data-expression')).toBe('vivid');
   });
 
-  it('5.0: defaultExpression="calm" keeps Calm', () => {
-    render(<ThemeProvider defaultExpression="calm">x</ThemeProvider>);
-    expect(document.documentElement.getAttribute('data-expression')).toBe('calm');
+  it('defaultExpression="vivid" opts a marketing surface into Vivid', () => {
+    render(<ThemeProvider defaultExpression="vivid">x</ThemeProvider>);
+    expect(document.documentElement.getAttribute('data-expression')).toBe('vivid');
   });
 
   it('renders children', () => {
