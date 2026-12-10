@@ -1,6 +1,6 @@
 // 11.7: the median performance score, LCP, TBT (the lab stand-in for INP) and CLS for each page
-// of a Lighthouse CI run, as a Markdown table (for $GITHUB_STEP_SUMMARY). 12.1 sets mobile
-// budgets from these numbers; until then the mobile run only warns.
+// of a Lighthouse CI run, as a Markdown table (for $GITHUB_STEP_SUMMARY). The mobile budgets
+// (lighthouserc.mobile.json) came from these numbers; 12.11 made them blocking.
 // Usage: node scripts/lighthouse-summary.mjs <outputDir> <title>
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';

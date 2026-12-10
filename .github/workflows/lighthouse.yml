@@ -3,7 +3,7 @@ name: Lighthouse
 # Lighthouse CI quality gate for the docs site: performance, accessibility,
 # best practices and SEO must each score >= 0.95 (median of 3 runs) on five
 # representative pages of the static export. Config: apps/docs/lighthouserc.json.
-# 11.7: a second, warn-only run on mobile emulation (lighthouserc.mobile.json).
+# 11.7: a second run on mobile emulation (lighthouserc.mobile.json); 12.11 makes it blocking.
 on:
   push:
     branches: [development]
@@ -74,9 +74,14 @@ jobs:
         run: pnpm exec lhci autorun
 
       # 11.7: the same pages plus two template pages on Lighthouse's default mobile emulation
-      # (throttled CPU and network). Assertions only warn until 12.1 makes them blocking; the
-      # medians go to the job summary as the baseline. Config: apps/docs/lighthouserc.mobile.json.
-      - name: Lighthouse CI (mobile, warn only)
+      # (throttled CPU and network). 12.11: blocking, like the desktop run (performance >= 0.9,
+      # LCP <= 2.5 s, TBT <= 200 ms, CLS <= 0.001, median of 3); the medians also go to the job
+      # summary. Config: apps/docs/lighthouserc.mobile.json. Exceptions, still warn: TBT on
+      # button, motion, examples/dashboard and the two template pages, and button's performance
+      # score (it follows TBT). Runner speed alone moves those TBTs about 2x for the same build
+      # (button 308 and 594 ms on two runs of v12.10.1), so 200 ms would fail at random. The
+      # remaining cost is hydrating the docs shell (sidebar, header); see #917.
+      - name: Lighthouse CI (mobile)
         working-directory: apps/docs
         run: pnpm exec lhci autorun --config=lighthouserc.mobile.json
 

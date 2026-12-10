@@ -7,6 +7,7 @@ import { ComponentPreview } from '@/components/docs/ComponentPreview';
 import { CodeBlock } from '@/components/docs/CodeBlock';
 import { PropsTable } from '@/components/docs/PropsTable';
 import { LivePreview } from '@/components/docs/LivePreview';
+import { PreloadModules } from '@/components/docs/LazyModule';
 import { ComponentHero } from '@/components/docs/ComponentHero';
 import { UsageGrid } from '@/components/docs/UsageGrid';
 import { Playground } from '@/components/docs/Playground';
@@ -79,17 +80,22 @@ export default async function ComponentPage({ params }: Props) {
   toc.push({ id: 'mobile', label: twin ? `Mobile: ${twin.name}` : 'Mobile', level: 2 });
   if (meta.related?.length) toc.push({ id: 'related', label: 'Related', level: 2 });
 
+  // 12.11: every section below the hero is an Activity, a hydration boundary React can
+  // defer and yield around on a slow phone (mobile TBT). Not a Suspense: see LivePreview.
   return (
     <div className="docs-layout-with-toc">
       <div className="docs-prose">
+        <PreloadModules kind="components" slug={slug} examples={examples.length} generated={generatedPlayground || states} />
         <ComponentHero entry={entry}>
           <PlatformSwitch available={twin ? ['web', 'mobile'] : ['web']} />
         </ComponentHero>
 
         {usage && (
-          <Section id="usage" title="Usage">
-            <UsageGrid usage={usage} />
-          </Section>
+          <React.Activity>
+            <Section id="usage" title="Usage">
+              <UsageGrid usage={usage} />
+            </Section>
+          </React.Activity>
         )}
 
         <PlatformPanel platform="web">
@@ -113,23 +119,24 @@ export default async function ComponentPage({ params }: Props) {
               {examples.map((ex, i) => {
                 const a11ySlot = a11y && i === 0 ? <A11yPanel a11y={a11y} /> : undefined;
                 return (
-                  <Section
-                    key={ex.title}
-                    id={exampleId(ex.title, i)}
-                    title={ex.title}
-                    description={ex.description}
-                    level={3}
-                  >
-                    <ComponentPreview
-                      code={exampleCode(EXAMPLES_DIR, 'components', slug, i)}
-                      codeSlot={
-                        <CodeBlock code={exampleCode(EXAMPLES_DIR, 'components', slug, i)} />
-                      }
-                      a11ySlot={a11ySlot}
+                  <React.Activity key={ex.title}>
+                    <Section
+                      id={exampleId(ex.title, i)}
+                      title={ex.title}
+                      description={ex.description}
+                      level={3}
                     >
-                      <LivePreview slug={slug} idx={i} />
-                    </ComponentPreview>
-                  </Section>
+                      <ComponentPreview
+                        code={exampleCode(EXAMPLES_DIR, 'components', slug, i)}
+                        codeSlot={
+                          <CodeBlock code={exampleCode(EXAMPLES_DIR, 'components', slug, i)} />
+                        }
+                        a11ySlot={a11ySlot}
+                      >
+                        <LivePreview slug={slug} idx={i} />
+                      </ComponentPreview>
+                    </Section>
+                  </React.Activity>
                 );
               })}
             </Section>
@@ -142,57 +149,73 @@ export default async function ComponentPage({ params }: Props) {
           )}
 
           {matrix && (
-            <Section id="matrix" title="Variant matrix">
-              <VariantMatrix slug={slug} def={matrix} />
-            </Section>
+            <React.Activity>
+              <Section id="matrix" title="Variant matrix">
+                <VariantMatrix slug={slug} def={matrix} />
+              </Section>
+            </React.Activity>
           )}
 
           {props.length > 0 && (
-            <Section id="props" title="Props">
-              <PropsTable props={props} />
-            </Section>
+            <React.Activity>
+              <Section id="props" title="Props">
+                <PropsTable props={props} />
+              </Section>
+            </React.Activity>
           )}
 
           {tokenGroups.length > 0 && (
-            <Section id="design-tokens" title="Design tokens">
-              <DesignTokens groups={tokenGroups} title={meta.title} />
-            </Section>
+            <React.Activity>
+              <Section id="design-tokens" title="Design tokens">
+                <DesignTokens groups={tokenGroups} title={meta.title} />
+              </Section>
+            </React.Activity>
           )}
 
           {a11y && (
-            <Section id="accessibility" title="Accessibility">
-              <A11yPanel a11y={a11y} />
-            </Section>
+            <React.Activity>
+              <Section id="accessibility" title="Accessibility">
+                <A11yPanel a11y={a11y} />
+              </Section>
+            </React.Activity>
           )}
         </PlatformPanel>
 
         {twin ? (
           <PlatformPanel platform="mobile">
-            <Section id="mobile-heading" title={`On iOS & Android: ${twin.name}`}>
-              <MobilePanel
-                name={twin.name}
-                title={meta.title}
-                preview={twin.preview && `preview/${twin.preview}`}
-                code={twin.code}
-                differences={twin.differences}
-                status={twin.status}
-              />
-            </Section>
+            <React.Activity>
+              <Section id="mobile-heading" title={`On iOS & Android: ${twin.name}`}>
+                <MobilePanel
+                  name={twin.name}
+                  title={meta.title}
+                  preview={twin.preview && `preview/${twin.preview}`}
+                  code={twin.code}
+                  differences={twin.differences}
+                  status={twin.status}
+                />
+              </Section>
+            </React.Activity>
           </PlatformPanel>
         ) : (
-          <Section id="mobile" title="On iOS & Android">
-            <NoMobileTwin title={meta.title} reason={meta.webOnly} />
-          </Section>
+          <React.Activity>
+            <Section id="mobile" title="On iOS & Android">
+              <NoMobileTwin title={meta.title} reason={meta.webOnly} />
+            </Section>
+          </React.Activity>
         )}
 
         {meta.related?.length ? (
-          <Section id="related" title="Related components">
-            <RelatedComponents slugs={meta.related} />
-          </Section>
+          <React.Activity>
+            <Section id="related" title="Related components">
+              <RelatedComponents slugs={meta.related} />
+            </Section>
+          </React.Activity>
         ) : null}
       </div>
 
-      <DocsTOC items={toc} />
+      <React.Activity>
+        <DocsTOC items={toc} />
+      </React.Activity>
     </div>
   );
 }
