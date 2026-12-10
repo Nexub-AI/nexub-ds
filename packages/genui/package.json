@@ -1,6 +1,6 @@
 {
   "name": "@nexub/genui",
-  "version": "12.10.1",
+  "version": "12.10.2",
   "description": "Generative UI for Nexub Design System: a versioned JSON schema agents return, a validator, and a React renderer that draws it safely with @nexub/react (a peer dependency).",
   "type": "module",
   "license": "MIT",
