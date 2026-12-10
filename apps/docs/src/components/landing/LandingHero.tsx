@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
+import { NexubMark } from './NexubMark';
 import { Aurora, Button, EyebrowChip, Heading, SegmentedControl, Text, TextGradient, useScopedSeed } from '@nexub/react';
 import { ArrowRight } from '@nexub/icons';
 
@@ -75,7 +75,7 @@ export function LandingHero({ version, componentCount, patternCount, templateCou
       {/* ── Hero icon with orbital rings ──────────────────────────────────── */}
       <div className="hero-icon-wrap relative z-[2]">
         <div aria-hidden="true" className="absolute h-20 w-20 rounded-full bg-primary opacity-[0.18] blur-xl" />
-        <Image src="/nexub-icon.svg" alt="Nexub" width={72} height={52} priority className="relative z-[2] block" />
+        <NexubMark className="relative z-[2] block" />
         <div className="logo-ring logo-ring-1" />
         <div className="logo-ring logo-ring-2" />
       </div>

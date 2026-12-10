@@ -1,5 +1,13 @@
 # @nexub/react-native
 
+## 12.10.1
+
+### Patch Changes
+
+- @nexub/tokens@12.10.1
+- @nexub/icons@12.10.1
+- @nexub/core@12.10.1
+
 ## 12.10.0
 
 ### Patch Changes

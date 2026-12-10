@@ -18,6 +18,7 @@ env:
       - scrollUntilVisible:
           element: "Feedback.*"
           direction: UP
+          timeout: 60000 # see subflows/scroll-to.yaml (#907)
       - tapOn:
           text: "Feedback.*"
           retryTapIfNoChange: true

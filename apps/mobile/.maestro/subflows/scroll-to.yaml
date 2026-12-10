@@ -2,6 +2,9 @@
 # Android centres it: a row left at the bottom edge sits under the gesture bar.
 # iOS doesn't: centring can overshoot and park the element under the
 # translucent navigation bar, where a tap hits the back button instead.
+# Timeout 60 s, not Maestro's 20 s default: on a slow iOS runner every scroll takes
+# about 2.5x longer, and a row that takes 9.5 s to reach runs out of time
+# (run 47979763128, 2026-12-08, "Bank"; #907).
 appId: ai.nexub.mobile
 ---
 - runFlow:
@@ -11,9 +14,11 @@ appId: ai.nexub.mobile
       - scrollUntilVisible:
           element: ${TARGET}
           centerElement: true
+          timeout: 60000
 - runFlow:
     when:
       platform: iOS
     commands:
       - scrollUntilVisible:
           element: ${TARGET}
+          timeout: 60000

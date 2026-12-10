@@ -150,6 +150,23 @@ describe('ThemeProvider', () => {
     expect(document.documentElement.hasAttribute('data-theme')).toBe(false);
   });
 
+  it('keeps the data-theme ThemeScript set while hydrating (never removes it)', () => {
+    localStorage.setItem('nexub-theme', 'dark');
+    document.documentElement.setAttribute('data-theme', 'dark');
+    const observer = new MutationObserver(() => {});
+    observer.observe(document.documentElement, { attributeFilter: ['data-theme'], attributeOldValue: true });
+    render(
+      <ThemeProvider defaultTheme="system">
+        <Consumer />
+      </ThemeProvider>,
+    );
+    // A record whose old value is null means the attribute was removed and set again.
+    const oldValues = observer.takeRecords().map((r) => r.oldValue);
+    observer.disconnect();
+    expect(oldValues).not.toContain(null);
+    expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
+  });
+
   it('updates data-theme when setTheme is called', () => {
     render(
       <ThemeProvider defaultTheme="light">
