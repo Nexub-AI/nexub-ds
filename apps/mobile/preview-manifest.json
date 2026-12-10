@@ -141,7 +141,7 @@
     "count-badge": {
       "title": "CountBadge",
       "kind": "component",
-      "web": null,
+      "web": "count-badge",
       "examples": [
         "Counts and cap"
       ],
@@ -418,7 +418,7 @@
     "list-row": {
       "title": "ListRow",
       "kind": "component",
-      "web": null,
+      "web": "list-row",
       "examples": [
         "Conversations",
         "Selected"
@@ -428,7 +428,7 @@
     "message-bubble": {
       "title": "MessageBubble",
       "kind": "component",
-      "web": null,
+      "web": "message-bubble",
       "examples": [
         "Conversation",
         "Image, file and voice"
@@ -976,6 +976,9 @@
     "badge": [
       "badge"
     ],
+    "count-badge": [
+      "count-badge"
+    ],
     "avatar": [
       "avatar"
     ],
@@ -1061,6 +1064,12 @@
     ],
     "card": [
       "card"
+    ],
+    "list-row": [
+      "list-row"
+    ],
+    "message-bubble": [
+      "message-bubble"
     ],
     "table": [
       "table"

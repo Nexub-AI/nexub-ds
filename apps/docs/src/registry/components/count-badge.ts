@@ -7,7 +7,6 @@ const entry: ComponentEntry = {
     description: 'An unread count: a 20px primary pill that caps at 99+ and reads the real number.',
     category: 'Labels & Badges',
     package: '@nexub/react',
-    webOnly: 'Not ported yet (a 13.0 parity gap). On phones, use Badge with the count.',
     status: 'alpha',
     addedIn: '13.0.0',
     related: ['list-row', 'badge', 'navigation-rail'],

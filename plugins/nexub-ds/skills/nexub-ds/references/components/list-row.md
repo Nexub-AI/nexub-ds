@@ -4,7 +4,6 @@ A conversation or inbox row: avatar, title, time, a secondary line and an unread
 
 - Package: `@nexub/react` · Category: Data Display · Status: alpha
 - Import: `import { ListRow } from '@nexub/react';`
-- Web only: Not ported yet (a 13.0 parity gap). On phones, build the row from Avatar, Text and CountBadge in a pressable.
 - Docs: https://nexub-ds-docs.pages.dev/components/list-row
 
 ## When to use

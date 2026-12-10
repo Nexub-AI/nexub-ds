@@ -34,8 +34,7 @@ export const CATALOG = {
   chip: { title: 'Chip', kind: 'component', web: 'chip', examples: ['Removable'] },
   'filter-chip': { title: 'FilterChip', kind: 'component', web: 'filter-chip', examples: ['Multi-select'] },
   badge: { title: 'Badge', kind: 'component', web: 'badge', examples: ['Tones', 'Variants'] },
-  // 13.0: the web twins ship in the same release; `web` is filled in once their docs pages exist.
-  'count-badge': { title: 'CountBadge', kind: 'component', web: null, examples: ['Counts and cap'] },
+  'count-badge': { title: 'CountBadge', kind: 'component', web: 'count-badge', examples: ['Counts and cap'] },
   avatar: { title: 'Avatar', kind: 'component', web: 'avatar', examples: ['Sizes and badge', 'Person hues and rings'] },
   'avatar-group': { title: 'AvatarGroup', kind: 'component', web: 'avatar-group', examples: ['Overflow'] },
   'icon-chip': { title: 'IconChip', kind: 'component', web: 'icon-chip', examples: ['Categories', 'Sizes and shapes'] },
@@ -70,8 +69,8 @@ export const CATALOG = {
 
   // Lists and containers
   card: { title: 'Card', kind: 'component', web: 'card', examples: ['Balance card'] },
-  'list-row': { title: 'ListRow', kind: 'component', web: null, examples: ['Conversations', 'Selected'] },
-  'message-bubble': { title: 'MessageBubble', kind: 'component', web: null, examples: ['Conversation', 'Image, file and voice'] },
+  'list-row': { title: 'ListRow', kind: 'component', web: 'list-row', examples: ['Conversations', 'Selected'] },
+  'message-bubble': { title: 'MessageBubble', kind: 'component', web: 'message-bubble', examples: ['Conversation', 'Image, file and voice'] },
   'list-item': { title: 'ListItem', kind: 'component', web: null, examples: ['Navigation and value', 'Switch and radio'] },
   'list-section': { title: 'ListSection', kind: 'component', web: null, examples: ['Inset grouped'] },
   table: { title: 'Table', kind: 'component', web: 'table', examples: ['Sticky first column', 'Compact and striped'] },

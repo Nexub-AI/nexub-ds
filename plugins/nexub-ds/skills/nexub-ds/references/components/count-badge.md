@@ -4,7 +4,6 @@ An unread count: a 20px primary pill that caps at 99+ and reads the real number.
 
 - Package: `@nexub/react` · Category: Labels & Badges · Status: alpha
 - Import: `import { CountBadge } from '@nexub/react';`
-- Web only: Not ported yet (a 13.0 parity gap). On phones, use Badge with the count.
 - Docs: https://nexub-ds-docs.pages.dev/components/count-badge
 
 ## When to use

@@ -151,6 +151,31 @@ import { Send } from '@nexub/icons/native';
     ],
     code: `<Badge tone="success" variant="soft" dot>Paid</Badge>`,
   },
+  'count-badge': {
+    name: 'CountBadge',
+    preview: 'count-badge',
+    differences: [],
+    code: `<CountBadge count={unread} />`,
+    notes: ['A 20pt primary pill, 11pt bold, capped at 99+; the accessibility label reads the real number. Renders nothing at 0.'],
+  },
+  'list-row': {
+    name: 'ListRow',
+    preview: 'list-row',
+    differences: [
+      { aspect: 'Element', web: 'A button, a link (`href`) or an option (`role="option"`).', mobile: 'One pressable with `accessibilityState.selected`.' },
+      { aspect: 'Unread count', web: '`unread` takes a number (a CountBadge) or `true` (a dot).', mobile: '`unread` is a boolean; pass the count as `badge`.' },
+    ],
+    code: `<ListRow leading={<Avatar name={c.name} person={c.id} />} title={c.name} meta="09:41" secondary={c.last} unread={c.unread > 0} badge={c.unread} selected={c.id === openId} onPress={() => open(c.id)} />`,
+  },
+  'message-bubble': {
+    name: 'MessageBubble',
+    preview: 'message-bubble',
+    differences: [
+      { aspect: 'Sender', web: '`from`: user, assistant, other or system.', mobile: '`from`: user or other.' },
+      { aspect: 'Grouping', web: '`grouped` (first, middle, last) on each bubble.', mobile: '`MessageGroup` wraps one sender\'s bubbles.' },
+    ],
+    code: `<MessageGroup from="other" name="Ana" time="09:41">\n  <MessageBubble>Morning!</MessageBubble>\n</MessageGroup>`,
+  },
   avatar: {
     name: 'Avatar',
     preview: 'avatar',

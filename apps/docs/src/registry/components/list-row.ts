@@ -7,7 +7,6 @@ const entry: ComponentEntry = {
     description: 'A conversation or inbox row: avatar, title, time, a secondary line and an unread badge, with no dividers.',
     category: 'Data Display',
     package: '@nexub/react',
-    webOnly: 'Not ported yet (a 13.0 parity gap). On phones, build the row from Avatar, Text and CountBadge in a pressable.',
     status: 'alpha',
     addedIn: '13.0.0',
     related: ['avatar', 'count-badge', 'notification-item', 'message-bubble'],

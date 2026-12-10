@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 const src = fileURLToPath(new URL('../src/', import.meta.url));
 
 const budget: Record<string, [max: number, reason: string]> = {
-  'app/(docs)/foundations/colors/page.tsx': [6, 'swatch and ramp colours come from the role/palette name'],
+  'app/(docs)/foundations/colors/page.tsx': [8, 'swatch, ramp and person colours come from the role/palette name or index'],
   'app/(docs)/foundations/spacing/page.tsx': [1, 'bar width is the spacing step'],
   'components/docs/Playground.tsx': [1, 'preview width follows the toolbar'],
   'examples/patterns/bento-grid/0.tsx': [1, 'chart bar heights from data'],

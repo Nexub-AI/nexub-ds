@@ -115,6 +115,71 @@
     "onPurpose": [],
     "nativeOnly": []
   },
+  "count-badge": {
+    "web": "CountBadge",
+    "native": "CountBadge",
+    "shared": [
+      "count",
+      "max"
+    ],
+    "webOnly": [
+      "label",
+      "showZero"
+    ],
+    "onPurpose": [],
+    "nativeOnly": []
+  },
+  "list-row": {
+    "web": "ListRow",
+    "native": "ListRow",
+    "shared": [
+      "badge",
+      "disabled",
+      "leading",
+      "meta",
+      "secondary",
+      "selected",
+      "title",
+      "unread"
+    ],
+    "webOnly": [
+      "href"
+    ],
+    "onPurpose": [],
+    "nativeOnly": [
+      "onLongPress",
+      "onPress"
+    ]
+  },
+  "message-bubble": {
+    "web": "MessageBubble",
+    "native": "MessageBubble",
+    "shared": [
+      "children",
+      "from",
+      "messages",
+      "name",
+      "reactions",
+      "time"
+    ],
+    "webOnly": [
+      "avatar",
+      "collapse",
+      "grouped",
+      "meta",
+      "onRetry",
+      "status",
+      "variant"
+    ],
+    "onPurpose": [],
+    "nativeOnly": [
+      "file",
+      "image",
+      "onReactionsPress",
+      "tail",
+      "voice"
+    ]
+  },
   "avatar": {
     "web": "Avatar",
     "native": "Avatar",
