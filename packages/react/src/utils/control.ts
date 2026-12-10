@@ -6,13 +6,20 @@ export type Size = 'sm' | 'md' | 'lg';
 
 // Text-only tone (toneTextClasses) is in tone.ts since 12.11.
 
-/** Text field chrome: Input wrapper, Textarea, Select trigger. */
+/** Text field chrome: Input wrapper, Textarea, Select trigger. 13.0: outlined, on surface-container-low. */
 export const field = /* @__PURE__ */ [
   'rounded-[var(--field-radius,var(--shape-field))] border border-[var(--field-border,var(--color-outline))]',
-  'bg-[var(--field-bg,var(--color-surface-container-lowest))] text-[var(--field-fg,var(--color-on-surface))]',
+  'bg-[var(--field-bg,var(--color-surface-container-low))] text-[var(--field-fg,var(--color-on-surface))]',
   'transition-[border-color,box-shadow] duration-effects-fast ease-effects-fast',
   'hover:border-[var(--color-on-surface-variant)]',
 ].join(' ');
+
+/**
+ * 13.0 field variants. `filled` (search boxes and composers only) is the class string
+ * 'rounded-full border-transparent hover:border-transparent bg-[var(--field-filled-bg,var(--color-surface-container))]',
+ * written out in Input, Textarea and Select so the other controls don't carry it.
+ */
+export type FieldVariant = 'outlined' | 'filled';
 
 /** Focus = a 2px primary border (1px border + 1px inset), no offset ring. */
 export const fieldFocusWithin =

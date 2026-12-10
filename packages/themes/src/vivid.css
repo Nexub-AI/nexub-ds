@@ -1,3 +1,7 @@
+/* MARKETING SURFACES ONLY (13.0). Vivid is for landing pages, launch heroes and campaigns,
+   never product UI: no gradient fills on buttons, no glow shadows and no gradient rings in apps.
+   ThemeProvider defaults to Calm since 13.0; opt a marketing page in with
+   defaultExpression="vivid" or data-expression="vivid". */
 /* @nexub/themes/vivid — the expressive layer (4.2).
    Opt in with data-expression="vivid" on <html> or any wrapper. Everything here
    is scoped to that attribute, so an app that never sets it looks exactly as

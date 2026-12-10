@@ -39,3 +39,12 @@ describe('Textarea 10.4', () => {
     expect(el.className).toContain('[&[readonly]]:bg-');
   });
 });
+
+describe('Textarea 13.0 variants', () => {
+  it('outlined by default; filled is surface-container with 24px corners and no border', () => {
+    const { rerender } = render(<Textarea aria-label="Notes" />);
+    expect(screen.getByRole('textbox')).toHaveClass('bg-[var(--field-bg,var(--color-surface-container-low))]');
+    rerender(<Textarea aria-label="Notes" variant="filled" />);
+    expect(screen.getByRole('textbox')).toHaveClass('rounded-shape-overlay', 'border-transparent', 'bg-[var(--field-filled-bg,var(--color-surface-container))]');
+  });
+});

@@ -107,6 +107,8 @@ Copy is clear, direct, human and confident. Use sentence case, active voice, con
 - [ ] There are no hex or rgb colors, Tailwind palette colors, arbitrary px values or custom shadows. Everything is a token utility or `var(--…)`.
 - [ ] Every background role is paired with its `on-` role. Secondary text uses `on-surface-variant` or `on-surface-muted`.
 - [ ] Each view has at most one filled button (marketing: at most one hero button).
+- [ ] Calm Depth (13.0): in-flow cards are `surface-container-low` on `surface`, no border in light; dark adds `--color-edge` and the top highlight (`Card` does both). Form fields keep their 1px outline border at rest; the filled pill is only for search boxes and composers. Focus stays the system ring (`shadow-focus`). One filled primary per view, secondary actions tonal (`primary-container`). Product UI has no gradient fills on buttons, no glow shadows and no gradient rings: Vivid is for marketing surfaces only.
+- [ ] Primary as text or an icon on a surface (links, selected labels) is `--color-primary-text`, never `--color-primary`, which is a fill.
 - [ ] In Next.js, server pages import per component and use no compound component outside a `'use client'` file.
 - [ ] The screen works in light and dark (`data-theme`) and at `data-contrast="high"`.
 - [ ] Every input has a label. Icon-only buttons have an `aria-label`. Keyboard paths work.

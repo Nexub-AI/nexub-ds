@@ -54,6 +54,7 @@ Version 12.10.2. Install: `npm install @nexub/react @nexub/patterns @nexub/theme
 - [Comparison Bar](https://nexub-ds-docs.pages.dev/components/comparison-bar.md): Two values on one split bar, with the numbers always shown as text.
 - [Container](https://nexub-ds-docs.pages.dev/components/container.md): Centres content at a maximum width with responsive side padding.
 - [Context Menu](https://nexub-ds-docs.pages.dev/components/context-menu.md): A menu that opens at the pointer on right-click (or long-press), built on Radix.
+- [Count Badge](https://nexub-ds-docs.pages.dev/components/count-badge.md): An unread count: a 20px primary pill that caps at 99+ and reads the real number.
 - [Countdown](https://nexub-ds-docs.pages.dev/components/countdown.md): Time left to a deadline, as a chip or inline text. Stays right after the tab was in the background.
 - [Country Badge](https://nexub-ds-docs.pages.dev/components/country-badge.md): A pill with a country flag and its name or code.
 - [Currency Select](https://nexub-ds-docs.pages.dev/components/currency-select.md): A searchable ISO 4217 currency picker built from Intl: code, name and symbol. Also sits next to a MoneyInput.
@@ -103,6 +104,7 @@ Version 12.10.2. Install: `npm install @nexub/react @nexub/patterns @nexub/theme
 - [Label](https://nexub-ds-docs.pages.dev/components/label.md): An accessible form label that optionally shows a required asterisk and links to an input via htmlFor.
 - [Line Chart](https://nexub-ds-docs.pages.dev/components/line-chart.md): Show a trend over ordered categories such as time. Server-rendered SVG on the chart palette.
 - [Link](https://nexub-ds-docs.pages.dev/components/link.md): Styled anchor link with variant and external support.
+- [List Row](https://nexub-ds-docs.pages.dev/components/list-row.md): A conversation or inbox row: avatar, title, time, a secondary line and an unread badge, with no dividers.
 - [Logo](https://nexub-ds-docs.pages.dev/components/logo.md): The Nexub mark and wordmark, with an optional product name.
 - [Media Card](https://nexub-ds-docs.pages.dev/components/media-card.md): An image card with a glass caption over a soft scrim. With `href`, the whole card is one link.
 - [Menubar](https://nexub-ds-docs.pages.dev/components/menubar.md): A horizontal bar of menus, like a desktop app’s File / Edit / View, built on Radix.

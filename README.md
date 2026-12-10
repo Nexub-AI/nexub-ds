@@ -27,6 +27,17 @@ Any MCP client (Cursor, Windsurf, VS Code): `npx -y @nexub/mcp`, see [packages/m
 
 All three are generated from the docs registry (`apps/docs/src/registry`) and tokens by `pnpm ai-docs`, so update the registry entry when you change a component's props. CI fails if the output is stale. The plugin installs from the `production` branch and its version follows the package version, so users get updates when a release ships.
 
+## Calm Depth
+
+The product look (13.0, "Calm Depth, warmed"). The components follow these rules; follow them in your own layouts too.
+
+- In-flow cards are `surface-container-low` on the `surface` page. No border in light; dark adds a 1px `--color-edge` border and a top highlight (`inset 0 1px 0 oklch(1 0 0 / .06)`). Light cards may carry `--elevation-0-5`. `Card` does all of this; `surface="glass"` is only for cards over media.
+- Form fields keep a 1px outline border at rest (`Input`, `Textarea`, `Select` default to `variant="outlined"`). The filled pill (`variant="filled"`) is only for search boxes and composers (`SearchInput` and `PromptInput` use it).
+- Focus stays the system focus ring (`shadow-focus`).
+- One filled primary button per view; secondary actions are tonal (`primary-container`).
+- Primary as text or an icon on a surface (links, selected labels) is `--color-primary-text`; `--color-primary` is a fill.
+- Product UI has no gradient fills on buttons, no glow shadows and no gradient rings. Vivid (`@nexub/themes/vivid`) is for marketing surfaces only, and `ThemeProvider` defaults to Calm.
+
 ## Getting started
 
 ```bash

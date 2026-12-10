@@ -2,6 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react';
 import * as React from 'react';
 import { Pencil, Pin, Trash2 } from '@nexub/icons';
 import { MessageActions, MessageBubble } from './MessageBubble.js';
+import { MessageFile } from '../MessageFile/MessageFile.js';
+import { MessageVoice } from '../MessageVoice/MessageVoice.js';
 import { MessageCard } from '../MessageCard/MessageCard.js';
 import { Highlight } from '../Highlight/Highlight.js';
 import { Avatar } from '../Avatar/Avatar.js';
@@ -193,4 +195,33 @@ export const Highlights: Story = {
       </MessageBubble>
     </div>
   ),
+};
+
+// A local placeholder photo, so the visual snapshot never waits on the network.
+const PHOTO = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320"><rect width="480" height="320" fill="steelblue"/><circle cx="360" cy="90" r="44" fill="gold"/><path d="M0 320 L160 150 L280 260 L360 200 L480 320 Z" fill="seagreen"/></svg>')}`;
+
+/** 13.0: a person-to-person thread: grouped bubbles share one time, reactions, image, file and voice. */
+export const PeopleChat: Story = {
+  render: () => {
+    const [playing, setPlaying] = React.useState(false);
+    const ada = <Avatar size="sm" name="Ada Lovelace" person="ada@nexub.com" />;
+    return (
+      <div className="flex max-w-xl flex-col gap-1 bg-[var(--color-surface)] p-4">
+        <MessageBubble from="other" name="Ada Lovelace" grouped="first" avatar={ada}>Morning! Did the build go out?</MessageBubble>
+        <MessageBubble from="other" name="Ada Lovelace" grouped="last" avatar={ada} time="09:40" reactions={[{ emoji: '❤️', count: 2, label: 'Heart' }]}>
+          The dashboard looks great.
+        </MessageBubble>
+        <MessageBubble from="user" grouped="first">Yes, 13.0 shipped last night.</MessageBubble>
+        <MessageBubble from="user" grouped="middle" variant="image">
+          <img src={PHOTO} alt="Release dashboard" width={240} height={160} />
+        </MessageBubble>
+        <MessageBubble from="user" grouped="last" time="09:41" variant="file">
+          <MessageFile fileName="Release notes 13.0.pdf" size="1.2 MB" href="#" />
+        </MessageBubble>
+        <MessageBubble from="other" name="Ada Lovelace" avatar={ada} variant="voice" time="09:43">
+          <MessageVoice duration="0:42" progress={0.35} playing={playing} onPlayToggle={() => setPlaying((p) => !p)} />
+        </MessageBubble>
+      </div>
+    );
+  },
 };

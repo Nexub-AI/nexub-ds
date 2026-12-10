@@ -690,6 +690,26 @@
           "description": ""
         },
         {
+          "name": "person",
+          "type": "string",
+          "required": false,
+          "description": "13.0: a stable person id (user id or email). The initials get that person's hue, `--color-person-N-container` with N = `personHue(person)`, the same on web and native. Wins over `category`. Images are not affected."
+        },
+        {
+          "name": "ring",
+          "type": "'none' | 'new' | 'seen'",
+          "required": false,
+          "default": "'none'",
+          "description": "13.0: a story ring, 2.5px wide with a 2.5px gap of `ringColor`, drawn outside the avatar's box. `new` = `--color-ring-new`, `seen` = `--color-outline-variant`."
+        },
+        {
+          "name": "ringColor",
+          "type": "string",
+          "required": false,
+          "default": "'var(--color-surface-container-low)'",
+          "description": "13.0: the surface behind the avatar, used for the status dot's ring and the story ring's gap. Any CSS colour."
+        },
+        {
           "name": "size",
           "type": "'sm' | 'md' | 'xs' | 'lg' | 'xl'",
           "required": false,
@@ -1078,7 +1098,7 @@
         },
         {
           "name": "variant",
-          "type": "'glass' | 'filled' | 'tonal' | 'outlined' | 'text' | 'hero' | 'subtle' | 'destructive' | 'accent' | 'link'",
+          "type": "'glass' | 'text' | 'filled' | 'tonal' | 'outlined' | 'hero' | 'subtle' | 'destructive' | 'accent' | 'link'",
           "required": false,
           "default": "'filled'",
           "description": "Visual style."
@@ -1109,7 +1129,7 @@
       "props": [
         {
           "name": "accent",
-          "type": "'leap' | 'bookub' | 'payub' | 'founderub' | 'people' | 'contracts' | 'forms' | 'assist' | 'commerce' | 'money' | 'capital' | 'mind' | 'go' | 'command-hub' | 'runner' | 'book-hub' | 'payhub' | 'founder-hub' | 'os' | 'fintech' | 'intelligence' | 'autonomous'",
+          "type": "'leap' | 'bookub' | 'payub' | 'founderub' | 'go' | 'people' | 'contracts' | 'forms' | 'assist' | 'commerce' | 'money' | 'capital' | 'mind' | 'command-hub' | 'runner' | 'book-hub' | 'payhub' | 'founder-hub' | 'os' | 'fintech' | 'intelligence' | 'autonomous'",
           "required": false,
           "description": "App or division accent for `variant=\"showcase\"`: a coloured top edge and tint in marketing mode. An app key sets `data-product`, a division key `data-division`. Keys beyond leap, bookub, payub and founderub need `@nexub/themes/products` or `@nexub/themes/divisions` loaded."
         },
@@ -2542,6 +2562,38 @@
         "sideOffset",
         "sticky",
         "updatePositionStrategy"
+      ]
+    },
+    "CountBadge": {
+      "file": "components/CountBadge/CountBadge.tsx",
+      "props": [
+        {
+          "name": "count",
+          "type": "number",
+          "required": true,
+          "description": "The count. Nothing renders at 0 (or below) unless `showZero`."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "default": "the localised '{count} unread'",
+          "description": "Accessible text, read instead of the number, e.g. \"3 unread messages\"."
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "required": false,
+          "default": "99",
+          "description": "Above this, shows \"99+\"."
+        },
+        {
+          "name": "showZero",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Render at 0 too."
+        }
       ]
     },
     "Countdown": {
@@ -6041,6 +6093,13 @@
           "description": ""
         },
         {
+          "name": "variant",
+          "type": "'filled' | 'outlined'",
+          "required": false,
+          "default": "'outlined'",
+          "description": "13.0: `outlined` (default) is a 1px outline border on surface-container-low. `filled` is a surface-container pill with no border, for search boxes and composers only."
+        },
+        {
           "name": "wrapperClassName",
           "type": "string",
           "required": false,
@@ -6429,6 +6488,65 @@
         }
       ]
     },
+    "ListRow": {
+      "file": "components/ListRow/ListRow.tsx",
+      "props": [
+        {
+          "name": "badge",
+          "type": "React.ReactNode",
+          "required": false,
+          "description": "Trailing badge on the second line. Replaces the unread badge when set."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "leading",
+          "type": "React.ReactNode",
+          "required": false,
+          "description": "Leading slot, usually an `Avatar`."
+        },
+        {
+          "name": "meta",
+          "type": "React.ReactNode",
+          "required": false,
+          "description": "Trailing text on the first line, usually the time (\"09:41\")."
+        },
+        {
+          "name": "secondary",
+          "type": "React.ReactNode",
+          "required": false,
+          "description": "The second line, e.g. the last message. Truncated to one line."
+        },
+        {
+          "name": "selected",
+          "type": "boolean",
+          "required": false,
+          "description": "The current row: `--color-selected` behind it, and `aria-current` / `aria-selected`."
+        },
+        {
+          "name": "title",
+          "type": "React.ReactNode",
+          "required": true,
+          "description": "The first line."
+        },
+        {
+          "name": "unread",
+          "type": "number | boolean",
+          "required": false,
+          "description": "Unread: the meta turns on-primary-container, the secondary line on-surface, and a badge shows: a `CountBadge` for a number, an 8px primary dot for `true`."
+        }
+      ]
+    },
     "ListTransition": {
       "file": "components/Motion/ListTransition.tsx",
       "props": [
@@ -6685,6 +6803,12 @@
           "description": "Who sent it. (Not `role`, which is the ARIA attribute.)"
         },
         {
+          "name": "grouped",
+          "type": "'first' | 'middle' | 'last'",
+          "required": false,
+          "description": "13.0: this bubble's place in a run of bubbles from one sender. `first` shows the name, `last` shows the avatar, the tail and `time`; `middle` shows none of them. Leave unset for a lone bubble."
+        },
+        {
           "name": "messages",
           "type": "Partial<MessageStrings>",
           "required": false,
@@ -6709,10 +6833,29 @@
           "description": "With status=\"error\": renders a Retry text button."
         },
         {
+          "name": "reactions",
+          "type": "MessageReaction[]",
+          "required": false,
+          "description": "13.0: a small pill over the bubble's bottom edge. Hearts are drawn in `--color-like`."
+        },
+        {
           "name": "status",
           "type": "'sending' | 'error'",
           "required": false,
           "description": ""
+        },
+        {
+          "name": "time",
+          "type": "React.ReactNode",
+          "required": false,
+          "description": "13.0: shown under the bubble, e.g. \"09:41\". In a group, only under the last bubble."
+        },
+        {
+          "name": "variant",
+          "type": "'text' | 'image' | 'file' | 'voice'",
+          "required": false,
+          "default": "'text'",
+          "description": "13.0: the bubble's content. `image`: an `<img>` child fills the bubble, clipped by its corners. `file`: a `MessageFile` child. `voice`: a `MessageVoice` child."
         }
       ]
     },
@@ -6766,6 +6909,84 @@
           "type": "React.ReactNode",
           "required": false,
           "description": ""
+        }
+      ]
+    },
+    "MessageFile": {
+      "file": "components/MessageFile/MessageFile.tsx",
+      "props": [
+        {
+          "name": "fileName",
+          "type": "string",
+          "required": true,
+          "description": "File name, e.g. \"Q3 report.pdf\"."
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "required": false,
+          "description": "Download link. Unsafe URLs (javascript: …) are dropped."
+        },
+        {
+          "name": "messages",
+          "type": "Partial<MessageFileStrings>",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onDownload",
+          "type": "(() => void)",
+          "required": false,
+          "description": "Called by the download button when there is no `href`."
+        },
+        {
+          "name": "size",
+          "type": "string",
+          "required": false,
+          "description": "Formatted size, e.g. \"2.4 MB\"."
+        }
+      ]
+    },
+    "MessageVoice": {
+      "file": "components/MessageVoice/MessageVoice.tsx",
+      "props": [
+        {
+          "name": "duration",
+          "type": "string",
+          "required": true,
+          "description": "Formatted length, e.g. \"0:42\"."
+        },
+        {
+          "name": "messages",
+          "type": "Partial<MessageVoiceStrings>",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onPlayToggle",
+          "type": "(() => void)",
+          "required": false,
+          "description": "The play / pause button. Without it the button is not shown."
+        },
+        {
+          "name": "playing",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": ""
+        },
+        {
+          "name": "progress",
+          "type": "number",
+          "required": false,
+          "default": "0",
+          "description": "How much has played, 0 to 1."
+        },
+        {
+          "name": "waveform",
+          "type": "number[]",
+          "required": false,
+          "description": "Bar heights from 0 to 1. A default shape is drawn without it."
         }
       ]
     },
@@ -6850,6 +7071,12 @@
           "type": "number",
           "required": false,
           "description": "The amount, or null when empty."
+        },
+        {
+          "name": "variant",
+          "type": "'filled' | 'outlined'",
+          "required": false,
+          "description": "13.0: `outlined` (default) is a 1px outline border on surface-container-low. `filled` is a surface-container pill with no border, for search boxes and composers only."
         },
         {
           "name": "wrapperClassName",
@@ -7674,6 +7901,12 @@
           "description": ""
         },
         {
+          "name": "variant",
+          "type": "'filled' | 'outlined'",
+          "required": false,
+          "description": "13.0: `outlined` (default) is a 1px outline border on surface-container-low. `filled` is a surface-container pill with no border, for search boxes and composers only."
+        },
+        {
           "name": "visible",
           "type": "boolean",
           "required": false,
@@ -8495,6 +8728,13 @@
           "description": ""
         },
         {
+          "name": "variant",
+          "type": "'filled' | 'outlined'",
+          "required": false,
+          "default": "'filled'",
+          "description": "13.0: search boxes are `filled` (a surface-container pill) by default."
+        },
+        {
           "name": "wrapperClassName",
           "type": "string",
           "required": false,
@@ -8662,6 +8902,13 @@
           "required": false,
           "default": "'md'",
           "description": ""
+        },
+        {
+          "name": "variant",
+          "type": "'filled' | 'outlined'",
+          "required": false,
+          "default": "'outlined'",
+          "description": "13.0: `outlined` (default) or `filled` (a surface-container pill, for search bars only)."
         }
       ],
       "inherited": [
@@ -8779,7 +9026,7 @@
       "props": [
         {
           "name": "accent",
-          "type": "'leap' | 'bookub' | 'payub' | 'founderub' | 'people' | 'contracts' | 'forms' | 'assist' | 'commerce' | 'money' | 'capital' | 'mind' | 'go' | 'command-hub' | 'runner' | 'book-hub' | 'payhub' | 'founder-hub' | 'os' | 'fintech' | 'intelligence' | 'autonomous'",
+          "type": "'leap' | 'bookub' | 'payub' | 'founderub' | 'go' | 'people' | 'contracts' | 'forms' | 'assist' | 'commerce' | 'money' | 'capital' | 'mind' | 'command-hub' | 'runner' | 'book-hub' | 'payhub' | 'founder-hub' | 'os' | 'fintech' | 'intelligence' | 'autonomous'",
           "required": false,
           "description": "10.3: the app or division this sidebar belongs to. Sets `data-product` / `data-division`, so the active item takes that accent (needs `@nexub/themes/products` or `/divisions`)."
         },
@@ -9363,7 +9610,7 @@
         },
         {
           "name": "variant",
-          "type": "'glass' | 'filled' | 'tonal' | 'outlined' | 'text' | 'hero' | 'subtle' | 'destructive' | 'accent' | 'link'",
+          "type": "'glass' | 'text' | 'filled' | 'tonal' | 'outlined' | 'hero' | 'subtle' | 'destructive' | 'accent' | 'link'",
           "required": false,
           "default": "'filled'",
           "description": "Visual style."
@@ -9843,6 +10090,13 @@
           "required": false,
           "default": "'md'",
           "description": ""
+        },
+        {
+          "name": "variant",
+          "type": "'filled' | 'outlined'",
+          "required": false,
+          "default": "'outlined'",
+          "description": ""
         }
       ]
     },
@@ -9863,8 +10117,8 @@
           "name": "defaultExpression",
           "type": "'vivid' | 'calm'",
           "required": false,
-          "default": "'vivid'",
-          "description": "Expression set on <html> when it has no data-expression. Needs `@nexub/themes/vivid` for Vivid."
+          "default": "'calm'",
+          "description": "Expression set on <html> when it has no data-expression. 13.0: Calm is the default; Vivid is for marketing surfaces only and needs `@nexub/themes/vivid`."
         },
         {
           "name": "defaultGlass",
@@ -10052,6 +10306,12 @@
           "type": "string",
           "required": false,
           "description": "24-hour `\"HH:mm\"`; the field shows 12 or 24 hours from the reader's locale."
+        },
+        {
+          "name": "variant",
+          "type": "'filled' | 'outlined'",
+          "required": false,
+          "description": "13.0: `outlined` (default) is a 1px outline border on surface-container-low. `filled` is a surface-container pill with no border, for search boxes and composers only."
         },
         {
           "name": "wrapperClassName",
