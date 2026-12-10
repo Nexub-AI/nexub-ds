@@ -163,7 +163,7 @@
   --page-title-weight: 700;
   --page-title-tracking: -0.02em;
   --nav-active-bg: color-mix(in oklab, var(--color-spot, var(--color-primary)) 12%, transparent);
-  --nav-active-fg: var(--color-spot, var(--color-primary));
+  --nav-active-fg: var(--color-spot, var(--color-primary-text));
   --row-hover: color-mix(in oklab, var(--color-primary) 6%, transparent);
   --nx-chart-fade: 0.45;
 }

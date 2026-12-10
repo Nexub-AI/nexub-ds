@@ -38,9 +38,11 @@ const PAIRS: [string, string, number][] = [
       [
         [`--color-on-${a}`, `--color-${a}`, TEXT],
         [`--color-on-${a}-container`, `--color-${a}-container`, TEXT],
-        [`--color-${a}`, '--color-surface', TEXT],
+        // 13.0: primary is a fill (white text on it); text in the primary colour reads primary-text.
+        [a === 'primary' ? '--color-primary-text' : `--color-${a}`, '--color-surface', TEXT],
       ] as [string, string, number][],
   ),
+  ['--color-primary', '--color-surface', UI],
   ['--color-outline', '--color-surface', UI],
   ['--color-outline', '--color-surface-container-highest', UI],
   ['--color-inverse-on-surface', '--color-inverse-surface', TEXT],

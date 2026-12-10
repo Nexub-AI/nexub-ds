@@ -54,7 +54,7 @@ export default function VocabularyPage() {
         <div className="grid gap-3">
           {glossary.map((g) => (
             <Card key={g.term} className="grid gap-1 p-4 sm:grid-cols-[140px_1fr] sm:gap-4">
-              <Text weight="semibold" className="font-mono !text-primary">{g.term}</Text>
+              <Text weight="semibold" className="font-mono !text-primary-text">{g.term}</Text>
               <Text tone="secondary">{g.def}</Text>
             </Card>
           ))}

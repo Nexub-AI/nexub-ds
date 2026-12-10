@@ -50,7 +50,7 @@ export const MessageFile = React.forwardRef<HTMLDivElement, MessageFileProps>(
         </span>
         <span className="flex min-w-0 flex-1 flex-col">
           <span className="truncate text-body-md font-medium">{fileName}</span>
-          {size && <span className="text-label-sm opacity-80">{size}</span>}
+          {size && <span className="text-label-sm">{size}</span>}
         </span>
         {action}
       </div>

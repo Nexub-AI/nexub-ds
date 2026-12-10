@@ -189,7 +189,7 @@ body {
 .docs-prose :is(ul, ol):not([class]) > li { margin-bottom: 0.25rem; }
 .docs-prose :is(ul, ol):not([class]) ::marker { color: var(--color-on-surface-muted); }
 .docs-prose a:not([class]) {
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   text-decoration: underline;
   text-underline-offset: 0.3em;
   text-decoration-thickness: 1px;
@@ -504,7 +504,7 @@ html, body {
 /* ── Feedback floating action button ────────────────────────────────────── */
 .docs-feedback-fab:hover {
   border-color: var(--color-primary);
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 @media (prefers-reduced-motion: no-preference) {
   .docs-feedback-fab:hover {

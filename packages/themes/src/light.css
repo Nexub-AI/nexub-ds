@@ -11,7 +11,7 @@
   --color-text-disabled:  color-mix(in srgb, var(--color-on-surface) 38%, transparent);
 
   /* Focus ring. Brand themes ([data-product]) override ring-default. */
-  --color-ring-default: var(--color-primary);
+  --color-ring-default: var(--color-primary-text); /* 13.0: the fill blue is under 3:1 on dark containers */
   --color-ring-offset:  var(--color-surface);
 
   --color-surface-warm:    light-dark(#fefce8, #1c1a0a);

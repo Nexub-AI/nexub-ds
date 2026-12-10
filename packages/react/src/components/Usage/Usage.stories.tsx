@@ -15,7 +15,7 @@ export const Tiles: Story = {
   render: () => (
     <div className="grid w-full max-w-3xl grid-cols-[repeat(auto-fit,minmax(14rem,1fr))] gap-4">
       <UsageTile label="Seats" used={12} limit={50} note="Billed per seat" />
-      <UsageTile label="Storage" used={8.6} limit={10} valueFormat={(n) => `${n} GB`} action={<a href="#upgrade" className="text-label-md text-primary">Upgrade</a>} />
+      <UsageTile label="Storage" used={8.6} limit={10} valueFormat={(n) => `${n} GB`} action={<a href="#upgrade" className="text-label-md text-primary-text">Upgrade</a>} />
       <UsageTile label="API calls" used={100000} limit={100000} note="Resets on 1 May" />
       <UsageTile label="Projects" used={42} limit={null} />
     </div>

@@ -120,7 +120,7 @@ export default function RootLayout() {
           caption="Web components and their React Native twins"
           head={['@nexub/react', '@nexub/react-native', 'Differences']}
           rows={Object.entries(nativeTwins).map(([slug, t]) => [
-            <Link key="w" href={`/components/${slug}#mobile`} className="font-medium text-primary no-underline hover:underline">
+            <Link key="w" href={`/components/${slug}#mobile`} className="font-medium text-primary-text no-underline hover:underline">
               {titleOf(slug)}
             </Link>,
             <code key="n" className="font-mono text-body-sm">{t.name}</code>,
@@ -138,7 +138,7 @@ export default function RootLayout() {
           caption="Web and native props per component"
           head={['Component', 'Same name', 'Web only', 'Web only, on purpose', 'Native only']}
           rows={Object.entries(parity).map(([slug, p]) => [
-            <Link key="w" href={`/${slug in nativePatternTwins ? 'patterns' : 'components'}/${slug}#mobile`} className="font-medium text-primary no-underline hover:underline">
+            <Link key="w" href={`/${slug in nativePatternTwins ? 'patterns' : 'components'}/${slug}#mobile`} className="font-medium text-primary-text no-underline hover:underline">
               {titleOf(slug)}
             </Link>,
             p.web ? names(p.shared) : 'Compound on web',

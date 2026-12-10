@@ -141,7 +141,7 @@ export function LandingHero({ version, componentCount, patternCount, templateCou
       <div className="landing-stats hero-stats relative z-[2] mt-[4.5rem] flex flex-wrap justify-center gap-12">
         {stats.map((s) => (
           <div key={s.label} className="text-center">
-            <Text size="body" weight="bold" className="text-headline-lg leading-tight text-primary">{s.num}</Text>
+            <Text size="body" weight="bold" className="text-headline-lg leading-tight text-primary-text">{s.num}</Text>
             <Text size="caption" tone="muted" weight="medium" className="mt-0.5">{s.label}</Text>
           </div>
         ))}

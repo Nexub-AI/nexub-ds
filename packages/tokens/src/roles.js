@@ -11,9 +11,9 @@ import { Hct, TonalPalette, argbFromHex, hexFromArgb } from '@material/material-
 /** @typedef {'standard' | 'medium' | 'high'} ContrastLevel */
 
 // 5/15/25/35/45/65/76/85 exist for data-contrast="medium" (halfway tones).
-// 13.0 adds the Calm Depth tones (9, 14, 19, 26, 36, 37, 48, 53, 56, 74, 77, 88, 89, 97).
+// 13.0 adds the Calm Depth tones (9, 14, 19, 26, 36, 37, 48, 74, 77, 88, 89, 97).
 export const TONES = [
-  0, 4, 5, 6, 9, 10, 12, 14, 15, 17, 19, 20, 22, 24, 25, 26, 30, 35, 36, 37, 40, 45, 48, 50, 53, 56, 60, 65, 70, 72, 74, 76, 77, 80, 85, 87,
+  0, 4, 5, 6, 9, 10, 12, 14, 15, 17, 19, 20, 22, 24, 25, 26, 30, 35, 36, 37, 40, 45, 48, 50, 60, 65, 70, 72, 74, 76, 77, 80, 85, 87,
   88, 89, 90, 92, 94, 95, 96, 97, 98, 99, 100,
 ];
 
@@ -83,7 +83,7 @@ export const ROLES = {
   // Not an M3 role: tertiary text that still clears 4.5:1 on every container.
   'on-surface-muted': ['neutral-variant', 40, 70, 30, 80],
   // Field borders: 3:1 on cards (WCAG 1.4.11). Hairlines only where tone can't separate.
-  outline: ['neutral-variant', 56, 53, 30, 80],
+  outline: ['neutral-variant', 50, 60, 30, 80],
   'outline-variant': ['neutral-variant', 88, 24, 50, 60],
   'inverse-surface': ['neutral', 20, 90, 20, 90],
   'inverse-on-surface': ['neutral', 95, 20, 100, 0],

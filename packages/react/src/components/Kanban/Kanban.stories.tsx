@@ -82,7 +82,7 @@ export const Workflow: Story = {
             </span>
           )}
           renderColumnFooter={(c) => (
-            <button type="button" className="rounded-shape-control px-2 py-1 text-start text-label-md text-primary">
+            <button type="button" className="rounded-shape-control px-2 py-1 text-start text-label-md text-primary-text">
               + Add to {c.title}
             </button>
           )}
