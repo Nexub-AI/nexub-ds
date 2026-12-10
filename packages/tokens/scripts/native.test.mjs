@@ -122,8 +122,8 @@ test('spot roles: primary by default, the division family for an app, its own sc
         assert.ok(ratio(s.onSpotContainer, s.spotContainer) >= 4.5, `${key} ${lvl} ${scheme} on-spot-container`);
       }
     }
-  // default + 5 divisions + 17 product keys; 'commerce' is both a division and its one app.
-  assert.equal(Object.keys(spot).length, 1 + 5 + 17 - 1);
+  // default + 5 divisions + 18 product keys (13.0: assist); 'commerce' is both a division and its one app.
+  assert.equal(Object.keys(spot).length, 1 + 5 + 18 - 1);
 });
 
 test('the vivid gradient end keeps on-primary readable', () => {
