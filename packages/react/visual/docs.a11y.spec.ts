@@ -22,12 +22,18 @@ const PAGES = [
   '/components/adoption',
 ];
 
+// Pages whose axe scan alone runs 10–23 s in Firefox on CI (data-table renders every
+// example table at once; button and adoption take about 3 s). Under a busy runner the scan
+// passed the 30 s test timeout (#922), so these get Playwright's slow allowance (90 s).
+const SLOW = new Set(['/components/data-table']);
+
 // `path theme` → rule ids that fail today. Shrink-only, like a11y.visual.spec.ts.
 const KNOWN: Record<string, string[]> = {};
 
 for (const path of PAGES) {
   for (const theme of ['light', 'dark'] as const) {
     test(`docs a11y ${path} ${theme}`, async ({ page }) => {
+      test.slow(SLOW.has(path), 'axe over a large page');
       await page.addInitScript((t) => localStorage.setItem('nexub-theme', t), theme);
       await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' });
       await page.goto(path);
