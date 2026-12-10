@@ -3,6 +3,7 @@
 // Uses the same HCT palette generation and role → tone table as the build
 // (src/roles.js), so a seeded accent family meets the same WCAG pairs as the
 // built-in ones: roles are HCT tones, and tone gaps fix contrast for any hue.
+import { TonalPalette } from '@material/material-color-utilities';
 import { LEVELS, ROLES, accent, tonalPalette, toneHex, tonesAt } from './roles.js';
 
 /**
@@ -45,14 +46,24 @@ export function createSeedRoles(seed, { contrast = 'standard', target = 'primary
   if (target !== 'primary' && target !== 'tertiary')
     throw new TypeError(`@nexub/tokens/seed: target must be 'primary' or 'tertiary', got ${JSON.stringify(target)}`);
   const pal = tonalPalette(seed);
-  const roles = { ...accent(target) };
+  // Primary uses the shipped tones (13.0: saturated with white text in both
+  // schemes, plus primary-text); tertiary keeps the M3 accent tones.
+  /** @type {Record<string, import('./roles.js').RoleTones>} */
+  const roles =
+    target === 'primary'
+      ? Object.fromEntries(
+          ['primary', 'on-primary', 'primary-container', 'on-primary-container', 'primary-text'].map((r) => [r, /** @type {import('./roles.js').RoleTones} */ (ROLES[r])]),
+        )
+      : { ...accent(target) };
   if (target === 'primary' && ROLES['inverse-primary']) roles['inverse-primary'] = ROLES['inverse-primary'];
   /** @type {{ light: Record<string, string>, dark: Record<string, string> }} */
   const out = { light: {}, dark: {} };
+  const soft = TonalPalette.fromHueAndChroma(pal.hue, Math.min(pal.chroma, 20));
   for (const [role, entry] of Object.entries(roles)) {
-    const [, l, d] = tonesAt(entry, contrast);
-    out.light[role] = toneHex(pal, l);
-    out.dark[role] = toneHex(pal, d);
+    const [p, l, d] = tonesAt(entry, contrast);
+    const use = p === 'primary-soft' ? soft : pal;
+    out.light[role] = toneHex(use, l);
+    out.dark[role] = toneHex(use, d);
   }
   return out;
 }

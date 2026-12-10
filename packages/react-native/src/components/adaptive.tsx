@@ -101,7 +101,8 @@ function Item({
   onPressOut,
   ...rest
 }: NavigationRailItemProps) {
-  const { roles, tokens } = useTheme();
+  const theme = useTheme();
+  const { roles, tokens, scheme } = theme;
   // The pressed state layer sits on the pill, not the whole item (M3).
   const [pressed, setPressed] = React.useState(false);
   const messages = useNexubMessages();
@@ -134,18 +135,24 @@ function Item({
       ]}
       {...rest}
     >
-      {/* The M3 indicator pill, 56 × 32. */}
+      {/* The indicator pill, 56 × 32. 13.0: a neutral lifted pill, not a coloured one. */}
       <View
+        testID={active ? 'rail-active-pill' : undefined}
         style={{
           width: pill,
           height: tokens.spacing[8],
           borderRadius: tokens.spacing[4],
           alignItems: 'center',
           justifyContent: 'center',
-          backgroundColor: active ? roles['secondary-container'] : pressed ? roles['surface-container-high'] : 'transparent',
+          backgroundColor: active
+            ? roles[scheme === 'dark' ? 'surface-container-highest' : 'surface-container-low']
+            : pressed
+              ? roles['surface-container-high']
+              : 'transparent',
+          boxShadow: active ? theme.elevation(0.5) : undefined,
         }}
       >
-        <Glyph size="md" color={roles[active ? 'on-secondary-container' : 'on-surface-variant']} />
+        <Glyph size="md" color={roles[active ? 'on-surface' : 'on-surface-variant']} />
         {showBadge && (
           <View
             testID="rail-badge"

@@ -6,8 +6,8 @@
 //
 // Writes:
 //   assets/nexub-mark-mono.svg            single-colour mark (currentColor)
-//   assets/app-icon[-<product>].svg       dark glass tile + violet line glyph (dark theme)
-//   assets/app-icon[-<product>]-light.svg white tile + violet line glyph (light theme)
+//   assets/app-icon[-<product>].svg       graphite tile + white line glyph (dark theme)
+//   assets/app-icon[-<product>]-light.svg white tile + blue line glyph (light theme)
 //   assets/app-icon[-<product>]-{192,512}.png
 //   assets/mobile/<product>-ios.png       1024 full-bleed (iOS app icon)
 //   assets/mobile/<product>-android-{foreground,background,monochrome}.png  adaptive icon layers
@@ -24,16 +24,21 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const read = (p) => readFileSync(root + p, 'utf8');
 const master = read('assets/nexub-mark.svg');
 
-// Per-product tiles: same tile, same violet, different glyph. Glyphs are line
+// Per-product tiles: same tile, same ink, different glyph. Glyphs are line
 // art on a 24-unit grid (glyphs/<id>.svg, no colours); the hub tile carries the
-// Nexub mark. A glyph is a function of its ink colour.
-const PRODUCTS = ['', 'account', 'command-hub', 'admin', 'people', 'payhub', 'commerce', 'contracts', 'leap', 'founder-hub', 'mind', 'go', 'verify', 'forms', 'crm', 'devx', 'partnerhub', 'book-hub', 'audit-hub'];
-const VIOLET = '#8b6cff'; // ink on dark glass, and the halo
-const VIOLET_DEEP = '#6d4ae8'; // ink on white (≥ 4.5:1)
+// Nexub mark in its own brand colours. A glyph is a function of its ink colour;
+// the hub mark ignores the ink unless `solid` is set (Android foreground alpha).
+const PRODUCTS = ['', 'account', 'command-hub', 'admin', 'people', 'payhub', 'commerce', 'contracts', 'leap', 'founder-hub', 'mind', 'go', 'verify', 'forms', 'crm', 'devx', 'partnerhub', 'book-hub', 'audit-hub', 'assist'];
+const WHITE = '#ffffff'; // ink on the graphite tile
+const BLUE = '#0b66d6'; // ink on white: the 13.0 blue primary (≥ 4.5:1)
 // Glyph files put their description comment on its own line; drop those lines.
 const strip = (svg) => svg.split('\n').filter((l) => !l.trimStart().startsWith('<!--')).join('\n').trim();
 const glyphOf = (id) => {
-  if (!id) return (ink) => `<svg x="97" y="148" width="318" height="228" viewBox="0 0 78 56"><path d="${paths.map((p) => p.d).join(' ')}" fill="${ink}"/></svg>`;
+  if (!id)
+    return (ink, solid = false) =>
+      solid
+        ? `<svg x="97" y="148" width="318" height="228" viewBox="0 0 78 56"><path d="${paths.map((p) => p.d).join(' ')}" fill="${ink}"/></svg>`
+        : `<svg x="97" y="148" width="318" height="228" viewBox="0 0 78 56">${markArt}</svg>`;
   const art = strip(read(`glyphs/${id}.svg`));
   // 24 → 300 px box centred in the 512 tile: stroke 1.6 on the grid = 20 px.
   return (ink) => `<svg x="106" y="106" width="300" height="300" viewBox="0 0 24 24" fill="none" stroke="${ink}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${art}</svg>`;
@@ -45,6 +50,8 @@ const paths = [...master.matchAll(/<path\b[^>]*>/g)].map(([tag]) => ({
   d: attr(tag, 'd'),
   gradient: Number(/paint(\d+)_/.exec(attr(tag, 'fill'))[1]),
 }));
+// The master's own shapes and gradients, verbatim, for the hub tiles.
+const markArt = /<svg\b[^>]*>([\s\S]*)<\/svg>/.exec(master)[1].trim();
 const colors = [];
 const gradients = [...master.matchAll(/<linearGradient\b([^>]*)>([\s\S]*?)<\/linearGradient>/g)].map(
   ([, head, body]) => ({
@@ -111,20 +118,19 @@ const mono = master.replace(
 writeFileSync(`${root}assets/nexub-mark-mono.svg`, mono);
 
 // ─── App tiles ───────────────────────────────────────────────────────────────
-// dark: violet line on dark glass. light: violet line on a plain white tile.
+// dark: white line on a graphite tile (the 13.0 dark surface ramp: page
+// #18191b … selected #3c3d40), neutral grey with a faint cool cast.
+// light: blue line on a plain white tile.
 const TILE = {
-  dark: { top: '#26282e', bottom: '#050506', sheen: '.2', halo: '.24', edge: '#fff', edgeOpacity: '.14', ink: VIOLET },
-  light: { top: '#ffffff', bottom: '#ffffff', sheen: '0', halo: '0', edge: '#0b0c10', edgeOpacity: '.1', ink: VIOLET_DEEP },
+  dark: { top: '#3c3d40', bottom: '#1d1e20', sheen: '.1', edge: '#fff', edgeOpacity: '.12', ink: WHITE },
+  light: { top: '#ffffff', bottom: '#ffffff', sheen: '0', edge: '#0b0c10', edgeOpacity: '.1', ink: BLUE },
 };
-const halo = VIOLET;
 const tile = (glyph, look = TILE.dark) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
     <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${look.top}"/><stop offset="1" stop-color="${look.bottom}"/></linearGradient>
     <radialGradient id="sheen" cx=".3" cy=".16" r=".8"><stop offset="0" stop-color="#fff" stop-opacity="${look.sheen}"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-    <radialGradient id="halo" cx=".5" cy=".52" r=".42"><stop offset="0" stop-color="${halo}" stop-opacity="${look.halo}"/><stop offset="1" stop-color="${halo}" stop-opacity="0"/></radialGradient>
   </defs>
   <rect width="512" height="512" rx="115" fill="url(#tile)"/>
-  <rect width="512" height="512" rx="115" fill="url(#halo)"/>
   <rect width="512" height="512" rx="115" fill="url(#sheen)"/>
   <rect x="3" y="3" width="506" height="506" rx="112" fill="none" stroke="${look.edge}" stroke-opacity="${look.edgeOpacity}" stroke-width="6"/>
   ${glyph ? glyph(look.ink) : ''}
@@ -150,8 +156,8 @@ mkdirSync(`${root}assets/mobile`, { recursive: true });
 const SAFE = 0.66;
 const square = (glyph, look = TILE.dark) =>
   tile(glyph, look).replaceAll(' rx="115"', '').replace(/<rect x="3"[^>]*\/>/, '');
-const foreground = (glyph) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <g transform="translate(${(256 * (1 - SAFE)).toFixed(2)} ${(256 * (1 - SAFE)).toFixed(2)}) scale(${SAFE})">${glyph(VIOLET)}</g>
+const foreground = (glyph, solid = false) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <g transform="translate(${(256 * (1 - SAFE)).toFixed(2)} ${(256 * (1 - SAFE)).toFixed(2)}) scale(${SAFE})">${glyph(WHITE, solid)}</g>
 </svg>
 `;
 const small = (buf) => sharp(buf).png({ compressionLevel: 9, palette: true }).toBuffer();
@@ -163,7 +169,8 @@ for (const id of PRODUCTS) {
   writeFileSync(`${root}assets/mobile/${name}-android-background.png`, await small(await png(square(null), 432)));
   const fg = await png(foreground(glyph), 432);
   writeFileSync(`${root}assets/mobile/${name}-android-foreground.png`, await small(fg));
-  const alpha = await sharp(fg).ensureAlpha().extractChannel(3).toBuffer();
+  // Monochrome from a solid silhouette (the hub mark's gradients fade to clear).
+  const alpha = await sharp(await png(foreground(glyph, true), 432)).ensureAlpha().extractChannel(3).toBuffer();
   const mono = await sharp({ create: { width: 432, height: 432, channels: 3, background: '#ffffff' } }).joinChannel(alpha).png().toBuffer();
   writeFileSync(`${root}assets/mobile/${name}-android-monochrome.png`, await small(mono));
 }

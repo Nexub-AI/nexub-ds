@@ -90,12 +90,23 @@ export function checkPairs(seed: string, target: Target, level: Level, scheme: S
     return longHex(v);
   };
   const a = target;
-  const pairs: [string, string, number][] = [
-    [`on-${a}`, a, 4.5],
-    [`on-${a}-container`, `${a}-container`, 4.5],
-    ...SURFACE_ROLES.map((s): [string, string, number] => [a, s, 4.5]),
-    ...(a === 'primary' ? [['inverse-primary', 'inverse-surface', 3] as [string, string, number]] : []),
-  ];
+  // 13.0: the primary is a fill (white text in both schemes); as text on a surface it is
+  // primary-text, and the fill itself only needs 3:1 on the page and cards (focus, indicators).
+  const pairs: [string, string, number][] =
+    a === 'primary'
+      ? [
+          ['on-primary', 'primary', 4.5],
+          ['on-primary-container', 'primary-container', 4.5],
+          ...SURFACE_ROLES.map((s): [string, string, number] => ['primary-text', s, 4.5]),
+          ['primary', 'surface', 3],
+          ['primary', 'surface-container-low', 3],
+          ['inverse-primary', 'inverse-surface', 3],
+        ]
+      : [
+          [`on-${a}`, a, 4.5],
+          [`on-${a}-container`, `${a}-container`, 4.5],
+          ...SURFACE_ROLES.map((s): [string, string, number] => [a, s, 4.5]),
+        ];
   return pairs.map(([fg, bg, min]) => {
     const [fgHex, bgHex] = [hex(fg), hex(bg)];
     const ratio = contrastRatio(fgHex, bgHex);

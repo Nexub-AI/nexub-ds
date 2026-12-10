@@ -324,7 +324,7 @@ export function TreeList({
           <ListItem
             variant="button"
             title={messages.backTo(parentTitle)}
-            leading={<ChevronLeft size="sm" color={roles.primary} />}
+            leading={<ChevronLeft size="sm" color={roles['primary-text']} />}
             onPress={() => setExpanded(path.slice(0, -1).map((p) => p.id))}
           />
         </ListSection>
@@ -450,7 +450,7 @@ export function StepProgress({
               {finished ? (
                 <Check size="xs" strokeWidth={3} color={roles['on-primary']} />
               ) : (
-                <Text variant="label-md" color={isCurrent ? 'primary' : 'on-surface-muted'} tabular>
+                <Text variant="label-md" color={isCurrent ? 'primary-text' : 'on-surface-muted'} tabular>
                   {String(i + 1)}
                 </Text>
               )}

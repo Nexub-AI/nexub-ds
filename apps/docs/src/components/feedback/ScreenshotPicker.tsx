@@ -141,7 +141,7 @@ function CaptureBtn({
       disabled={disabled}
       className={
         btnClass +
-        (primary ? ' !border-primary !text-primary' : '') +
+        (primary ? ' !border-primary !text-primary-text' : '') +
         (disabled ? ' cursor-not-allowed' : ' cursor-pointer') +
         (disabled && !busy ? ' opacity-60' : '')
       }

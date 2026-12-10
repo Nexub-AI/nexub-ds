@@ -11,7 +11,9 @@ import Animated, { LayoutAnimationConfig } from 'react-native-reanimated';
 import { CATEGORY_COLORS, moneyFormatter, type CategoryColor, type ToneValue } from '@nexub/core';
 import type { NativeIconProps } from '@nexub/icons/native';
 import { Text } from '../primitives/Text';
+import { fontStyle } from '../theme/fonts';
 import { useTheme, type NexubTheme } from '../theme/ThemeProvider';
+import { personColors } from '../theme/calmDepth';
 import { nxEnter } from '../theme/motion';
 import { TONE_CONTAINERS, TONE_ROLES, TONE_TEXT } from './shared';
 
@@ -297,9 +299,69 @@ export function Badge({
   );
 }
 
+// ─── CountBadge (13.0) ───────────────────────────────────────────────────────
+
+export interface CountBadgeProps extends ViewProps {
+  /** The number to show. Nothing renders at 0 or below. */
+  count: number;
+  /** Above this it reads "99+"; screen readers get the full number. @default 99 */
+  max?: number;
+  /** What the count is, read instead of the number. @default messages.unreadNotifications(count) ("3 unread") */
+  accessibilityLabel?: string;
+}
+
+// 11pt bold in a 20pt pill, as web 13.0's CountBadge.
+const COUNT_TEXT = 11;
+const COUNT_LINE = 14;
+
+/** An unread count: a 20pt primary pill. For a status or a label, use `Badge`. */
+export function CountBadge({ count, max = 99, accessibilityLabel, style, ...rest }: CountBadgeProps) {
+  const { roles, tokens, colors, fonts, messages } = useTheme();
+  if (!(count > 0)) return null;
+  const height = tokens.spacing[5];
+  return (
+    <View
+      accessible
+      accessibilityRole="text"
+      accessibilityLabel={accessibilityLabel ?? messages.unreadNotifications(count)}
+      style={[
+        {
+          height,
+          minWidth: height,
+          paddingHorizontal: tokens.spacing['1-5'],
+          borderRadius: height / 2,
+          alignItems: 'center',
+          justifyContent: 'center',
+          alignSelf: 'flex-start',
+          backgroundColor: colors.primary,
+        },
+        style,
+      ]}
+      {...rest}
+    >
+      <Text
+        variant="label-sm"
+        color="on-primary"
+        tabular
+        numberOfLines={1}
+        maxFontSizeMultiplier={1.3}
+        style={{ ...fontStyle('sans', 700, fonts), fontSize: COUNT_TEXT, lineHeight: COUNT_LINE, color: roles['on-primary'] }}
+      >
+        {count > max ? `${max}+` : String(count)}
+      </Text>
+    </View>
+  );
+}
+
 // ─── Avatar ──────────────────────────────────────────────────────────────────
 
 export type AvatarSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+
+/** 13.0 avatar sizes in pt (web 13.0: 22 / 32 / 40 / 48 / 58). */
+export const AVATAR_SIZE: Record<AvatarSize, number> = { xs: 22, sm: 32, md: 40, lg: 48, xl: 58 };
+
+// The online dot's ring, and the story ring's stroke and gap (13.0).
+const RING = 2.5;
 
 export interface AvatarProps extends ViewProps {
   /** Image URL. Falls back to initials when missing or broken. */
@@ -310,7 +372,7 @@ export interface AvatarProps extends ViewProps {
   size?: AvatarSize;
   /** Online/status dot. */
   badge?: boolean;
-  /** Colour of the `badge` dot, any colour string. `status` wins when both are set. @default the success colour */
+  /** Colour of the `badge` dot, any colour string. `status` wins when both are set. @default the online colour */
   badgeColor?: string;
   /** Shown when there is no image and no `name` to take initials from, e.g. an icon. */
   fallback?: React.ReactNode;
@@ -319,8 +381,25 @@ export interface AvatarProps extends ViewProps {
   /**
    * Colour of the initials fallback. `'auto'` picks a stable colour from `name`,
    * the same one the web Avatar picks. Without it the avatar is neutral.
+   * `person` wins when both are set.
    */
   category?: CategoryColor | 'auto';
+  /**
+   * 13.0: a stable id for the person (user id, email). The initials take that
+   * person's hue (`personHue(id)`), the same hue on web and native.
+   */
+  person?: string;
+  /**
+   * 13.0: a ring around the avatar, 2.5pt with a 2.5pt gap, drawn outside its box
+   * (it doesn't change the layout). `new` (something unseen, e.g. a story) is the
+   * bright ring and is read as "New"; `seen` is quiet. @default 'none'
+   */
+  ring?: 'new' | 'seen' | 'none';
+  /**
+   * 13.0: the colour behind the avatar, used for the ring around the status dot
+   * so it cuts cleanly out of the background. @default surface-container-low
+   */
+  ringColor?: string;
 }
 
 export type AvatarStatus = 'online' | 'away' | 'busy' | 'offline';
@@ -344,16 +423,24 @@ export function Avatar({
   fallback,
   status,
   category: categoryProp,
+  person,
+  ring = 'none',
+  ringColor,
   style,
   ...rest
 }: AvatarProps) {
   const theme = useTheme();
-  const { roles, tokens, messages } = theme;
+  const { roles, messages } = theme;
   const category = categoryProp === 'auto' ? autoCategory(name) : categoryProp;
-  const cat = category && categoryPalette(theme, category);
-  const label = [name, status && messages.presence[status]].filter(Boolean).join(', ') || undefined;
+  const hue = person !== undefined ? personColors(theme.people, person) : undefined;
+  const cat = hue ?? (category && categoryPalette(theme, category));
+  const label =
+    [name, status && messages.presence[status], ring === 'new' && messages.newBadge].filter(Boolean).join(', ') ||
+    undefined;
   const [broken, setBroken] = React.useState(false);
-  const px = tokens.size.avatar[size];
+  const px = AVATAR_SIZE[size];
+  const dot = Math.max(Math.round(px / 4), 8);
+  const ringOut = RING * 2;
   return (
     <View
       accessible={!!label}
@@ -362,6 +449,22 @@ export function Avatar({
       style={[{ width: px, height: px }, style]}
       {...rest}
     >
+      {ring !== 'none' && (
+        <View
+          testID="avatar-ring"
+          pointerEvents="none"
+          style={{
+            position: 'absolute',
+            top: -ringOut,
+            start: -ringOut,
+            width: px + ringOut * 2,
+            height: px + ringOut * 2,
+            borderRadius: px / 2 + ringOut,
+            borderWidth: RING,
+            borderColor: ring === 'new' ? theme.status.ringNew : roles['outline-variant'],
+          }}
+        />
+      )}
       <View
         style={{
           width: px,
@@ -392,18 +495,25 @@ export function Avatar({
           </Text>
         )}
       </View>
+      {/* Outside the clipped circle, so the dot and its ring are never cut off. */}
       {(badge || status) && (
         <View
+          testID="avatar-status"
           style={{
             position: 'absolute',
-            right: 0,
-            bottom: 0,
-            width: px / 4,
-            height: px / 4,
-            borderRadius: px / 8,
-            backgroundColor: status ? roles[STATUS_ROLE[status]] : (badgeColor ?? roles.success),
-            borderWidth: 2,
-            borderColor: roles.surface,
+            end: -RING,
+            bottom: -RING,
+            width: dot + RING * 2,
+            height: dot + RING * 2,
+            borderRadius: dot / 2 + RING,
+            backgroundColor:
+              status === 'online'
+                ? theme.status.online
+                : status
+                  ? roles[STATUS_ROLE[status]]
+                  : (badgeColor ?? theme.status.online),
+            borderWidth: RING,
+            borderColor: ringColor ?? roles['surface-container-low'],
           }}
         />
       )}
@@ -424,8 +534,8 @@ export interface AvatarGroupProps extends ViewProps {
 const OVERLAP = { sm: 0.45, md: 1 / 3, lg: 0.15 } as const;
 
 export function AvatarGroup({ children, max = 4, size = 'sm', spacing = 'md', style, ...rest }: AvatarGroupProps) {
-  const { roles, tokens, messages } = useTheme();
-  const px = tokens.size.avatar[size];
+  const { roles, messages } = useTheme();
+  const px = AVATAR_SIZE[size];
   const shown = children.slice(0, max);
   const extra = children.length - shown.length;
   const overlap = -px * OVERLAP[spacing];

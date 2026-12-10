@@ -218,7 +218,7 @@ p {
 
 /* Links */
 a {
-  color: var(--color-primary);
+  color: var(--color-primary-text, var(--color-primary));
   text-decoration: underline;
   text-underline-offset: 0.3em;
 }
@@ -471,7 +471,7 @@ html.nexub-scroll-lock.nexub-scroll-gutter { scrollbar-gutter: stable; }
    (@nexub/tokens roles.css), or "accent" for the spot accent. IconChip, Badge
    and Avatar read the three --nx-cat-* values. */
 [data-category='accent'] {
-  --nx-cat: var(--color-spot, var(--color-primary));
+  --nx-cat: var(--color-spot, var(--color-primary-text));
   --nx-cat-container: var(--color-spot-container, var(--color-primary-container));
   --nx-on-cat-container: var(--color-on-spot-container, var(--color-on-primary-container));
 }

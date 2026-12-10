@@ -32,7 +32,7 @@ export const FilterChip = React.forwardRef<HTMLButtonElement, FilterChipProps>(
           'transition-colors duration-effects-fast ease-effects-fast',
           chipSize[size],
           selected
-            ? 'bg-[var(--color-secondary-container)] text-[var(--color-on-secondary-container)] border-transparent'
+            ? 'bg-[var(--color-primary-container)] text-[var(--color-on-primary-container)] border-transparent'
             : 'bg-[var(--color-surface-container-low)] text-[var(--color-on-surface-variant)] border-[var(--color-outline-variant)]',
         )}
       >
@@ -53,7 +53,7 @@ export const FilterChip = React.forwardRef<HTMLButtonElement, FilterChipProps>(
               className={cn(
                 'inline-flex items-center justify-center rounded-full text-label-sm tabular-nums px-1.5 min-w-[1.25rem] h-5 transition-colors duration-effects-fast ease-effects-fast',
                 selected
-                  ? 'bg-[var(--color-on-secondary-container)] text-[var(--color-secondary-container)]'
+                  ? 'bg-[var(--color-on-primary-container)] text-[var(--color-primary-container)]'
                   : 'bg-[var(--color-surface-container-high)] text-[var(--color-on-surface-variant)]',
               )}
             >

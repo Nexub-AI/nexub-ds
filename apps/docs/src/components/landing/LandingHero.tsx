@@ -17,15 +17,18 @@ export function LandingHero({ version, componentCount, patternCount, templateCou
   const heroRef = React.useRef<HTMLElement>(null);
   const [cursor, setCursor] = React.useState({ x: 0, y: 0, active: false });
   // 4.7 remix: a brand seed recolours the hero live (CSSOM, so CSP-safe), and
-  // Calm/Vivid switches the page's expression (on <html>; Vivid is the 5.0 default).
+  // Calm/Vivid switches the page's expression (on <html>). 13.0: the site is calm (layout.tsx),
+  // so the toggle starts there too: starting on vivid restyled the whole page right after
+  // hydration (mobile TBT 75 → 220 ms), and leaving reset other pages to vivid.
   const [seed, setSeed] = React.useState<string | null>(null);
-  const [expression, setExpression] = React.useState<'calm' | 'vivid'>('vivid');
+  const [expression, setExpression] = React.useState<'calm' | 'vivid'>('calm');
   useScopedSeed(heroRef, seed);
   useScopedSeed(heroRef, seed, { target: 'tertiary' });
   React.useEffect(() => {
+    if (expression === 'calm') return;
     const html = document.documentElement;
     html.setAttribute('data-expression', expression);
-    return () => html.setAttribute('data-expression', 'vivid');
+    return () => html.setAttribute('data-expression', 'calm');
   }, [expression]);
 
   React.useEffect(() => {
@@ -141,7 +144,7 @@ export function LandingHero({ version, componentCount, patternCount, templateCou
       <div className="landing-stats hero-stats relative z-[2] mt-[4.5rem] flex flex-wrap justify-center gap-12">
         {stats.map((s) => (
           <div key={s.label} className="text-center">
-            <Text size="body" weight="bold" className="text-headline-lg leading-tight text-primary">{s.num}</Text>
+            <Text size="body" weight="bold" className="text-headline-lg leading-tight text-primary-text">{s.num}</Text>
             <Text size="caption" tone="muted" weight="medium" className="mt-0.5">{s.label}</Text>
           </div>
         ))}

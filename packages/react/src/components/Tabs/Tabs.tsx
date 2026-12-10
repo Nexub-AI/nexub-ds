@@ -150,7 +150,7 @@ const Trigger = React.forwardRef<HTMLButtonElement, RadixTabs.TabsTriggerProps>(
           pill
             ? 'z-10 rounded-[var(--shape-pill,var(--shape-control))] hover:text-[var(--color-on-surface)] data-[state=active]:text-[var(--color-on-surface)]'
             : cn(
-                'rounded-t-[var(--shape-field)] data-[state=active]:text-[var(--tabs-active-fg,var(--color-primary))]',
+                'rounded-t-[var(--shape-field)] data-[state=active]:text-[var(--tabs-active-fg,var(--color-primary-text))]',
                 'group-data-[orientation=vertical]/tabs:rounded-none group-data-[orientation=vertical]/tabs:rounded-s-[var(--shape-field)]',
               ),
           'disabled:pointer-events-none disabled:text-[var(--color-text-disabled)]',

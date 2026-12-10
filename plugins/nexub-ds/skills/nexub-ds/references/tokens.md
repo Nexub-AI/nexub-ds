@@ -13,6 +13,8 @@ Roles are `light-dark()` values: they follow `data-theme` and `data-contrast` au
 | `on-primary` | `bg-on-primary` / `text-on-primary` / `border-on-primary` | `--color-on-primary` |  |
 | `primary-container` | `bg-primary-container` / `text-primary-container` / `border-primary-container` | `--color-primary-container` |  |
 | `on-primary-container` | `bg-on-primary-container` / `text-on-primary-container` / `border-on-primary-container` | `--color-on-primary-container` |  |
+| `primary-text` | `bg-primary-text` / `text-primary-text` / `border-primary-text` | `--color-primary-text` |  |
+| `selected` | `bg-selected` / `text-selected` / `border-selected` | `--color-selected` |  |
 | `secondary` | `bg-secondary` / `text-secondary` / `border-secondary` | `--color-secondary` |  |
 | `on-secondary` | `bg-on-secondary` / `text-on-secondary` / `border-on-secondary` | `--color-on-secondary` |  |
 | `secondary-container` | `bg-secondary-container` / `text-secondary-container` / `border-secondary-container` | `--color-secondary-container` |  |
@@ -193,6 +195,7 @@ Raw radii (`rounded-sm` … `rounded-3xl`, `--radius-*`) exist; prefer the shape
 | `--elevation-1` | `shadow-elevation-1` | 0 0 0 1px light-dark(rgb(26 28 30 / 0.06), rgb(255 255 255 / 0.06)), 0 1px 2px light-dark(rgb(26 28 30 / 0.06), rgb(0 0 0 / 0.4)), 0 2px 6px light-dark(rgb(26 28 30 / 0.04), rgb(0 0 0 / 0.3)) |
 | `--elevation-2` | `shadow-elevation-2` | 0 0 0 1px light-dark(rgb(26 28 30 / 0.06), rgb(255 255 255 / 0.08)), 0 2px 4px light-dark(rgb(26 28 30 / 0.06), rgb(0 0 0 / 0.4)), 0 8px 20px light-dark(rgb(26 28 30 / 0.08), rgb(0 0 0 / 0.45)) |
 | `--elevation-3` | `shadow-elevation-3` | 0 0 0 1px light-dark(rgb(26 28 30 / 0.06), rgb(255 255 255 / 0.08)), 0 4px 8px light-dark(rgb(26 28 30 / 0.08), rgb(0 0 0 / 0.45)), 0 20px 48px light-dark(rgb(26 28 30 / 0.16), rgb(0 0 0 / 0.55)) |
+| `--elevation-0-5` |  | 0 1px 2px light-dark(rgb(40 44 56 / 0.05), transparent) |
 
 Shadows are only for things that float. In-flow cards use tone (`surface-container-*`) and a hairline, not a shadow.
 

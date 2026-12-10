@@ -98,3 +98,20 @@ describe('Input 10.4', () => {
     expect(screen.queryByRole('button', { name: 'Clear' })).not.toBeInTheDocument();
   });
 });
+
+describe('Input 13.0 variants', () => {
+  it('outlined by default: 1px outline border on surface-container-low', () => {
+    render(<Input aria-label="Name" />);
+    const wrapper = screen.getByRole('textbox').parentElement!;
+    expect(wrapper).toHaveAttribute('data-variant', 'outlined');
+    expect(wrapper).toHaveClass('border', 'border-[var(--field-border,var(--color-outline))]', 'bg-[var(--field-bg,var(--color-surface-container-low))]');
+  });
+
+  it('filled: surface-container pill, no border at rest', () => {
+    render(<Input aria-label="Search" variant="filled" />);
+    const wrapper = screen.getByRole('textbox').parentElement!;
+    expect(wrapper).toHaveAttribute('data-variant', 'filled');
+    expect(wrapper).toHaveClass('rounded-full', 'border-transparent', 'bg-[var(--field-filled-bg,var(--color-surface-container))]');
+    expect(wrapper).not.toHaveClass('bg-[var(--field-bg,var(--color-surface-container-low))]');
+  });
+});

@@ -1,6 +1,11 @@
 {
   "elevation": {
     "0": { "$value": "none", "$type": "shadow", "$description": "In-flow content: use tonal surfaces, not shadow" },
+    "0-5": {
+      "$value": "0 1px 2px light-dark(rgb(40 44 56 / 0.05), transparent)",
+      "$type": "shadow",
+      "$description": "13.0 Calm Depth: a white card on the toned light page. None in dark (cards there get --color-edge and a top highlight)"
+    },
     "1": {
       "$value": "0 0 0 1px light-dark(rgb(26 28 30 / 0.06), rgb(255 255 255 / 0.06)), 0 1px 2px light-dark(rgb(26 28 30 / 0.06), rgb(0 0 0 / 0.4)), 0 2px 6px light-dark(rgb(26 28 30 / 0.04), rgb(0 0 0 / 0.3))",
       "$type": "shadow",

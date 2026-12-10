@@ -17,6 +17,9 @@ const entry: ComponentEntry = {
     { name: 'badge', type: 'boolean', required: false, description: 'Shows a status badge on the avatar.' },
     { name: 'badgeColor', type: 'string', required: false, description: 'Colour of the status badge.' },
     { name: 'fallback', type: 'ReactNode', required: false, description: 'Custom fallback rendered when the image fails to load and no name is provided.' },
+    { name: 'person', type: 'string', required: false, description: '13.0: a stable person id (user id or email). The initials get that person\'s hue, `--color-person-N-container`, N = `personHue(person)` (FNV-1a of the UTF-8 bytes, the same on web and native). Wins over `category`.' },
+    { name: 'ring', type: "'new' | 'seen' | 'none'", default: "'none'", required: false, description: '13.0: a story ring, 2.5px with a 2.5px gap of `ringColor`, drawn outside the box. `new` is `--color-ring-new`, `seen` `--color-outline-variant`.' },
+    { name: 'ringColor', type: 'string', default: "'var(--color-surface-container-low)'", required: false, description: '13.0: the surface behind the avatar: the status dot\'s 2.5px ring and the story ring\'s gap.' },
     { name: 'AgentAvatar icon', type: 'ReactNode', required: false, description: 'AgentAvatar (12.2, beta): the app glyph inside the tile, e.g. an `@nexub/icons` icon. Default: a bot.' },
     { name: 'AgentAvatar src', type: 'string', required: false, description: 'AgentAvatar: an image for the tile instead of `icon` (e.g. an `@nexub/brand` app tile). Falls back to `icon` if it fails.' },
     { name: 'AgentAvatar name', type: 'string', required: false, description: 'AgentAvatar: who the agent is ("Payhub agent"). Read as "Payhub agent, AI agent" (`messages.aiAgent`).' },
@@ -35,6 +38,10 @@ const entry: ComponentEntry = {
     },
     {
       title: 'With badge',
+    },
+    {
+      title: 'People and story rings',
+      description: '13.0: `person` gives each person a stable hue, the same on web and native. `ring="new"` and `ring="seen"` draw a story ring; the online dot sits outside the image, so it is never clipped.',
     },
     {
       title: 'Agent avatar',

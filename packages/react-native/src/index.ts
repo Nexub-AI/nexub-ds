@@ -69,6 +69,25 @@ export type {
   AvatarGroupProps,
   DividerProps,
 } from './components/display';
+// 13.0: Calm Depth, warmed (person hues, chat bubbles, list rows, count badges)
+export { personHue } from './theme/person';
+export type { PersonHue } from './theme/person';
+export { personColors } from './theme/calmDepth';
+export type { PersonColors, StatusColors } from './theme/calmDepth';
+export { CountBadge, AVATAR_SIZE } from './components/display';
+export type { CountBadgeProps } from './components/display';
+export { ListRow } from './components/containers';
+export type { ListRowProps } from './components/containers';
+export { MessageBubble, MessageGroup, defaultMessageBubbleStrings } from './components/chat';
+export type {
+  MessageBubbleProps,
+  MessageBubbleStrings,
+  MessageGroupProps,
+  MessageReaction,
+  MessageImage,
+  MessageFile,
+  MessageVoice,
+} from './components/chat';
 export {
   TextField,
   PasswordInput,

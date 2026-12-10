@@ -129,7 +129,7 @@ function AssistantPanel() {
       className="flex h-[32rem] flex-col rounded-shape-container border border-outline-variant bg-surface-container-low"
     >
       <h2 id="assistant-title" className="flex items-center gap-2 px-4 pt-4 text-title-md text-on-surface">
-        <Sparkles size="sm" aria-hidden="true" className="text-primary" />
+        <Sparkles size="sm" aria-hidden="true" className="text-primary-text" />
         Assistant
       </h2>
       <Conversation

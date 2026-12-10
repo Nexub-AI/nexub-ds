@@ -291,8 +291,10 @@ export function ThemeBuilder({ neutrals, products }: ThemeBuilderProps) {
         <h3 id="tb-contrast">Contrast check</h3>
         <p>
           WCAG 2.2 ratios for the {scheme} theme at {level} contrast, against the real Nexub surfaces. Text pairs need
-          4.5:1; the accent needs 4.5:1 on every surface because it is used for text and links.
-          {target === 'primary' && ' The inverse accent needs 3:1 on the inverse surface (snackbar actions).'}
+          4.5:1.{' '}
+          {target === 'primary'
+            ? 'The primary is a fill with white text; as text and links it is primary-text, which needs 4.5:1 on every surface. The fill needs 3:1 on the page and cards (focus rings, indicators), and the inverse accent 3:1 on the inverse surface (snackbar actions).'
+            : 'The accent needs 4.5:1 on every surface because it is used for text and links.'}
         </p>
         <p className="text-body-sm text-on-surface-variant">
           <strong className="text-on-surface">{passed} of {checks.length} pairs pass</strong> here.{' '}

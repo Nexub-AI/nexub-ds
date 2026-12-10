@@ -45,3 +45,12 @@ describe('SearchInput 10.4', () => {
     expect(screen.queryByRole('button')).not.toBeInTheDocument();
   });
 });
+
+describe('SearchInput 13.0', () => {
+  it('is filled by default, outlined on request', () => {
+    const { rerender } = render(<SearchInput aria-label="Search" />);
+    expect(screen.getByRole('searchbox').parentElement).toHaveAttribute('data-variant', 'filled');
+    rerender(<SearchInput aria-label="Search" variant="outlined" />);
+    expect(screen.getByRole('searchbox').parentElement).toHaveAttribute('data-variant', 'outlined');
+  });
+});

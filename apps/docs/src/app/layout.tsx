@@ -29,7 +29,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-expression="vivid" suppressHydrationWarning>
+    <html lang="en" data-expression="calm" suppressHydrationWarning>
       <head>
         {/* First: the Trusted Types default policy must exist before any other script runs. */}
         <script dangerouslySetInnerHTML={{ __html: TRUSTED_TYPES_POLICY }} />

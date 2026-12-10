@@ -345,7 +345,7 @@ export function ActionSheet({ open, onOpenChange, title, message, actions }: Act
         options: [...enabled.map((a) => a.label), messages.cancel],
         cancelButtonIndex: enabled.length,
         destructiveButtonIndex: enabled.flatMap((a, i) => (a.destructive ? [i] : [])),
-        tintColor: roles.primary,
+        tintColor: roles['primary-text'],
         userInterfaceStyle: scheme,
       },
       (i) => {

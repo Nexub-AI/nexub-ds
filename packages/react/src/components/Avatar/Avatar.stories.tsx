@@ -61,3 +61,38 @@ export const AgentVariants: Story = {
     </div>
   ),
 };
+
+const people = ['Ada Lovelace', 'Grace Hopper', 'Alan Turing', 'Katherine Johnson', 'Linus Torvalds', 'Margaret Hamilton', 'Tim Berners-Lee', 'Radia Perlman'];
+
+/** 13.0: `person` gives each person a stable hue, the same on web and native. */
+export const PersonHues: Story = {
+  render: () => (
+    <div className="flex flex-wrap items-center gap-3">
+      {people.map((n) => (
+        <Avatar key={n} name={n} person={`${n.toLowerCase().replace(/\s+/g, '.')}@nexub.com`} />
+      ))}
+    </div>
+  ),
+};
+
+/** 13.0: the status dot draws in full at every size, ringed in the surface behind it. */
+export const StatusAtEverySize: Story = {
+  render: () => (
+    <div className="flex flex-wrap items-center gap-4 bg-[var(--color-surface-container-low)] p-4">
+      {sizes.map((size) => (
+        <Avatar key={size} name="Ada Lovelace" person="ada" size={size} status="online" />
+      ))}
+    </div>
+  ),
+};
+
+/** 13.0: story rings. `ringColor` is the surface behind, which shows in the gap. */
+export const StoryRings: Story = {
+  render: () => (
+    <div className="flex items-center gap-5 bg-[var(--color-surface)] p-4">
+      <Avatar name="Ada Lovelace" person="ada" size="xl" ring="new" ringColor="var(--color-surface)" />
+      <Avatar name="Grace Hopper" person="grace" size="xl" ring="seen" ringColor="var(--color-surface)" />
+      <Avatar name="Alan Turing" person="alan" size="xl" />
+    </div>
+  ),
+};

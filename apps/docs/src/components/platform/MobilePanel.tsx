@@ -81,7 +81,7 @@ export function MobilePanel({
             head={['Prop', 'Type', 'Default', 'Description']}
             mono={[1, 2]}
             rows={props.map((p) => [
-              <span key="n" className="flex flex-wrap items-center gap-1.5 whitespace-nowrap font-mono text-body-sm font-semibold text-primary">
+              <span key="n" className="flex flex-wrap items-center gap-1.5 whitespace-nowrap font-mono text-body-sm font-semibold text-primary-text">
                 {p.name}
                 {p.required && <Badge size="sm" tone="danger" variant="soft">required</Badge>}
               </span>,

@@ -24,11 +24,25 @@ import {
 } from '@nexub/core';
 import { playHaptic, type HapticToken } from './haptics';
 import type { FontSource, ResolvedFontSource } from './fonts';
+import {
+  elevationShadow,
+  peopleColors,
+  statusColors,
+  withCalmDepthRoles,
+  type PersonColors,
+  type StatusColors,
+} from './calmDepth';
 
 export type Scheme = 'light' | 'dark';
-export type Roles = { -readonly [K in keyof NativeRoles]: string };
+/**
+ * 13.0 roles. Typed here as well as read from @nexub/tokens, so a theme built on an
+ * older @nexub/tokens (without them) still has them: see `withCalmDepthRoles`.
+ */
+type CalmDepthRole = 'selected' | 'primary-text';
+export type Roles = { -readonly [K in keyof NativeRoles | CalmDepthRole]: string };
 export type RoleName = keyof Roles;
-export type ElevationLevel = 0 | 1 | 2 | 3;
+/** 0.5 (13.0) is the faint lift of a resting card or the active navigation pill: a small shadow in light, none in dark. */
+export type ElevationLevel = 0 | 0.5 | 1 | 2 | 3;
 /** 'calm' is the default look; 'vivid' adds the gradient main action and livelier surfaces (web `data-expression`). */
 export type Expression = 'calm' | 'vivid';
 
@@ -84,8 +98,12 @@ export interface NexubTheme {
   denseMaxFontScale: number;
   /** Every native token (spacing, shape, size, type, state, motion). */
   tokens: typeof native;
-  /** `boxShadow` for an elevation level, undefined for 0. */
+  /** `boxShadow` for an elevation level, undefined for 0 (and for 0.5 in dark). */
   elevation: (level: ElevationLevel) => string | undefined;
+  /** 13.0: the eight person hues (index 0 is hue 1). Pick one with `personHue(id)`. */
+  people: PersonColors[];
+  /** 13.0: presence, likes and chat colours. */
+  status: StatusColors;
   /** Effective glass: 'off' when the user has Reduce Transparency on. */
   glass: GlassMode;
   reducedMotion: boolean;
@@ -239,12 +257,16 @@ export function NexubNativeProvider({
   const theme = React.useMemo<NexubTheme>(() => {
     const sig = native.signature;
     // base → signature → product → seed, so a product or seed still wins.
-    const roles: Roles = {
-      ...native.color.roles[contrast][scheme],
-      ...sig.roles[contrast][scheme],
-      ...(product ? tertiaryOf(native.color.spot[product][contrast][scheme]) : {}),
-      ...(seed ? createSeedRoles(seed, { contrast, target: seedTarget })[scheme] : {}),
-    };
+    const seedRoles = seed ? createSeedRoles(seed, { contrast, target: seedTarget })[scheme] : undefined;
+    const roles: Roles = withCalmDepthRoles(
+      {
+        ...native.color.roles[contrast][scheme],
+        ...sig.roles[contrast][scheme],
+        ...(product ? tertiaryOf(native.color.spot[product][contrast][scheme]) : {}),
+        ...seedRoles,
+      } as Record<string, string>,
+      seedRoles as Record<string, string> | undefined,
+    ) as Roles;
     const family = product ? 'tertiary' : 'primary';
     const colors: ThemeColors = {
       spot: roles[family],
@@ -265,7 +287,9 @@ export function NexubNativeProvider({
       fontScale,
       denseMaxFontScale: DENSE_MAX_FONT_SCALE,
       tokens: signatureTokens,
-      elevation: (level) => (level ? sig.elevation[level][scheme] : undefined),
+      elevation: (level) => elevationShadow(level, scheme),
+      people: peopleColors(contrast, scheme),
+      status: statusColors(scheme, roles.primary, !!seedRoles && 'primary' in seedRoles),
       glass: reduceTransparency ? 'off' : glass,
       reducedMotion,
       haptics,

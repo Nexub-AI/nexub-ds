@@ -60,12 +60,13 @@ test('signature roles match the Signature palette tones in roles.css', () => {
   const sig = Object.fromEntries([...block.split('\n}')[0].matchAll(/--color-palette-([\w-]+?-\d+): (#[0-9a-f]{6});/g)].map((m) => [m[1], m[2]]));
   const { light, dark } = native.color.roles.standard;
   const s = native.signature.roles.standard;
-  // surface = neutral 98 / 6, primary = primary 40 / 80 (ROLES in src/roles.js).
-  assert.equal(s.light.surface, sig['neutral-98']);
-  assert.equal(s.dark.surface, sig['neutral-6']);
-  assert.equal(s.light.primary, sig['primary-40']);
-  assert.equal(s.dark.primary, sig['primary-80']);
-  assert.equal(s.light.tertiary, s.light.primary, 'tertiary follows primary without a product');
+  // surface = neutral 97 / 9, primary = primary 45 / 48 (ROLES in src/roles.js, 13.0).
+  assert.equal(s.light.surface, sig['neutral-97']);
+  assert.equal(s.dark.surface, sig['neutral-9']);
+  assert.equal(s.light.primary, sig['primary-45']);
+  assert.equal(s.dark.primary, sig['primary-48']);
+  // Without a product, tertiary is an accent on the primary's palette (M3 tones; it doubles as text).
+  assert.equal(s.light.tertiary, sig['primary-40']);
   assert.notEqual(s.light.surface, light.surface);
   assert.notEqual(s.dark.primary, dark.primary);
   for (const k of Object.keys(s.light)) assert.ok(k in light, `${k} is a base role`);
@@ -121,8 +122,8 @@ test('spot roles: primary by default, the division family for an app, its own sc
         assert.ok(ratio(s.onSpotContainer, s.spotContainer) >= 4.5, `${key} ${lvl} ${scheme} on-spot-container`);
       }
     }
-  // default + 5 divisions + 17 product keys; 'commerce' is both a division and its one app.
-  assert.equal(Object.keys(spot).length, 1 + 5 + 17 - 1);
+  // default + 5 divisions + 18 product keys (13.0: assist); 'commerce' is both a division and its one app.
+  assert.equal(Object.keys(spot).length, 1 + 5 + 18 - 1);
 });
 
 test('the vivid gradient end keeps on-primary readable', () => {
