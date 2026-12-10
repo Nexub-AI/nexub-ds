@@ -181,7 +181,7 @@ A link's `badge` ("Coming soon", "Coming to Indonesia") is read as part of the l
 
 | `data-division` (`@nexub/themes/divisions`) | `data-product` apps (`@nexub/themes/products`) |
 |---|---|
-| `os` | `leap`, `people`, `payub` (`payhub`), `contracts`, `bookub` (`book-hub`), `forms`, `founderub` (`founder-hub`) |
+| `os` | `leap`, `people`, `payub` (`payhub`), `contracts`, `bookub` (`book-hub`), `forms`, `founderub` (`founder-hub`), `assist` |
 | `commerce` | `commerce` |
 | `fintech` | `money`, `capital` |
 | `intelligence` | `mind`, `go` |

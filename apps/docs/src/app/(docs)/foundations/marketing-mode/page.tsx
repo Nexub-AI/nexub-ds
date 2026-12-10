@@ -71,7 +71,7 @@ export default function MarketingModePage() {
         <DocTable
           head={['Division', 'Apps', 'Accent (500)', 'Fill, white text', 'Hover fill, white text', 'Ring on surfaces, light / dark']}
           rows={[
-            ['os', 'people, contracts, forms (leap, payub, bookub, founderub keep their own)', '#4099f1 blue', '#2563eb 5.17:1', '#1d4ed8 6.70:1', '4.61:1 / 6.76:1'],
+            ['os', 'people, contracts, forms, assist (leap, payub, bookub, founderub keep their own)', '#4099f1 blue', '#2563eb 5.17:1', '#1d4ed8 6.70:1', '4.61:1 / 6.76:1'],
             ['commerce', 'commerce', '#f97316 orange', '#c2410c 5.18:1', '#9a3412 7.31:1', '4.64:1 / 6.79:1'],
             ['fintech', 'money, capital', '#22c55e green', '#15803d 5.02:1', '#166534 7.13:1', '4.59:1 / 6.78:1'],
             ['intelligence', 'mind, go', '#d946ef fuchsia', '#a21caf 6.32:1', '#86198f 8.24:1', '4.63:1 / 6.80:1'],

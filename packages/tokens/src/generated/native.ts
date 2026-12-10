@@ -1453,6 +1453,50 @@ export const native = {
           }
         }
       },
+      "assist": {
+        "standard": {
+          "light": {
+            "spot": "#0061a6",
+            "onSpot": "#ffffff",
+            "spotContainer": "#d2e4ff",
+            "onSpotContainer": "#001c37"
+          },
+          "dark": {
+            "spot": "#a0c9ff",
+            "onSpot": "#00325a",
+            "spotContainer": "#00497f",
+            "onSpotContainer": "#d2e4ff"
+          }
+        },
+        "medium": {
+          "light": {
+            "spot": "#005493",
+            "onSpot": "#ffffff",
+            "spotContainer": "#d2e4ff",
+            "onSpotContainer": "#001225"
+          },
+          "dark": {
+            "spot": "#bad7ff",
+            "onSpot": "#002748",
+            "spotContainer": "#00497f",
+            "onSpotContainer": "#eaf1ff"
+          }
+        },
+        "high": {
+          "light": {
+            "spot": "#00497f",
+            "onSpot": "#ffffff",
+            "spotContainer": "#d2e4ff",
+            "onSpotContainer": "#000000"
+          },
+          "dark": {
+            "spot": "#d2e4ff",
+            "onSpot": "#001c37",
+            "spotContainer": "#00497f",
+            "onSpotContainer": "#ffffff"
+          }
+        }
+      },
       "money": {
         "standard": {
           "light": {

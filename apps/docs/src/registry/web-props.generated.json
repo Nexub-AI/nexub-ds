@@ -1109,7 +1109,7 @@
       "props": [
         {
           "name": "accent",
-          "type": "'leap' | 'bookub' | 'payub' | 'founderub' | 'people' | 'contracts' | 'forms' | 'commerce' | 'money' | 'capital' | 'mind' | 'go' | 'command-hub' | 'runner' | 'book-hub' | 'payhub' | 'founder-hub' | 'os' | 'fintech' | 'intelligence' | 'autonomous'",
+          "type": "'leap' | 'bookub' | 'payub' | 'founderub' | 'people' | 'contracts' | 'forms' | 'assist' | 'commerce' | 'money' | 'capital' | 'mind' | 'go' | 'command-hub' | 'runner' | 'book-hub' | 'payhub' | 'founder-hub' | 'os' | 'fintech' | 'intelligence' | 'autonomous'",
           "required": false,
           "description": "App or division accent for `variant=\"showcase\"`: a coloured top edge and tint in marketing mode. An app key sets `data-product`, a division key `data-division`. Keys beyond leap, bookub, payub and founderub need `@nexub/themes/products` or `@nexub/themes/divisions` loaded."
         },
@@ -8779,7 +8779,7 @@
       "props": [
         {
           "name": "accent",
-          "type": "'leap' | 'bookub' | 'payub' | 'founderub' | 'people' | 'contracts' | 'forms' | 'commerce' | 'money' | 'capital' | 'mind' | 'go' | 'command-hub' | 'runner' | 'book-hub' | 'payhub' | 'founder-hub' | 'os' | 'fintech' | 'intelligence' | 'autonomous'",
+          "type": "'leap' | 'bookub' | 'payub' | 'founderub' | 'people' | 'contracts' | 'forms' | 'assist' | 'commerce' | 'money' | 'capital' | 'mind' | 'go' | 'command-hub' | 'runner' | 'book-hub' | 'payhub' | 'founder-hub' | 'os' | 'fintech' | 'intelligence' | 'autonomous'",
           "required": false,
           "description": "10.3: the app or division this sidebar belongs to. Sets `data-product` / `data-division`, so the active item takes that accent (needs `@nexub/themes/products` or `/divisions`)."
         },
@@ -10888,7 +10888,7 @@
       "props": [
         {
           "name": "accent",
-          "type": "'leap' | 'people' | 'payub' | 'contracts' | 'bookub' | 'forms' | 'founderub' | 'commerce' | 'money' | 'capital' | 'mind' | 'go' | 'command-hub' | 'runner' | 'book-hub' | 'payhub' | 'founder-hub' | 'os' | 'fintech' | 'intelligence' | 'autonomous'",
+          "type": "'leap' | 'people' | 'payub' | 'contracts' | 'bookub' | 'forms' | 'founderub' | 'assist' | 'commerce' | 'money' | 'capital' | 'mind' | 'go' | 'command-hub' | 'runner' | 'book-hub' | 'payhub' | 'founder-hub' | 'os' | 'fintech' | 'intelligence' | 'autonomous'",
           "required": false,
           "description": "10.3: this app's key in the product map (or its division). Sets `data-product` / `data-division` on the header, so its focus ring and accents follow the app (needs `@nexub/themes/products` or `/divisions`)."
         },
@@ -14921,7 +14921,7 @@
       "props": [
         {
           "name": "accent",
-          "type": "'os' | 'commerce' | 'fintech' | 'intelligence' | 'autonomous' | 'leap' | 'bookub' | 'payub' | 'founderub' | 'people' | 'contracts' | 'forms' | 'money' | 'capital' | 'mind' | 'go' | 'command-hub' | 'runner' | 'book-hub' | 'payhub' | 'founder-hub'",
+          "type": "'os' | 'commerce' | 'fintech' | 'intelligence' | 'autonomous' | 'leap' | 'bookub' | 'payub' | 'founderub' | 'people' | 'contracts' | 'forms' | 'assist' | 'money' | 'capital' | 'mind' | 'go' | 'command-hub' | 'runner' | 'book-hub' | 'payhub' | 'founder-hub'",
           "required": false,
           "description": "App or division accent for the card."
         },
@@ -15082,7 +15082,7 @@
       "props": [
         {
           "name": "accent",
-          "type": "'os' | 'commerce' | 'fintech' | 'intelligence' | 'autonomous' | 'leap' | 'bookub' | 'payub' | 'founderub' | 'people' | 'contracts' | 'forms' | 'money' | 'capital' | 'mind' | 'go' | 'command-hub' | 'runner' | 'book-hub' | 'payhub' | 'founder-hub'",
+          "type": "'os' | 'commerce' | 'fintech' | 'intelligence' | 'autonomous' | 'leap' | 'bookub' | 'payub' | 'founderub' | 'people' | 'contracts' | 'forms' | 'assist' | 'money' | 'capital' | 'mind' | 'go' | 'command-hub' | 'runner' | 'book-hub' | 'payhub' | 'founder-hub'",
           "required": false,
           "description": "The product the customer uses: a coloured top edge and tint."
         },
