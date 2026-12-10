@@ -11,7 +11,10 @@ import { Hct, TonalPalette, argbFromHex, hexFromArgb } from '@material/material-
 /** @typedef {'standard' | 'medium' | 'high'} ContrastLevel */
 
 // 5/15/25/35/45/65/76/85 exist for data-contrast="medium" (halfway tones).
-export const TONES = [0, 4, 5, 6, 10, 12, 15, 17, 20, 22, 24, 25, 30, 35, 40, 45, 50, 60, 65, 70, 72, 76, 80, 85, 87, 90, 92, 94, 95, 96, 98, 99, 100];
+export const TONES = [
+  0, 4, 5, 6, 9, 10, 12, 14, 15, 17, 19, 20, 22, 24, 25, 26, 28, 30, 31, 35, 36, 37, 40, 41, 42, 43, 45, 46, 48, 50, 51, 53, 54, 56, 60, 62, 64, 65,
+  66, 70, 72, 74, 75, 76, 77, 78, 80, 82, 83, 84, 85, 87, 88, 89, 90, 92, 94, 95, 96, 97, 98, 99, 100,
+];
 
 /** Tonal palette from a hex colour: its own hue and chroma (brand fidelity).
  * @param {string} hex */
@@ -35,6 +38,19 @@ export const accent = (pal) => ({
 /** @type {Record<string, RoleTones>} */
 export const ROLES = {
   ...accent('primary'),
+  // 13.0 Calm Depth: a saturated primary in both schemes with white text (the
+  // dark primary used to be a pastel tone 80 with dark text, which read as
+  // disabled). Containers and the selected row use primary-soft (same hue, low
+  // chroma) so they tint rather than shout.
+  primary: ['primary', 45, 48, 35, 48],
+  'on-primary': ['primary', 100, 100, 100, 100],
+  'primary-container': ['primary-soft', 94, 22, 92, 20],
+  'on-primary-container': ['primary', 37, 77, 25, 90],
+  // Not an M3 role (13.0): primary as text or an icon on a surface (links,
+  // selected labels). In dark the primary fill is too deep for text on cards.
+  'primary-text': ['primary', 40, 77, 30, 90],
+  // Not an M3 role (13.0): a selected list row. Text on it stays on-surface.
+  selected: ['primary-soft', 95, 20, 92, 22],
   ...accent('secondary'),
   ...accent('error'),
   ...accent('success'),
@@ -46,23 +62,28 @@ export const ROLES = {
   ...accent('bookub'),
   ...accent('payub'),
   ...accent('founderub'),
-  surface: ['neutral', 98, 6, 98, 6],
+  // 13.0 Calm Depth surface ramp. Light: the page is one step toned and cards
+  // (container-low) are white, so content separates by tone, not borders.
+  // Dark ("Graphite"): neutral grey, each layer a visible step lighter.
+  // The ramp stays in order in both schemes (container < high < highest).
+  surface: ['neutral', 97, 9, 97, 9],
   'surface-dim': ['neutral', 87, 6, 87, 6],
   'surface-bright': ['neutral', 98, 24, 98, 24],
   'surface-container-lowest': ['neutral', 100, 4, 100, 4],
-  'surface-container-low': ['neutral', 96, 10, 96, 10],
-  'surface-container': ['neutral', 94, 12, 94, 12],
-  'surface-container-high': ['neutral', 92, 17, 92, 17],
-  'surface-container-highest': ['neutral', 90, 22, 90, 22],
+  'surface-container-low': ['neutral', 100, 14, 100, 14],
+  'surface-container': ['neutral', 95, 19, 95, 19],
+  'surface-container-high': ['neutral', 92, 22, 92, 22],
+  'surface-container-highest': ['neutral', 89, 26, 89, 26],
   // Not an M3 role: floating layers (menus, popovers, dialogs). White in light,
-  // lighter than the page in dark (Apple's elevated background).
-  'surface-elevated': ['neutral', 100, 17, 100, 17],
+  // lighter than the cards in dark.
+  'surface-elevated': ['neutral', 100, 22, 100, 22],
   'on-surface': ['neutral', 10, 90, 0, 100],
-  'on-surface-variant': ['neutral-variant', 30, 80, 20, 90],
+  'on-surface-variant': ['neutral-variant', 36, 74, 20, 90],
   // Not an M3 role: tertiary text that still clears 4.5:1 on every container.
-  'on-surface-muted': ['neutral-variant', 40, 72, 30, 80],
-  outline: ['neutral-variant', 50, 60, 30, 80],
-  'outline-variant': ['neutral-variant', 80, 30, 50, 60],
+  'on-surface-muted': ['neutral-variant', 40, 70, 30, 80],
+  // Field borders: 3:1 on cards (WCAG 1.4.11). Hairlines only where tone can't separate.
+  outline: ['neutral-variant', 56, 53, 30, 80],
+  'outline-variant': ['neutral-variant', 88, 24, 50, 60],
   'inverse-surface': ['neutral', 20, 90, 20, 90],
   'inverse-on-surface': ['neutral', 95, 20, 100, 0],
   'inverse-primary': ['primary', 80, 40, 80, 40],

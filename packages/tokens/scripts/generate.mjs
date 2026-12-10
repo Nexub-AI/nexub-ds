@@ -40,6 +40,7 @@ export function palettes() {
   const p = Object.fromEntries(Object.entries(SEEDS).map(([name, hex]) => [name, tonalPalette(hex)]));
   const hue = tonalPalette(BRAND).hue;
   p.secondary = TonalPalette.fromHueAndChroma(tonalPalette(SEEDS.primary).hue, 16);
+  p['primary-soft'] = TonalPalette.fromHueAndChroma(tonalPalette(SEEDS.primary).hue, PRIMARY_SOFT_CHROMA);
   p.neutral = TonalPalette.fromHueAndChroma(hue, 4);
   p['neutral-variant'] = TonalPalette.fromHueAndChroma(hue, 8);
   return toneMap(p);
@@ -51,27 +52,31 @@ export function palettes() {
 // palettes behind the roles and keeps the role → tone table, so every WCAG
 // pair still holds by construction (generate.test.mjs checks it again).
 //
-// Primary leads with the Nexub mark's indigo (--color-brand-mark-1) instead of
-// the M3-adjacent #0059c8. It shares Leap's hue family (#6366f1, hue 285).
-const SIGNATURE_SEED = '#242cdd';
-// Neutrals instead of the brand-tinted lavender (chroma 4/8 at hue 255):
-// surfaces at zero chroma (true grey), and a faint warm cast (hue 70) only on
-// neutral-variant (secondary text, outlines). HCT tints near-white tones hard,
-// so even chroma 1 reads pink on a surface: keep surfaces at 0.
-const SIGNATURE_NEUTRAL = { hue: 70, chroma: 0, variantChroma: 1.5 };
+// 13.0 Calm Depth: primary is a clear blue (#0b66d6, HCT hue 266), with white
+// text in both schemes. 8.0–12.x led with the mark's indigo (#242cdd); the mark
+// itself keeps its colours (--color-brand-mark-*).
+const SIGNATURE_SEED = '#0b66d6';
+// Neutrals: a cool grey at the brand hue (HCT 250) with a whisper of chroma, so
+// light surfaces read clean and the dark ramp reads graphite, not brown. 8.0–12.x
+// used a zero-chroma grey with a warm (hue 70) neutral-variant.
+const SIGNATURE_NEUTRAL = { hue: 250, chroma: 4, variantHue: 252, variantChroma: 6 };
 // Secondary drives `tonal` buttons and nav indicators: chroma 6 on the brand
 // hue reads as a neutral-tinted container, not M3's pastel (chroma 16).
 const SIGNATURE_SECONDARY_CHROMA = 6;
+// primary-soft: primary-container and the selected row (a tint, not a fill).
+const PRIMARY_SOFT_CHROMA = 20;
+const PRIMARY_SOFT_HUE = 258;
 
 /** Signature replacements for primary, secondary, neutral and neutral-variant (same shape as palettes()). */
 export function signaturePalettes() {
   const brand = tonalPalette(SIGNATURE_SEED);
-  const { hue, chroma, variantChroma } = SIGNATURE_NEUTRAL;
+  const { hue, chroma, variantHue, variantChroma } = SIGNATURE_NEUTRAL;
   return toneMap({
     primary: brand,
+    'primary-soft': TonalPalette.fromHueAndChroma(PRIMARY_SOFT_HUE, PRIMARY_SOFT_CHROMA),
     secondary: TonalPalette.fromHueAndChroma(brand.hue, SIGNATURE_SECONDARY_CHROMA),
     neutral: TonalPalette.fromHueAndChroma(hue, chroma),
-    'neutral-variant': TonalPalette.fromHueAndChroma(hue, variantChroma),
+    'neutral-variant': TonalPalette.fromHueAndChroma(variantHue, variantChroma),
   });
 }
 
@@ -182,6 +187,89 @@ function categoryCss() {
     .join('\n');
 }
 
+// ─── 13.0 Calm Depth: people and status colours ─────────────────────────────
+// OKLCH is the source (the refresh brief), hex is what ships. Not tonal roles:
+// they don't change with data-contrast, except the person on-container ink,
+// which high contrast pushes further (L .25 light / .98 dark).
+
+/** OKLCH → sRGB hex, clamped into gamut by reducing chroma (hue and lightness kept). */
+export function oklchHex(L, C, h) {
+  const toRgb = (c) => {
+    const a = c * Math.cos((h * Math.PI) / 180);
+    const b = c * Math.sin((h * Math.PI) / 180);
+    const l_ = L + 0.3963377774 * a + 0.2158037573 * b;
+    const m_ = L - 0.1055613458 * a - 0.0638541728 * b;
+    const s_ = L - 0.0894841775 * a - 1.291485548 * b;
+    const [l, m, s] = [l_ ** 3, m_ ** 3, s_ ** 3];
+    return [
+      4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+      -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+      -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
+    ];
+  };
+  let c = C;
+  let rgb = toRgb(c);
+  while (c > 0 && rgb.some((v) => v < -1e-4 || v > 1 + 1e-4)) rgb = toRgb((c -= 0.002));
+  const enc = (v) => {
+    const x = Math.min(1, Math.max(0, v));
+    const g = x <= 0.0031308 ? 12.92 * x : 1.055 * x ** (1 / 2.4) - 0.055;
+    return Math.round(g * 255).toString(16).padStart(2, '0');
+  };
+  return `#${rgb.map(enc).join('')}`;
+}
+
+// Eight person hues: a soft tint with a deep ink of the same hue (a face, never
+// a button). personHue(id) in @nexub/react and @nexub/react-native picks 1..8.
+// Container and on-container hex are the brief's checked values (light container
+// L .90 C .07, ink L .40 C .13; dark container L .45 C .11, ink L .95 C .05).
+export const PERSON_HUES = [255, 295, 12, 52, 85, 152, 195, 230];
+const PERSON_HEX = [
+  ['#bfe1ff', '#02468b', '#255691', '#d9f1ff'],
+  ['#e1d6ff', '#4f3485', '#5a478b', '#f0e9ff'],
+  ['#ffccd2', '#7e1e35', '#873745', '#ffe1e5'],
+  ['#ffd2b4', '#7b2b00', '#83400a', '#ffe6d0'],
+  ['#f3dba9', '#673e00', '#714f00', '#feedc9'],
+  ['#bcecc8', '#005a20', '#126635', '#d7f9de'],
+  ['#a7edec', '#005b5d', '#006768', '#c9faf9'],
+  ['#aee8ff', '#00517f', '#005f86', '#cdf6ff'],
+];
+export const peopleColors = () =>
+  PERSON_HUES.map((h, i) => ({
+    index: i + 1,
+    hue: h,
+    container: [PERSON_HEX[i][0], PERSON_HEX[i][2]],
+    onContainer: [PERSON_HEX[i][1], PERSON_HEX[i][3]],
+    onContainerHigh: [oklchHex(0.25, 0.13, h), oklchHex(0.98, 0.03, h)],
+    accent: [oklchHex(0.58, 0.16, h), oklchHex(0.72, 0.14, h)],
+  }));
+
+// Status colours. bubbleOut and ringNew are the primary in light; in dark a
+// calmer blue for outgoing bubbles (white text 5.5:1) and a lighter ring.
+export const STATUS_COLORS = {
+  online: ['#17a750', '#47c86e'],
+  like: ['#de1c46', '#ff5065'],
+  bubbleOut: [null, '#1c65c8'],
+  ringNew: [null, '#5b9eff'],
+  edge: ['transparent', 'rgb(255 255 255 / 0.07)'],
+};
+const kebab = (k) => k.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`);
+
+function peopleCss() {
+  const people = peopleColors().flatMap((p) => [
+    `  --color-person-${p.index}-container: light-dark(${p.container.join(', ')});`,
+    `  --color-on-person-${p.index}-container: light-dark(${p.onContainer.join(', ')});`,
+    `  --color-person-${p.index}: light-dark(${p.accent.join(', ')});`,
+  ]);
+  const status = Object.entries(STATUS_COLORS).map(
+    ([k, [l, d]]) => `  --color-${kebab(k)}: light-dark(${l ?? 'var(--color-primary)'}, ${d});`,
+  );
+  return [...people, ...status].join('\n');
+}
+const peopleHighCss = () =>
+  peopleColors()
+    .map((p) => `  --color-on-person-${p.index}-container: light-dark(${p.onContainerHigh.join(', ')});`)
+    .join('\n');
+
 function chartCss() {
   return [
     ...chartCategorical().map(([l, d], i) => `  --color-chart-${i + 1}: light-dark(${l}, ${d});`),
@@ -254,6 +342,15 @@ ${contrastBlocks(false)}
 :root {
 ${chartCss()}
 ${categoryCss()}
+${peopleCss()}
+}
+[data-contrast='high'] {
+${peopleHighCss()}
+}
+@media (prefers-contrast: more) {
+:root:not([data-contrast]) {
+${peopleHighCss()}
+}
 }
 
 ${styleCss()}

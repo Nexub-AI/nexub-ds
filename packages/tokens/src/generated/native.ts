@@ -2,13 +2,291 @@
 /* eslint-disable */
 export const native = {
   "color": {
+    "people": {
+      "standard": {
+        "light": [
+          {
+            "container": "#bfe1ff",
+            "onContainer": "#02468b",
+            "accent": "#2b7ad6"
+          },
+          {
+            "container": "#e1d6ff",
+            "onContainer": "#4f3485",
+            "accent": "#8362cd"
+          },
+          {
+            "container": "#ffccd2",
+            "onContainer": "#7e1e35",
+            "accent": "#c64961"
+          },
+          {
+            "container": "#ffd2b4",
+            "onContainer": "#7b2b00",
+            "accent": "#bc5b03"
+          },
+          {
+            "container": "#f3dba9",
+            "onContainer": "#673e00",
+            "accent": "#9a7403"
+          },
+          {
+            "container": "#bcecc8",
+            "onContainer": "#005a20",
+            "accent": "#02934a"
+          },
+          {
+            "container": "#a7edec",
+            "onContainer": "#005b5d",
+            "accent": "#068c8c"
+          },
+          {
+            "container": "#aee8ff",
+            "onContainer": "#00517f",
+            "accent": "#0886b0"
+          }
+        ],
+        "dark": [
+          {
+            "container": "#255691",
+            "onContainer": "#d9f1ff",
+            "accent": "#65a7fa"
+          },
+          {
+            "container": "#5a478b",
+            "onContainer": "#f0e9ff",
+            "accent": "#ab91f2"
+          },
+          {
+            "container": "#873745",
+            "onContainer": "#ffe1e5",
+            "accent": "#ee7d8d"
+          },
+          {
+            "container": "#83400a",
+            "onContainer": "#ffe6d0",
+            "accent": "#e8894a"
+          },
+          {
+            "container": "#714f00",
+            "onContainer": "#feedc9",
+            "accent": "#cd9c1f"
+          },
+          {
+            "container": "#126635",
+            "onContainer": "#d7f9de",
+            "accent": "#56bd78"
+          },
+          {
+            "container": "#006768",
+            "onContainer": "#c9faf9",
+            "accent": "#08bcbc"
+          },
+          {
+            "container": "#005f86",
+            "onContainer": "#cdf6ff",
+            "accent": "#16b3eb"
+          }
+        ]
+      },
+      "medium": {
+        "light": [
+          {
+            "container": "#bfe1ff",
+            "onContainer": "#02468b",
+            "accent": "#2b7ad6"
+          },
+          {
+            "container": "#e1d6ff",
+            "onContainer": "#4f3485",
+            "accent": "#8362cd"
+          },
+          {
+            "container": "#ffccd2",
+            "onContainer": "#7e1e35",
+            "accent": "#c64961"
+          },
+          {
+            "container": "#ffd2b4",
+            "onContainer": "#7b2b00",
+            "accent": "#bc5b03"
+          },
+          {
+            "container": "#f3dba9",
+            "onContainer": "#673e00",
+            "accent": "#9a7403"
+          },
+          {
+            "container": "#bcecc8",
+            "onContainer": "#005a20",
+            "accent": "#02934a"
+          },
+          {
+            "container": "#a7edec",
+            "onContainer": "#005b5d",
+            "accent": "#068c8c"
+          },
+          {
+            "container": "#aee8ff",
+            "onContainer": "#00517f",
+            "accent": "#0886b0"
+          }
+        ],
+        "dark": [
+          {
+            "container": "#255691",
+            "onContainer": "#d9f1ff",
+            "accent": "#65a7fa"
+          },
+          {
+            "container": "#5a478b",
+            "onContainer": "#f0e9ff",
+            "accent": "#ab91f2"
+          },
+          {
+            "container": "#873745",
+            "onContainer": "#ffe1e5",
+            "accent": "#ee7d8d"
+          },
+          {
+            "container": "#83400a",
+            "onContainer": "#ffe6d0",
+            "accent": "#e8894a"
+          },
+          {
+            "container": "#714f00",
+            "onContainer": "#feedc9",
+            "accent": "#cd9c1f"
+          },
+          {
+            "container": "#126635",
+            "onContainer": "#d7f9de",
+            "accent": "#56bd78"
+          },
+          {
+            "container": "#006768",
+            "onContainer": "#c9faf9",
+            "accent": "#08bcbc"
+          },
+          {
+            "container": "#005f86",
+            "onContainer": "#cdf6ff",
+            "accent": "#16b3eb"
+          }
+        ]
+      },
+      "high": {
+        "light": [
+          {
+            "container": "#bfe1ff",
+            "onContainer": "#002147",
+            "accent": "#2b7ad6"
+          },
+          {
+            "container": "#e1d6ff",
+            "onContainer": "#2a0457",
+            "accent": "#8362cd"
+          },
+          {
+            "container": "#ffccd2",
+            "onContainer": "#450014",
+            "accent": "#c64961"
+          },
+          {
+            "container": "#ffd2b4",
+            "onContainer": "#391700",
+            "accent": "#bc5b03"
+          },
+          {
+            "container": "#f3dba9",
+            "onContainer": "#2d1f01",
+            "accent": "#9a7403"
+          },
+          {
+            "container": "#bcecc8",
+            "onContainer": "#002a11",
+            "accent": "#02934a"
+          },
+          {
+            "container": "#a7edec",
+            "onContainer": "#012828",
+            "accent": "#068c8c"
+          },
+          {
+            "container": "#aee8ff",
+            "onContainer": "#002635",
+            "accent": "#0886b0"
+          }
+        ],
+        "dark": [
+          {
+            "container": "#255691",
+            "onContainer": "#f5f9fe",
+            "accent": "#65a7fa"
+          },
+          {
+            "container": "#5a478b",
+            "onContainer": "#f9f7ff",
+            "accent": "#ab91f2"
+          },
+          {
+            "container": "#873745",
+            "onContainer": "#fef6f7",
+            "accent": "#ee7d8d"
+          },
+          {
+            "container": "#83400a",
+            "onContainer": "#fef7f2",
+            "accent": "#e8894a"
+          },
+          {
+            "container": "#714f00",
+            "onContainer": "#fff8ea",
+            "accent": "#cd9c1f"
+          },
+          {
+            "container": "#126635",
+            "onContainer": "#eaffef",
+            "accent": "#56bd78"
+          },
+          {
+            "container": "#006768",
+            "onContainer": "#e4fffe",
+            "accent": "#08bcbc"
+          },
+          {
+            "container": "#005f86",
+            "onContainer": "#f2fafe",
+            "accent": "#16b3eb"
+          }
+        ]
+      }
+    },
+    "status": {
+      "light": {
+        "online": "#17a750",
+        "like": "#de1c46",
+        "bubbleOut": "#0c66d6",
+        "ringNew": "#0c66d6",
+        "edge": "transparent"
+      },
+      "dark": {
+        "online": "#47c86e",
+        "like": "#ff5065",
+        "bubbleOut": "#1c65c8",
+        "ringNew": "#5b9eff",
+        "edge": "rgba(255,255,255,0.07)"
+      }
+    },
     "roles": {
       "standard": {
         "light": {
-          "primary": "#0059c7",
+          "primary": "#2066d5",
           "on-primary": "#ffffff",
-          "primary-container": "#d9e2ff",
-          "on-primary-container": "#001944",
+          "primary-container": "#e9edff",
+          "on-primary-container": "#0052b9",
+          "primary-text": "#0059c7",
+          "selected": "#edf0ff",
           "secondary": "#575e71",
           "on-secondary": "#ffffff",
           "secondary-container": "#dbe2f9",
@@ -45,20 +323,20 @@ export const native = {
           "on-founderub": "#ffffff",
           "founderub-container": "#ffddb8",
           "on-founderub-container": "#2a1700",
-          "surface": "#faf9fd",
+          "surface": "#f7f6fa",
           "surface-dim": "#dad9dd",
           "surface-bright": "#faf9fd",
           "surface-container-lowest": "#ffffff",
-          "surface-container-low": "#f4f3f7",
-          "surface-container": "#eeedf1",
+          "surface-container-low": "#ffffff",
+          "surface-container": "#f1f0f4",
           "surface-container-high": "#e8e8eb",
-          "surface-container-highest": "#e3e2e6",
+          "surface-container-highest": "#e0dfe3",
           "surface-elevated": "#ffffff",
           "on-surface": "#1a1c1e",
-          "on-surface-variant": "#43474e",
+          "on-surface-variant": "#51555c",
           "on-surface-muted": "#5a5f66",
-          "outline": "#73777f",
-          "outline-variant": "#c3c6cf",
+          "outline": "#82868e",
+          "outline-variant": "#d9dde6",
           "inverse-surface": "#2f3033",
           "inverse-on-surface": "#f1f0f4",
           "inverse-primary": "#afc6ff",
@@ -69,10 +347,12 @@ export const native = {
           "on-tertiary-container": "#001944"
         },
         "dark": {
-          "primary": "#afc6ff",
-          "on-primary": "#002d6d",
-          "primary-container": "#004299",
-          "on-primary-container": "#d9e2ff",
+          "primary": "#2c6ddd",
+          "on-primary": "#ffffff",
+          "primary-container": "#2b344b",
+          "on-primary-container": "#a2bdff",
+          "primary-text": "#a2bdff",
+          "selected": "#263047",
           "secondary": "#bfc6dc",
           "on-secondary": "#293042",
           "secondary-container": "#404759",
@@ -109,20 +389,20 @@ export const native = {
           "on-founderub": "#472a00",
           "founderub-container": "#653e00",
           "on-founderub-container": "#ffddb8",
-          "surface": "#121316",
+          "surface": "#181a1c",
           "surface-dim": "#121316",
           "surface-bright": "#38393c",
           "surface-container-lowest": "#0d0e11",
-          "surface-container-low": "#1a1c1e",
-          "surface-container": "#1e2022",
-          "surface-container-high": "#292a2d",
-          "surface-container-highest": "#333538",
-          "surface-elevated": "#292a2d",
+          "surface-container-low": "#222427",
+          "surface-container": "#2d2e31",
+          "surface-container-high": "#333538",
+          "surface-container-highest": "#3c3e41",
+          "surface-elevated": "#333538",
           "on-surface": "#e3e2e6",
-          "on-surface-variant": "#c3c6cf",
-          "on-surface-muted": "#adb1b9",
-          "outline": "#8d9199",
-          "outline-variant": "#43474e",
+          "on-surface-variant": "#b2b6bf",
+          "on-surface-muted": "#a7abb4",
+          "outline": "#7b7f87",
+          "outline-variant": "#353940",
           "inverse-surface": "#e3e2e6",
           "inverse-on-surface": "#2f3033",
           "inverse-primary": "#0059c7",
@@ -135,10 +415,12 @@ export const native = {
       },
       "medium": {
         "light": {
-          "primary": "#004db0",
+          "primary": "#0059c7",
           "on-primary": "#ffffff",
-          "primary-container": "#d9e2ff",
-          "on-primary-container": "#000f2f",
+          "primary-container": "#e1e8ff",
+          "on-primary-container": "#00459d",
+          "primary-text": "#004db0",
+          "selected": "#e9edff",
           "secondary": "#4b5265",
           "on-secondary": "#ffffff",
           "secondary-container": "#dbe2f9",
@@ -175,22 +457,22 @@ export const native = {
           "on-founderub": "#ffffff",
           "founderub-container": "#ffddb8",
           "on-founderub-container": "#1c0e00",
-          "surface": "#faf9fd",
+          "surface": "#f7f6fa",
           "surface-dim": "#dad9dd",
           "surface-bright": "#faf9fd",
           "surface-container-lowest": "#ffffff",
-          "surface-container-low": "#f4f3f7",
-          "surface-container": "#eeedf1",
+          "surface-container-low": "#ffffff",
+          "surface-container": "#f1f0f4",
           "surface-container-high": "#e8e8eb",
-          "surface-container-highest": "#e3e2e6",
+          "surface-container-highest": "#e0dfe3",
           "surface-elevated": "#ffffff",
           "on-surface": "#0f1114",
-          "on-surface-variant": "#373c43",
+          "on-surface-variant": "#3e4249",
           "on-surface-muted": "#4e535a",
-          "outline": "#5a5f66",
-          "outline-variant": "#9a9ea6",
+          "outline": "#62666d",
+          "outline-variant": "#a7abb4",
           "inverse-surface": "#2f3033",
-          "inverse-on-surface": "#faf9fd",
+          "inverse-on-surface": "#f7f6fa",
           "inverse-primary": "#afc6ff",
           "scrim": "#000000",
           "tertiary": "#004db0",
@@ -199,10 +481,12 @@ export const native = {
           "on-tertiary-container": "#000f2f"
         },
         "dark": {
-          "primary": "#c4d4ff",
-          "on-primary": "#002358",
-          "primary-container": "#004299",
-          "on-primary-container": "#edf0ff",
+          "primary": "#2c6ddd",
+          "on-primary": "#ffffff",
+          "primary-container": "#263047",
+          "on-primary-container": "#bcceff",
+          "primary-text": "#bcceff",
+          "selected": "#263047",
           "secondary": "#cdd4eb",
           "on-secondary": "#1e2636",
           "secondary-container": "#404759",
@@ -239,20 +523,20 @@ export const native = {
           "on-founderub": "#382100",
           "founderub-container": "#653e00",
           "on-founderub-container": "#ffeede",
-          "surface": "#121316",
+          "surface": "#181a1c",
           "surface-dim": "#121316",
           "surface-bright": "#38393c",
           "surface-container-lowest": "#0d0e11",
-          "surface-container-low": "#1a1c1e",
-          "surface-container": "#1e2022",
-          "surface-container-high": "#292a2d",
-          "surface-container-highest": "#333538",
-          "surface-elevated": "#292a2d",
+          "surface-container-low": "#222427",
+          "surface-container": "#2d2e31",
+          "surface-container-high": "#333538",
+          "surface-container-highest": "#3c3e41",
+          "surface-elevated": "#333538",
           "on-surface": "#f1f0f4",
-          "on-surface-variant": "#d1d4dd",
-          "on-surface-muted": "#b8bbc4",
-          "outline": "#a7abb4",
-          "outline-variant": "#676b72",
+          "on-surface-variant": "#c8ccd5",
+          "on-surface-muted": "#b5b9c1",
+          "outline": "#9da1a9",
+          "outline-variant": "#5f636b",
           "inverse-surface": "#e3e2e6",
           "inverse-on-surface": "#1a1c1e",
           "inverse-primary": "#0059c7",
@@ -265,10 +549,12 @@ export const native = {
       },
       "high": {
         "light": {
-          "primary": "#004299",
+          "primary": "#004db0",
           "on-primary": "#ffffff",
-          "primary-container": "#d9e2ff",
-          "on-primary-container": "#000000",
+          "primary-container": "#e1e8ff",
+          "on-primary-container": "#003882",
+          "primary-text": "#004299",
+          "selected": "#e1e8ff",
           "secondary": "#404759",
           "on-secondary": "#ffffff",
           "secondary-container": "#dbe2f9",
@@ -305,14 +591,14 @@ export const native = {
           "on-founderub": "#ffffff",
           "founderub-container": "#ffddb8",
           "on-founderub-container": "#000000",
-          "surface": "#faf9fd",
+          "surface": "#f7f6fa",
           "surface-dim": "#dad9dd",
           "surface-bright": "#faf9fd",
           "surface-container-lowest": "#ffffff",
-          "surface-container-low": "#f4f3f7",
-          "surface-container": "#eeedf1",
+          "surface-container-low": "#ffffff",
+          "surface-container": "#f1f0f4",
           "surface-container-high": "#e8e8eb",
-          "surface-container-highest": "#e3e2e6",
+          "surface-container-highest": "#e0dfe3",
           "surface-elevated": "#ffffff",
           "on-surface": "#000000",
           "on-surface-variant": "#2c3137",
@@ -329,10 +615,12 @@ export const native = {
           "on-tertiary-container": "#000000"
         },
         "dark": {
-          "primary": "#d9e2ff",
-          "on-primary": "#001944",
-          "primary-container": "#004299",
-          "on-primary-container": "#ffffff",
+          "primary": "#2c6ddd",
+          "on-primary": "#ffffff",
+          "primary-container": "#263047",
+          "on-primary-container": "#d9e2ff",
+          "primary-text": "#d9e2ff",
+          "selected": "#2b344b",
           "secondary": "#dbe2f9",
           "on-secondary": "#141b2c",
           "secondary-container": "#404759",
@@ -369,15 +657,15 @@ export const native = {
           "on-founderub": "#2a1700",
           "founderub-container": "#653e00",
           "on-founderub-container": "#ffffff",
-          "surface": "#121316",
+          "surface": "#181a1c",
           "surface-dim": "#121316",
           "surface-bright": "#38393c",
           "surface-container-lowest": "#0d0e11",
-          "surface-container-low": "#1a1c1e",
-          "surface-container": "#1e2022",
-          "surface-container-high": "#292a2d",
-          "surface-container-highest": "#333538",
-          "surface-elevated": "#292a2d",
+          "surface-container-low": "#222427",
+          "surface-container": "#2d2e31",
+          "surface-container-high": "#333538",
+          "surface-container-highest": "#3c3e41",
+          "surface-elevated": "#333538",
           "on-surface": "#ffffff",
           "on-surface-variant": "#dfe2eb",
           "on-surface-muted": "#c3c6cf",
@@ -884,44 +1172,44 @@ export const native = {
       "default": {
         "standard": {
           "light": {
-            "spot": "#3b44ee",
+            "spot": "#0c66d6",
             "onSpot": "#ffffff",
-            "spotContainer": "#e0e0ff",
-            "onSpotContainer": "#00016d"
+            "spotContainer": "#e6eeff",
+            "onSpotContainer": "#0053b4"
           },
           "dark": {
-            "spot": "#bec2ff",
-            "onSpot": "#0001ac",
-            "spotContainer": "#1a21d7",
-            "onSpotContainer": "#e0e0ff"
+            "spot": "#1f6ede",
+            "onSpot": "#ffffff",
+            "spotContainer": "#26364b",
+            "onSpotContainer": "#a0beff"
           }
         },
         "medium": {
           "light": {
-            "spot": "#2c34e2",
+            "spot": "#005ac2",
             "onSpot": "#ffffff",
-            "spotContainer": "#e0e0ff",
-            "onSpotContainer": "#00004e"
+            "spotContainer": "#dde9ff",
+            "onSpotContainer": "#004699"
           },
           "dark": {
-            "spot": "#cfd1ff",
-            "onSpot": "#00018c",
-            "spotContainer": "#1a21d7",
-            "onSpotContainer": "#f1efff"
+            "spot": "#1f6ede",
+            "onSpot": "#ffffff",
+            "spotContainer": "#223146",
+            "onSpotContainer": "#bacfff"
           }
         },
         "high": {
           "light": {
-            "spot": "#1a21d7",
+            "spot": "#004fab",
             "onSpot": "#ffffff",
-            "spotContainer": "#e0e0ff",
-            "onSpotContainer": "#000000"
+            "spotContainer": "#dde9ff",
+            "onSpotContainer": "#00397e"
           },
           "dark": {
-            "spot": "#e0e0ff",
-            "onSpot": "#00016d",
-            "spotContainer": "#1a21d7",
-            "onSpotContainer": "#ffffff"
+            "spot": "#1f6ede",
+            "onSpot": "#ffffff",
+            "spotContainer": "#223146",
+            "onSpotContainer": "#d8e2ff"
           }
         }
       },
@@ -1853,26 +2141,26 @@ export const native = {
     "vivid": {
       "standard": {
         "light": {
-          "accent2": "#a11da5"
+          "accent2": "#9149bd"
         },
         "dark": {
-          "accent2": "#eeb5e7"
+          "accent2": "#9951c6"
         }
       },
       "medium": {
         "light": {
-          "accent2": "#920398"
+          "accent2": "#823fab"
         },
         "dark": {
-          "accent2": "#f4c7ed"
+          "accent2": "#9951c6"
         }
       },
       "high": {
         "light": {
-          "accent2": "#7f0084"
+          "accent2": "#723797"
         },
         "dark": {
-          "accent2": "#fad9f3"
+          "accent2": "#9951c6"
         }
       }
     }
@@ -2094,205 +2382,221 @@ export const native = {
     "3": {
       "light": "0 0 0 1px rgba(26,28,30,0.06), 0 4px 8px rgba(26,28,30,0.08), 0 20px 48px rgba(26,28,30,0.16)",
       "dark": "0 0 0 1px rgba(255,255,255,0.08), 0 4px 8px rgba(0,0,0,0.45), 0 20px 48px rgba(0,0,0,0.55)"
+    },
+    "0-5": {
+      "light": "0 1px 2px rgba(40,44,56,0.05)",
+      "dark": "0 1px 2px transparent"
     }
   },
   "signature": {
     "roles": {
       "standard": {
         "light": {
-          "primary": "#3b44ee",
+          "primary": "#0c66d6",
           "on-primary": "#ffffff",
-          "primary-container": "#e0e0ff",
-          "on-primary-container": "#00016d",
-          "secondary": "#5e5e64",
+          "primary-container": "#e6eeff",
+          "on-primary-container": "#0053b4",
+          "primary-text": "#005ac2",
+          "selected": "#ebf1ff",
+          "secondary": "#5d5e64",
           "on-secondary": "#ffffff",
-          "secondary-container": "#e4e1e9",
-          "on-secondary-container": "#1b1b21",
-          "surface": "#f9f9f9",
-          "surface-dim": "#dadada",
-          "surface-bright": "#f9f9f9",
+          "secondary-container": "#e2e2e9",
+          "on-secondary-container": "#1a1b20",
+          "surface": "#f6f6f9",
+          "surface-dim": "#dadadd",
+          "surface-bright": "#f9f9fc",
           "surface-container-lowest": "#ffffff",
-          "surface-container-low": "#f3f3f3",
-          "surface-container": "#eeeeee",
-          "surface-container-high": "#e8e8e8",
-          "surface-container-highest": "#e2e2e2",
+          "surface-container-low": "#ffffff",
+          "surface-container": "#f1f0f4",
+          "surface-container-high": "#e8e8eb",
+          "surface-container-highest": "#dfdfe3",
           "surface-elevated": "#ffffff",
-          "on-surface": "#1b1b1b",
-          "on-surface-variant": "#494644",
-          "on-surface-muted": "#615e5b",
-          "outline": "#7a7674",
-          "outline-variant": "#cbc5c2",
-          "inverse-surface": "#303030",
-          "inverse-on-surface": "#f1f1f1",
-          "inverse-primary": "#bec2ff",
+          "on-surface": "#1a1c1e",
+          "on-surface-variant": "#52555a",
+          "on-surface-muted": "#5c5e64",
+          "outline": "#84868c",
+          "outline-variant": "#dbdde3",
+          "inverse-surface": "#2f3033",
+          "inverse-on-surface": "#f1f0f4",
+          "inverse-primary": "#adc6ff",
           "scrim": "#000000",
-          "tertiary": "#3b44ee",
+          "tertiary": "#005ac2",
           "on-tertiary": "#ffffff",
-          "tertiary-container": "#e0e0ff",
-          "on-tertiary-container": "#00016d"
+          "tertiary-container": "#d8e2ff",
+          "on-tertiary-container": "#001a41"
         },
         "dark": {
-          "primary": "#bec2ff",
-          "on-primary": "#0001ac",
-          "primary-container": "#1a21d7",
-          "on-primary-container": "#e0e0ff",
-          "secondary": "#c8c5cd",
-          "on-secondary": "#303036",
-          "secondary-container": "#47464c",
-          "on-secondary-container": "#e4e1e9",
-          "surface": "#131313",
-          "surface-dim": "#131313",
-          "surface-bright": "#393939",
-          "surface-container-lowest": "#0e0e0e",
-          "surface-container-low": "#1b1b1b",
-          "surface-container": "#1f1f1f",
-          "surface-container-high": "#2a2a2a",
-          "surface-container-highest": "#353535",
-          "surface-elevated": "#2a2a2a",
-          "on-surface": "#e2e2e2",
-          "on-surface-variant": "#cbc5c2",
-          "on-surface-muted": "#b5b0ad",
-          "outline": "#94908d",
-          "outline-variant": "#494644",
-          "inverse-surface": "#e2e2e2",
-          "inverse-on-surface": "#303030",
-          "inverse-primary": "#3b44ee",
+          "primary": "#1f6ede",
+          "on-primary": "#ffffff",
+          "primary-container": "#26364b",
+          "on-primary-container": "#a0beff",
+          "primary-text": "#a0beff",
+          "selected": "#223146",
+          "secondary": "#c6c6cd",
+          "on-secondary": "#2f3036",
+          "secondary-container": "#45474c",
+          "on-secondary-container": "#e2e2e9",
+          "surface": "#181a1c",
+          "surface-dim": "#121316",
+          "surface-bright": "#38393c",
+          "surface-container-lowest": "#0c0e11",
+          "surface-container-low": "#222426",
+          "surface-container": "#2d2e31",
+          "surface-container-high": "#333538",
+          "surface-container-highest": "#3c3e41",
+          "surface-elevated": "#333538",
+          "on-surface": "#e2e2e5",
+          "on-surface-variant": "#b4b6bc",
+          "on-surface-muted": "#a9abb1",
+          "outline": "#7c7f84",
+          "outline-variant": "#36393e",
+          "inverse-surface": "#e2e2e5",
+          "inverse-on-surface": "#2f3033",
+          "inverse-primary": "#005ac2",
           "scrim": "#000000",
-          "tertiary": "#bec2ff",
-          "on-tertiary": "#0001ac",
-          "tertiary-container": "#1a21d7",
-          "on-tertiary-container": "#e0e0ff"
+          "tertiary": "#adc6ff",
+          "on-tertiary": "#002e69",
+          "tertiary-container": "#004494",
+          "on-tertiary-container": "#d8e2ff"
         }
       },
       "medium": {
         "light": {
-          "primary": "#2c34e2",
+          "primary": "#005ac2",
           "on-primary": "#ffffff",
-          "primary-container": "#e0e0ff",
-          "on-primary-container": "#00004e",
-          "secondary": "#525258",
+          "primary-container": "#dde9ff",
+          "on-primary-container": "#004699",
+          "primary-text": "#004fab",
+          "selected": "#e6eeff",
+          "secondary": "#515258",
           "on-secondary": "#ffffff",
-          "secondary-container": "#e4e1e9",
-          "on-secondary-container": "#101016",
-          "surface": "#f9f9f9",
-          "surface-dim": "#dadada",
-          "surface-bright": "#f9f9f9",
+          "secondary-container": "#e2e2e9",
+          "on-secondary-container": "#0f1116",
+          "surface": "#f6f6f9",
+          "surface-dim": "#dadadd",
+          "surface-bright": "#f9f9fc",
           "surface-container-lowest": "#ffffff",
-          "surface-container-low": "#f3f3f3",
-          "surface-container": "#eeeeee",
-          "surface-container-high": "#e8e8e8",
-          "surface-container-highest": "#e2e2e2",
+          "surface-container-low": "#ffffff",
+          "surface-container": "#f1f0f4",
+          "surface-container-high": "#e8e8eb",
+          "surface-container-highest": "#dfdfe3",
           "surface-elevated": "#ffffff",
-          "on-surface": "#111111",
-          "on-surface-variant": "#3e3b39",
-          "on-surface-muted": "#555250",
-          "outline": "#615e5b",
-          "outline-variant": "#a29d9a",
-          "inverse-surface": "#303030",
-          "inverse-on-surface": "#f9f9f9",
-          "inverse-primary": "#bec2ff",
+          "on-surface": "#0f1114",
+          "on-surface-variant": "#3f4247",
+          "on-surface-muted": "#505358",
+          "outline": "#63666b",
+          "outline-variant": "#a9abb1",
+          "inverse-surface": "#2f3033",
+          "inverse-on-surface": "#f6f6f9",
+          "inverse-primary": "#adc6ff",
           "scrim": "#000000",
-          "tertiary": "#2c34e2",
+          "tertiary": "#004fab",
           "on-tertiary": "#ffffff",
-          "tertiary-container": "#e0e0ff",
-          "on-tertiary-container": "#00004e"
+          "tertiary-container": "#d8e2ff",
+          "on-tertiary-container": "#00102d"
         },
         "dark": {
-          "primary": "#cfd1ff",
-          "on-primary": "#00018c",
-          "primary-container": "#1a21d7",
-          "on-primary-container": "#f1efff",
-          "secondary": "#d6d3db",
-          "on-secondary": "#25252b",
-          "secondary-container": "#47464c",
-          "on-secondary-container": "#f2eff7",
-          "surface": "#131313",
-          "surface-dim": "#131313",
-          "surface-bright": "#393939",
-          "surface-container-lowest": "#0e0e0e",
-          "surface-container-low": "#1b1b1b",
-          "surface-container": "#1f1f1f",
-          "surface-container-high": "#2a2a2a",
-          "surface-container-highest": "#353535",
-          "surface-elevated": "#2a2a2a",
-          "on-surface": "#f1f1f1",
-          "on-surface-variant": "#d9d3d0",
-          "on-surface-muted": "#c0bab8",
-          "outline": "#afaaa7",
-          "outline-variant": "#6e6a67",
-          "inverse-surface": "#e2e2e2",
-          "inverse-on-surface": "#1b1b1b",
-          "inverse-primary": "#3b44ee",
+          "primary": "#1f6ede",
+          "on-primary": "#ffffff",
+          "primary-container": "#223146",
+          "on-primary-container": "#bacfff",
+          "primary-text": "#bacfff",
+          "selected": "#223146",
+          "secondary": "#d4d4db",
+          "on-secondary": "#24262b",
+          "secondary-container": "#45474c",
+          "on-secondary-container": "#f0f0f7",
+          "surface": "#181a1c",
+          "surface-dim": "#121316",
+          "surface-bright": "#38393c",
+          "surface-container-lowest": "#0c0e11",
+          "surface-container-low": "#222426",
+          "surface-container": "#2d2e31",
+          "surface-container-high": "#333538",
+          "surface-container-highest": "#3c3e41",
+          "surface-elevated": "#333538",
+          "on-surface": "#f1f0f4",
+          "on-surface-variant": "#caccd2",
+          "on-surface-muted": "#b6b9be",
+          "outline": "#9ea0a6",
+          "outline-variant": "#606368",
+          "inverse-surface": "#e2e2e5",
+          "inverse-on-surface": "#1a1c1e",
+          "inverse-primary": "#005ac2",
           "scrim": "#000000",
-          "tertiary": "#cfd1ff",
-          "on-tertiary": "#00018c",
-          "tertiary-container": "#1a21d7",
-          "on-tertiary-container": "#f1efff"
+          "tertiary": "#c3d4ff",
+          "on-tertiary": "#002455",
+          "tertiary-container": "#004494",
+          "on-tertiary-container": "#edf0ff"
         }
       },
       "high": {
         "light": {
-          "primary": "#1a21d7",
+          "primary": "#004fab",
           "on-primary": "#ffffff",
-          "primary-container": "#e0e0ff",
-          "on-primary-container": "#000000",
-          "secondary": "#47464c",
+          "primary-container": "#dde9ff",
+          "on-primary-container": "#00397e",
+          "primary-text": "#004494",
+          "selected": "#dde9ff",
+          "secondary": "#45474c",
           "on-secondary": "#ffffff",
-          "secondary-container": "#e4e1e9",
+          "secondary-container": "#e2e2e9",
           "on-secondary-container": "#000000",
-          "surface": "#f9f9f9",
-          "surface-dim": "#dadada",
-          "surface-bright": "#f9f9f9",
+          "surface": "#f6f6f9",
+          "surface-dim": "#dadadd",
+          "surface-bright": "#f9f9fc",
           "surface-container-lowest": "#ffffff",
-          "surface-container-low": "#f3f3f3",
-          "surface-container": "#eeeeee",
-          "surface-container-high": "#e8e8e8",
-          "surface-container-highest": "#e2e2e2",
+          "surface-container-low": "#ffffff",
+          "surface-container": "#f1f0f4",
+          "surface-container-high": "#e8e8eb",
+          "surface-container-highest": "#dfdfe3",
           "surface-elevated": "#ffffff",
           "on-surface": "#000000",
-          "on-surface-variant": "#32302e",
-          "on-surface-muted": "#494644",
-          "outline": "#494644",
-          "outline-variant": "#7a7674",
-          "inverse-surface": "#303030",
+          "on-surface-variant": "#2d3135",
+          "on-surface-muted": "#44474c",
+          "outline": "#44474c",
+          "outline-variant": "#74777c",
+          "inverse-surface": "#2f3033",
           "inverse-on-surface": "#ffffff",
-          "inverse-primary": "#bec2ff",
+          "inverse-primary": "#adc6ff",
           "scrim": "#000000",
-          "tertiary": "#1a21d7",
+          "tertiary": "#004494",
           "on-tertiary": "#ffffff",
-          "tertiary-container": "#e0e0ff",
+          "tertiary-container": "#d8e2ff",
           "on-tertiary-container": "#000000"
         },
         "dark": {
-          "primary": "#e0e0ff",
-          "on-primary": "#00016d",
-          "primary-container": "#1a21d7",
-          "on-primary-container": "#ffffff",
-          "secondary": "#e4e1e9",
-          "on-secondary": "#1b1b21",
-          "secondary-container": "#47464c",
+          "primary": "#1f6ede",
+          "on-primary": "#ffffff",
+          "primary-container": "#223146",
+          "on-primary-container": "#d8e2ff",
+          "primary-text": "#d8e2ff",
+          "selected": "#26364b",
+          "secondary": "#e2e2e9",
+          "on-secondary": "#1a1b20",
+          "secondary-container": "#45474c",
           "on-secondary-container": "#ffffff",
-          "surface": "#131313",
-          "surface-dim": "#131313",
-          "surface-bright": "#393939",
-          "surface-container-lowest": "#0e0e0e",
-          "surface-container-low": "#1b1b1b",
-          "surface-container": "#1f1f1f",
-          "surface-container-high": "#2a2a2a",
-          "surface-container-highest": "#353535",
-          "surface-elevated": "#2a2a2a",
+          "surface": "#181a1c",
+          "surface-dim": "#121316",
+          "surface-bright": "#38393c",
+          "surface-container-lowest": "#0c0e11",
+          "surface-container-low": "#222426",
+          "surface-container": "#2d2e31",
+          "surface-container-high": "#333538",
+          "surface-container-highest": "#3c3e41",
+          "surface-elevated": "#333538",
           "on-surface": "#ffffff",
-          "on-surface-variant": "#e7e1de",
-          "on-surface-muted": "#cbc5c2",
-          "outline": "#cbc5c2",
-          "outline-variant": "#94908d",
-          "inverse-surface": "#e2e2e2",
+          "on-surface-variant": "#e1e2e8",
+          "on-surface-muted": "#c4c6cc",
+          "outline": "#c4c6cc",
+          "outline-variant": "#8e9196",
+          "inverse-surface": "#e2e2e5",
           "inverse-on-surface": "#000000",
-          "inverse-primary": "#3b44ee",
+          "inverse-primary": "#005ac2",
           "scrim": "#000000",
-          "tertiary": "#e0e0ff",
-          "on-tertiary": "#00016d",
-          "tertiary-container": "#1a21d7",
+          "tertiary": "#d8e2ff",
+          "on-tertiary": "#001a41",
+          "tertiary-container": "#004494",
           "on-tertiary-container": "#ffffff"
         }
       }
