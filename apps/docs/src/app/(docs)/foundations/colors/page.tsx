@@ -51,7 +51,7 @@ function Pair({ bg, fg, label }: { bg: string; fg: string; label: string }) {
       style={{ background: `var(--color-${bg})`, color: `var(--color-${fg})` }}
     >
       <div className="font-semibold">{label}</div>
-      <div className={mono + ' opacity-90'}>--color-{bg}</div>
+      <div className={mono}>--color-{bg}</div>
     </div>
   );
 }
