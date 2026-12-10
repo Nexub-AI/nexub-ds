@@ -193,7 +193,7 @@ function categoryCss() {
 // which high contrast pushes further (L .25 light / .98 dark).
 
 /** OKLCH → sRGB hex, clamped into gamut by reducing chroma (hue and lightness kept). */
-export function oklchHex(L, C, h) {
+function oklchHex(L, C, h) {
   const toRgb = (c) => {
     const a = c * Math.cos((h * Math.PI) / 180);
     const b = c * Math.sin((h * Math.PI) / 180);
@@ -222,7 +222,7 @@ export function oklchHex(L, C, h) {
 // a button). personHue(id) in @nexub/react and @nexub/react-native picks 1..8.
 // Container and on-container hex are the brief's checked values (light container
 // L .90 C .07, ink L .40 C .13; dark container L .45 C .11, ink L .95 C .05).
-export const PERSON_HUES = [255, 295, 12, 52, 85, 152, 195, 230];
+const PERSON_HUES = [255, 295, 12, 52, 85, 152, 195, 230];
 const PERSON_HEX = [
   ['#bfe1ff', '#02468b', '#255691', '#d9f1ff'],
   ['#e1d6ff', '#4f3485', '#5a478b', '#f0e9ff'],

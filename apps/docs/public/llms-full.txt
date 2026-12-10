@@ -6468,7 +6468,7 @@ export default function Example() {
       className="w-full max-w-120"
     >
       <FileUpload.Dropzone>
-        <Text size="body-sm"><span className="font-semibold text-primary">Choose a CSV</span> or drop it here</Text>
+        <Text size="body-sm"><span className="font-semibold text-primary-text">Choose a CSV</span> or drop it here</Text>
         <Text size="caption" tone="muted">One file, up to 5 MB</Text>
       </FileUpload.Dropzone>
       <FileUpload.List>
