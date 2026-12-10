@@ -5,6 +5,7 @@ import type { GlassMode } from '@nexub/core';
 import { Button, IconButton } from '../components/actions';
 import { Card, ListItem, ListSection, type ListItemProps } from '../components/containers';
 import { Avatar, Badge } from '../components/display';
+import { incomingBubbleRole } from '../components/chat';
 import { EmptyState } from '../components/feedback';
 import { MIN_TARGET } from '../components/shared';
 import { SearchField, SegmentedControl, Chip } from '../components/inputs';
@@ -421,7 +422,8 @@ export function ChatScreen({
   placeholder,
   empty,
 }: ChatScreenProps) {
-  const { roles, tokens, fonts, messages } = useTheme();
+  const theme = useTheme();
+  const { roles, tokens, fonts, messages } = theme;
   const [text, setText] = React.useState('');
   const send = () => {
     const t = text.trim();
@@ -454,13 +456,14 @@ export function ChatScreen({
               accessibilityLabel={`${mine ? messages.youSaid : messages.assistantSaid}: ${item.text}`}
               style={{
                 alignSelf: mine ? 'flex-end' : 'flex-start',
-                maxWidth: '85%',
+                // 13.0 bubbles (as MessageBubble): radius 24, a 4pt tail corner, 72% wide at most.
+                maxWidth: '72%',
                 paddingHorizontal: tokens.spacing[4],
-                paddingVertical: tokens.spacing[3],
-                borderRadius: tokens.shape.container,
-                borderBottomEndRadius: mine ? tokens.shape.min : tokens.shape.container,
-                borderBottomStartRadius: mine ? tokens.shape.container : tokens.shape.min,
-                backgroundColor: roles[mine ? 'primary' : 'surface-container-high'],
+                paddingVertical: tokens.spacing['2-5'],
+                borderRadius: tokens.radius['2xl'],
+                borderBottomEndRadius: mine ? tokens.radius.sm : tokens.radius['2xl'],
+                borderBottomStartRadius: mine ? tokens.radius['2xl'] : tokens.radius.sm,
+                backgroundColor: mine ? theme.status.bubbleOut : roles[incomingBubbleRole(theme)],
               }}
             >
               <Text color={mine ? 'on-primary' : 'on-surface'}>
@@ -497,7 +500,8 @@ export function ChatScreen({
             paddingTop: tokens.spacing[3],
             paddingBottom: tokens.spacing[3],
             borderRadius: MIN_TARGET / 2,
-            backgroundColor: roles['surface-container-high'],
+            // 13.0: the filled field (TextField variant="filled"): a borderless pill on surface-container.
+            backgroundColor: roles['surface-container'],
             color: roles['on-surface'],
             fontSize: tokens.type['body-md'].size,
             ...fontStyle('sans', 400, fonts),

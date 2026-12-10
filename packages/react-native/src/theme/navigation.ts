@@ -13,7 +13,7 @@ export function nexubStackOptions(theme: NexubTheme) {
     headerTransparent: false,
     headerShadowVisible: false,
     headerLargeTitleShadowVisible: false,
-    headerTintColor: roles.primary,
+    headerTintColor: roles['primary-text'],
     headerStyle: { backgroundColor: roles.surface },
     headerTitleStyle: { color: roles['on-surface'], ...fontStyle('sans', 600, fonts) },
     headerLargeTitleStyle: { color: roles['on-surface'], ...fontStyle('display', 700, fonts) },
@@ -34,7 +34,7 @@ export function nexubNavigationTheme(theme: NexubTheme) {
   return {
     dark: scheme === 'dark',
     colors: {
-      primary: roles.primary,
+      primary: roles['primary-text'],
       background: roles.surface,
       card: roles['surface-container'],
       text: roles['on-surface'],
@@ -49,7 +49,7 @@ export function nexubNavigationTheme(theme: NexubTheme) {
 export function nexubTabsOptions(theme: NexubTheme) {
   const { roles, fonts } = theme;
   return {
-    tintColor: roles.primary,
+    tintColor: roles['primary-text'],
     inactiveTintColor: roles['on-surface-variant'],
     backgroundColor: roles['surface-container'],
     badgeBackgroundColor: roles.error,

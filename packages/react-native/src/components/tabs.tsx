@@ -226,7 +226,7 @@ function Trigger({ value, children, disabled, style, onPress, onLayout, ...rest 
       {typeof children === 'string' ? (
         <Text
           variant={size === 'sm' ? 'label-md' : 'label-lg'}
-          color={on ? (variant === 'pill' ? 'on-surface' : 'primary') : 'on-surface-variant'}
+          color={on ? (variant === 'pill' ? 'on-surface' : 'primary-text') : 'on-surface-variant'}
           numberOfLines={1}
         >
           {children}

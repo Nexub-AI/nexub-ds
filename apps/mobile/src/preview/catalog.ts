@@ -34,14 +34,16 @@ export const CATALOG = {
   chip: { title: 'Chip', kind: 'component', web: 'chip', examples: ['Removable'] },
   'filter-chip': { title: 'FilterChip', kind: 'component', web: 'filter-chip', examples: ['Multi-select'] },
   badge: { title: 'Badge', kind: 'component', web: 'badge', examples: ['Tones', 'Variants'] },
-  avatar: { title: 'Avatar', kind: 'component', web: 'avatar', examples: ['Sizes and badge'] },
+  // 13.0: the web twins ship in the same release; `web` is filled in once their docs pages exist.
+  'count-badge': { title: 'CountBadge', kind: 'component', web: null, examples: ['Counts and cap'] },
+  avatar: { title: 'Avatar', kind: 'component', web: 'avatar', examples: ['Sizes and badge', 'Person hues and rings'] },
   'avatar-group': { title: 'AvatarGroup', kind: 'component', web: 'avatar-group', examples: ['Overflow'] },
   'icon-chip': { title: 'IconChip', kind: 'component', web: 'icon-chip', examples: ['Categories', 'Sizes and shapes'] },
   'number-ticker': { title: 'NumberTicker', kind: 'component', web: 'number-ticker', examples: ['Rolling total'] },
   'stat-card': { title: 'StatCard', kind: 'component', web: 'stat-card', examples: ['With trend', 'Pressable'] },
 
   // Inputs
-  'text-field': { title: 'TextField', kind: 'component', web: 'input', examples: ['Label and placeholder', 'Error'] },
+  'text-field': { title: 'TextField', kind: 'component', web: 'input', examples: ['Label and placeholder', 'Error', 'Filled'] },
   'password-input': { title: 'PasswordInput', kind: 'component', web: 'password-input', examples: ['With helper text'] },
   'search-field': { title: 'SearchField', kind: 'component', web: 'search-input', examples: ['Default'] },
   'money-input': { title: 'MoneyInput', kind: 'component', web: 'money-input', examples: ['With fee'] },
@@ -68,6 +70,8 @@ export const CATALOG = {
 
   // Lists and containers
   card: { title: 'Card', kind: 'component', web: 'card', examples: ['Balance card'] },
+  'list-row': { title: 'ListRow', kind: 'component', web: null, examples: ['Conversations', 'Selected'] },
+  'message-bubble': { title: 'MessageBubble', kind: 'component', web: null, examples: ['Conversation', 'Image, file and voice'] },
   'list-item': { title: 'ListItem', kind: 'component', web: null, examples: ['Navigation and value', 'Switch and radio'] },
   'list-section': { title: 'ListSection', kind: 'component', web: null, examples: ['Inset grouped'] },
   table: { title: 'Table', kind: 'component', web: 'table', examples: ['Sticky first column', 'Compact and striped'] },
@@ -134,7 +138,7 @@ export const SECTIONS = {
     { heading: 'Buttons', slugs: ['button', 'button-group', 'link'] },
     { heading: 'Icon buttons', slugs: ['icon-button', 'tooltip'] },
     { heading: 'Chips', slugs: ['filter-chip', 'chip'] },
-    { heading: 'Badges', slugs: ['badge'] },
+    { heading: 'Badges', slugs: ['badge', 'count-badge'] },
     { heading: 'Avatars', slugs: ['avatar', 'avatar-group'] },
     { heading: 'Stats', slugs: ['icon-chip', 'stat-card', 'number-ticker'] },
   ],
@@ -145,7 +149,8 @@ export const SECTIONS = {
   ],
   lists: [
     { heading: 'Cards', slugs: ['card', 'amount'] },
-    { heading: 'Lists', slugs: ['list-section', 'list-item', 'divider'] },
+    { heading: 'Lists', slugs: ['list-row', 'list-section', 'list-item', 'divider'] },
+    { heading: 'Chat', slugs: ['message-bubble'] },
     { heading: 'Data', slugs: ['table', 'data-list', 'file-list', 'tree-list', 'sortable-list'] },
     { heading: 'Flow', slugs: ['step-progress', 'inline-edit'] },
     { heading: 'Details', slugs: ['description-list', 'comparison-bar', 'countdown'] },

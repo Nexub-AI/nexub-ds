@@ -15,7 +15,7 @@ import { Surface, type SurfaceProps, type SurfaceTone } from '../primitives/Surf
 import { Text } from '../primitives/Text';
 import { useTheme } from '../theme/ThemeProvider';
 import { nxEnter, nxExit, nxLayout, useSpringValue } from '../theme/motion';
-import { Divider } from './display';
+import { CountBadge, Divider } from './display';
 import { TONE_TEXT, disabledOpacity } from './shared';
 
 // ─── Card ────────────────────────────────────────────────────────────────────
@@ -32,8 +32,9 @@ export interface CardProps extends Omit<SurfaceProps, 'tone'> {
    */
   tone?: SurfaceTone | ToneValue;
   /**
-   * `flat` sits on its tier with no shadow. `surface` and `interactive` lift the card one
-   * elevation step on `surface-elevated` (`interactive` is for a card with `onPress`). @default 'flat'
+   * `flat` rests on its tier (13.0: on the default tier, a faint 0.5 lift in light and a 1px
+   * edge in dark). `surface` and `interactive` lift the card one elevation step on
+   * `surface-elevated` (`interactive` is for a card with `onPress`). @default 'flat'
    */
   variant?: 'flat' | 'surface' | 'interactive';
   /** The card's material, as on web: `glass` is Liquid Glass on iOS 26+, a solid elevated tier elsewhere. @default 'solid' */
@@ -56,19 +57,22 @@ export function Card({
   children,
   ...rest
 }: CardProps) {
-  const { roles, tokens } = useTheme();
+  const { roles, tokens, scheme, status } = useTheme();
   const raised = variant !== 'flat';
   const accent = !toneProp || isSurfaceTone(toneProp) || toneProp === 'neutral' ? undefined : TONE_TEXT[toneProp];
   const tone: SurfaceTone =
     toneProp && isSurfaceTone(toneProp) ? toneProp : raised ? 'surface-elevated' : 'surface-container-low';
+  // 13.0 resting card: lifted by a hair in light, edged in dark (where shadows don't read).
+  const resting = !raised && tone === 'surface-container-low' && (surfaceProp ?? material) !== 'glass';
   const surface = (
     <Surface
       tone={tone}
       radius={radius}
-      elevation={elevation ?? (raised ? 1 : 0)}
+      elevation={elevation ?? (raised ? 1 : resting ? 0.5 : 0)}
       material={surfaceProp ?? material}
       style={[
         { padding: tokens.spacing[4], gap: tokens.spacing[2] },
+        resting && scheme === 'dark' && { borderWidth: tokens.spacing.px, borderColor: status.edge },
         accent && { borderStartWidth: tokens.spacing[1], borderStartColor: roles[accent] },
         style,
       ]}
@@ -166,7 +170,7 @@ export function ListItem({
       </View>
     ) : variant === 'checkbox' || variant === 'radio' ? (
       checked ? (
-        <Check size="md" color={roles.primary} />
+        <Check size="md" color={roles['primary-text']} />
       ) : null
     ) : variant === 'navigation' ? (
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: tokens.spacing[1] }}>
@@ -206,7 +210,7 @@ export function ListItem({
       <View style={{ flex: 1, gap: tokens.spacing['0-5'], alignItems: variant === 'button' ? 'center' : 'flex-start' }}>
         <Text
           variant="body-lg"
-          color={variant === 'button' ? (destructive ? 'error' : 'primary') : 'on-surface'}
+          color={variant === 'button' ? (destructive ? 'error' : 'primary-text') : 'on-surface'}
         >
           {title}
         </Text>
@@ -247,6 +251,149 @@ export function ListItem({
       pressScale={false}
     >
       {content}
+    </Pressable>
+  );
+}
+
+// ─── ListRow (13.0) ──────────────────────────────────────────────────────────
+
+export interface ListRowProps {
+  /** First line: a name or a subject. */
+  title: string;
+  /** Second line: a message preview, a detail. One line, truncated. */
+  secondary?: string;
+  /** Before the text, usually an Avatar (`size="lg"`). */
+  leading?: React.ReactNode;
+  /** Top end: a time or a short status ("9:41", "Yesterday"). */
+  meta?: string;
+  /**
+   * Bottom end: a number becomes a CountBadge; any other node is shown as it is.
+   * Leave it out on an unread row to get the 8pt unread dot.
+   */
+  badge?: number | React.ReactNode;
+  /** Unread: the title, meta and second line darken and a count or a dot shows. */
+  unread?: boolean;
+  /** The row's item is the one open beside the list (list–detail) or picked. */
+  selected?: boolean;
+  onPress?: () => void;
+  onLongPress?: () => void;
+  disabled?: boolean;
+  /** @default title, second line, meta and the unread state, joined */
+  accessibilityLabel?: string;
+  style?: StyleProp<ViewStyle>;
+}
+
+/**
+ * A conversation or inbox row (13.0): leading avatar, title and meta, second line and
+ * badge. No dividers: rows are separated by space, and pressed and selected rows take
+ * a rounded tonal fill. The whole row is one target and one screen-reader element.
+ */
+export function ListRow({
+  title,
+  secondary,
+  leading,
+  meta,
+  badge,
+  unread = false,
+  selected = false,
+  onPress,
+  onLongPress,
+  disabled,
+  accessibilityLabel,
+  style,
+}: ListRowProps) {
+  const theme = useTheme();
+  const { roles, tokens, messages } = theme;
+  const [pressed, setPressed] = React.useState(false);
+  const count = typeof badge === 'number' ? badge : undefined;
+  const trailingBadge =
+    typeof badge === 'number' ? (
+      <CountBadge count={badge} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" />
+    ) : badge != null ? (
+      badge
+    ) : unread ? (
+      <View
+        testID="list-row-unread-dot"
+        style={{
+          width: tokens.spacing[2],
+          height: tokens.spacing[2],
+          borderRadius: tokens.spacing[1],
+          backgroundColor: theme.colors.primary,
+        }}
+      />
+    ) : null;
+  const unreadSpoken = unread ? (count && count > 0 ? messages.unreadNotifications(count) : messages.newBadge) : undefined;
+  const label = accessibilityLabel ?? [title, secondary, meta, unreadSpoken].filter(Boolean).join(', ');
+  const interactive = !!(onPress || onLongPress);
+  const body = (
+    <>
+      {leading}
+      <View style={{ flex: 1, minWidth: 0, gap: tokens.spacing['0-5'] }}>
+        <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: tokens.spacing[2] }}>
+          <Text
+            variant={unread ? 'title-sm' : 'body-lg'}
+            color="on-surface"
+            numberOfLines={1}
+            style={{ flex: 1, minWidth: 0 }}
+          >
+            {title}
+          </Text>
+          {meta != null && (
+            <Text variant="label-sm" color={unread ? 'on-primary-container' : 'on-surface-muted'} tabular numberOfLines={1}>
+              {meta}
+            </Text>
+          )}
+        </View>
+        {(secondary != null || trailingBadge) && (
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: tokens.spacing[2] }}>
+            <Text
+              variant="body-md"
+              color={unread ? 'on-surface' : 'on-surface-variant'}
+              numberOfLines={1}
+              style={{ flex: 1, minWidth: 0 }}
+            >
+              {secondary ?? ''}
+            </Text>
+            {trailingBadge}
+          </View>
+        )}
+      </View>
+    </>
+  );
+  const rowStyle: StyleProp<ViewStyle> = [
+    {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: tokens.spacing[3],
+      padding: tokens.spacing[3],
+      borderRadius: tokens.radius.xl,
+      backgroundColor: selected ? roles.selected : pressed ? roles['surface-container-high'] : 'transparent',
+      opacity: disabled ? disabledOpacity(theme) : 1,
+    },
+    style,
+  ];
+  if (!interactive) {
+    return (
+      <View accessible accessibilityLabel={label} accessibilityState={selected ? { selected } : undefined} style={rowStyle}>
+        {body}
+      </View>
+    );
+  }
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityState={{ selected, disabled: !!disabled }}
+      disabled={disabled}
+      onPress={onPress}
+      onLongPress={onLongPress}
+      onPressIn={() => setPressed(true)}
+      onPressOut={() => setPressed(false)}
+      pressScale={false}
+      stateLayer={false}
+      style={rowStyle}
+    >
+      {body}
     </Pressable>
   );
 }

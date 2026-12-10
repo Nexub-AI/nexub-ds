@@ -183,7 +183,7 @@ export function RefreshControl(props: RNRefreshControlProps) {
   const { roles } = useTheme();
   return (
     <RNRefreshControl
-      tintColor={roles.primary}
+      tintColor={roles['primary-text']}
       colors={[roles.primary]}
       progressBackgroundColor={roles['surface-container-high']}
       {...props}

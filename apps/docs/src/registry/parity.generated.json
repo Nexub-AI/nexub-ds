@@ -130,7 +130,11 @@
     ],
     "webOnly": [],
     "onPurpose": [],
-    "nativeOnly": []
+    "nativeOnly": [
+      "person",
+      "ring",
+      "ringColor"
+    ]
   },
   "avatar-group": {
     "web": "AvatarGroup",
@@ -256,7 +260,8 @@
       "onClearSuggestion",
       "readOnly",
       "streaming",
-      "trailing"
+      "trailing",
+      "variant"
     ]
   },
   "form-field": {
@@ -290,7 +295,8 @@
       "size",
       "trailing",
       "trailingAddon",
-      "trailingIcon"
+      "trailingIcon",
+      "variant"
     ]
   },
   "password-input": {
@@ -324,7 +330,8 @@
       "onClearSuggestion",
       "readOnly",
       "streaming",
-      "trailingIcon"
+      "trailingIcon",
+      "variant"
     ]
   },
   "search-input": {
@@ -391,7 +398,8 @@
       "onClearSuggestion",
       "readOnly",
       "streaming",
-      "trailing"
+      "trailing",
+      "variant"
     ]
   },
   "number-input": {
@@ -1242,7 +1250,8 @@
       "streaming",
       "trailing",
       "trailingAddon",
-      "trailingIcon"
+      "trailingIcon",
+      "variant"
     ]
   },
   "countdown": {

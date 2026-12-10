@@ -138,12 +138,22 @@
       ],
       "path": "/m/preview/badge"
     },
+    "count-badge": {
+      "title": "CountBadge",
+      "kind": "component",
+      "web": null,
+      "examples": [
+        "Counts and cap"
+      ],
+      "path": "/m/preview/count-badge"
+    },
     "avatar": {
       "title": "Avatar",
       "kind": "component",
       "web": "avatar",
       "examples": [
-        "Sizes and badge"
+        "Sizes and badge",
+        "Person hues and rings"
       ],
       "path": "/m/preview/avatar"
     },
@@ -191,7 +201,8 @@
       "web": "input",
       "examples": [
         "Label and placeholder",
-        "Error"
+        "Error",
+        "Filled"
       ],
       "path": "/m/preview/text-field"
     },
@@ -403,6 +414,26 @@
         "Balance card"
       ],
       "path": "/m/preview/card"
+    },
+    "list-row": {
+      "title": "ListRow",
+      "kind": "component",
+      "web": null,
+      "examples": [
+        "Conversations",
+        "Selected"
+      ],
+      "path": "/m/preview/list-row"
+    },
+    "message-bubble": {
+      "title": "MessageBubble",
+      "kind": "component",
+      "web": null,
+      "examples": [
+        "Conversation",
+        "Image, file and voice"
+      ],
+      "path": "/m/preview/message-bubble"
     },
     "list-item": {
       "title": "ListItem",

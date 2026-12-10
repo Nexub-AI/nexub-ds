@@ -586,7 +586,7 @@ export function LoadingIndicator({
   return (
     <ActivityIndicator
       size={size}
-      color={roles.primary}
+      color={roles['primary-text']}
       accessibilityLabel={label ?? messages.loading}
     />
   );

@@ -1071,6 +1071,120 @@
       }
     ]
   },
+  "MessageBubble": {
+    "file": "components/chat.tsx",
+    "extends": [
+      "Omit<ViewProps, 'children'>"
+    ],
+    "props": [
+      {
+        "name": "from",
+        "type": "'user' | 'other'",
+        "required": true,
+        "description": "`user` is you (outgoing, at the end); `other` is the person you're talking to."
+      },
+      {
+        "name": "children",
+        "type": "string",
+        "required": false,
+        "description": "The text of a text message, or a caption under an image."
+      },
+      {
+        "name": "image",
+        "type": "MessageImage",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "file",
+        "type": "MessageFile",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "voice",
+        "type": "MessageVoice",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "time",
+        "type": "string",
+        "required": false,
+        "description": "Shown under the bubble. In a MessageGroup only the last bubble's time shows."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "default": "\"You said\" for `user`",
+        "description": "The sender's name, read before the message."
+      },
+      {
+        "name": "reactions",
+        "type": "MessageReaction[]",
+        "required": false,
+        "description": "Reactions, in a pill overlapping the bubble's bottom edge."
+      },
+      {
+        "name": "onReactionsPress",
+        "type": "() => void",
+        "required": false,
+        "description": "Makes the reactions pill a button (e.g. to open who reacted)."
+      },
+      {
+        "name": "tail",
+        "type": "boolean",
+        "required": false,
+        "default": "true",
+        "description": "The small corner on the sender's side. A MessageGroup sets it on its last bubble only."
+      },
+      {
+        "name": "messages",
+        "type": "Partial<MessageBubbleStrings>",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  "MessageGroup": {
+    "file": "components/chat.tsx",
+    "extends": [
+      "ViewProps"
+    ],
+    "props": [
+      {
+        "name": "from",
+        "type": "'user' | 'other'",
+        "required": true,
+        "description": "Who sent every message in the group."
+      },
+      {
+        "name": "avatar",
+        "type": "React.ReactNode",
+        "required": false,
+        "description": "Their avatar, beside the last bubble (`other` only)."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "description": "Shown above the first bubble, for group chats (`other` only)."
+      },
+      {
+        "name": "time",
+        "type": "string",
+        "required": false,
+        "description": "Overrides the last bubble's own `time`."
+      },
+      {
+        "name": "children",
+        "type": "React.ReactNode",
+        "required": true,
+        "description": "MessageBubbles from this sender, oldest first."
+      }
+    ]
+  },
   "SwitchField": {
     "file": "components/choicefields.tsx",
     "extends": [
@@ -1534,7 +1648,7 @@
         "type": "'flat' | 'surface' | 'interactive'",
         "required": false,
         "default": "'flat'",
-        "description": "`flat` sits on its tier with no shadow. `surface` and `interactive` lift the card one\nelevation step on `surface-elevated` (`interactive` is for a card with `onPress`)."
+        "description": "`flat` rests on its tier (13.0: on the default tier, a faint 0.5 lift in light and a 1px\nedge in dark). `surface` and `interactive` lift the card one elevation step on\n`surface-elevated` (`interactive` is for a card with `onPress`)."
       },
       {
         "name": "surface",
@@ -1545,7 +1659,7 @@
       },
       {
         "name": "elevation",
-        "type": "0 | 1 | 2 | 3",
+        "type": "0 | 0.5 | 1 | 2 | 3",
         "required": false,
         "default": "0",
         "description": "",
@@ -1637,6 +1751,87 @@
         "name": "disabled",
         "type": "boolean",
         "required": false,
+        "description": ""
+      },
+      {
+        "name": "style",
+        "type": "StyleProp<ViewStyle>",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  "ListRow": {
+    "file": "components/containers.tsx",
+    "extends": [],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "description": "First line: a name or a subject."
+      },
+      {
+        "name": "secondary",
+        "type": "string",
+        "required": false,
+        "description": "Second line: a message preview, a detail. One line, truncated."
+      },
+      {
+        "name": "leading",
+        "type": "React.ReactNode",
+        "required": false,
+        "description": "Before the text, usually an Avatar (`size=\"lg\"`)."
+      },
+      {
+        "name": "meta",
+        "type": "string",
+        "required": false,
+        "description": "Top end: a time or a short status (\"9:41\", \"Yesterday\")."
+      },
+      {
+        "name": "badge",
+        "type": "number | React.ReactNode",
+        "required": false,
+        "description": "Bottom end: a number becomes a CountBadge; any other node is shown as it is.\nLeave it out on an unread row to get the 8pt unread dot."
+      },
+      {
+        "name": "unread",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "description": "Unread: the title, meta and second line darken and a count or a dot shows."
+      },
+      {
+        "name": "selected",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "description": "The row's item is the one open beside the list (list–detail) or picked."
+      },
+      {
+        "name": "onPress",
+        "type": "() => void",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "onLongPress",
+        "type": "() => void",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "accessibilityLabel",
+        "type": "string",
+        "required": false,
+        "default": "title, second line, meta and the unread state, joined",
         "description": ""
       },
       {
@@ -2935,6 +3130,34 @@
       }
     ]
   },
+  "CountBadge": {
+    "file": "components/display.tsx",
+    "extends": [
+      "ViewProps"
+    ],
+    "props": [
+      {
+        "name": "count",
+        "type": "number",
+        "required": true,
+        "description": "The number to show. Nothing renders at 0 or below."
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "required": false,
+        "default": "99",
+        "description": "Above this it reads \"99+\"; screen readers get the full number."
+      },
+      {
+        "name": "accessibilityLabel",
+        "type": "string",
+        "required": false,
+        "default": "messages.unreadNotifications(count) (\"3 unread\")",
+        "description": "What the count is, read instead of the number."
+      }
+    ]
+  },
   "Avatar": {
     "file": "components/display.tsx",
     "extends": [
@@ -2970,7 +3193,7 @@
         "name": "badgeColor",
         "type": "string",
         "required": false,
-        "default": "the success colour",
+        "default": "the online colour",
         "description": "Colour of the `badge` dot, any colour string. `status` wins when both are set."
       },
       {
@@ -2989,7 +3212,27 @@
         "name": "category",
         "type": "CategoryColor | 'auto'",
         "required": false,
-        "description": "Colour of the initials fallback. `'auto'` picks a stable colour from `name`,\nthe same one the web Avatar picks. Without it the avatar is neutral."
+        "description": "Colour of the initials fallback. `'auto'` picks a stable colour from `name`,\nthe same one the web Avatar picks. Without it the avatar is neutral.\n`person` wins when both are set."
+      },
+      {
+        "name": "person",
+        "type": "string",
+        "required": false,
+        "description": "13.0: a stable id for the person (user id, email). The initials take that\nperson's hue (`personHue(id)`), the same hue on web and native."
+      },
+      {
+        "name": "ring",
+        "type": "'new' | 'seen' | 'none'",
+        "required": false,
+        "default": "'none'",
+        "description": "13.0: a ring around the avatar, 2.5pt with a 2.5pt gap, drawn outside its box\n(it doesn't change the layout). `new` (something unseen, e.g. a story) is the\nbright ring and is read as \"New\"; `seen` is quiet."
+      },
+      {
+        "name": "ringColor",
+        "type": "string",
+        "required": false,
+        "default": "surface-container-low",
+        "description": "13.0: the colour behind the avatar, used for the ring around the status dot\nso it cuts cleanly out of the background."
       }
     ]
   },
@@ -3729,6 +3972,13 @@
         "description": "12.5: with `generated`, shows a clear button beside the mark. Clear the value here."
       },
       {
+        "name": "variant",
+        "type": "'outlined' | 'filled'",
+        "required": false,
+        "default": "'outlined'",
+        "description": "13.0: `outlined` is the form field (an outline on surface-container-low). `filled` is a\nborderless pill on surface-container, for search boxes and message composers."
+      },
+      {
         "name": "style",
         "type": "StyleProp<ViewStyle>",
         "required": false,
@@ -3917,6 +4167,14 @@
         "inherited": "TextField"
       },
       {
+        "name": "variant",
+        "type": "'outlined' | 'filled'",
+        "required": false,
+        "default": "'outlined'",
+        "description": "13.0: `outlined` is the form field (an outline on surface-container-low). `filled` is a\nborderless pill on surface-container, for search boxes and message composers.",
+        "inherited": "TextField"
+      },
+      {
         "name": "style",
         "type": "StyleProp<ViewStyle>",
         "required": false,
@@ -3928,7 +4186,7 @@
   "SearchField": {
     "file": "components/inputs.tsx",
     "extends": [
-      "Omit<TextFieldProps, 'label' | 'clearable' | 'generated' | 'onAcceptSuggestion' | 'onClearSuggestion'>"
+      "Omit<TextFieldProps, 'label' | 'clearable' | 'generated' | 'onAcceptSuggestion' | 'onClearSuggestion' | 'variant'>"
     ],
     "props": [
       {
@@ -4268,6 +4526,14 @@
         "type": "() => void",
         "required": false,
         "description": "12.5: with `generated`, shows a clear button beside the mark. Clear the value here.",
+        "inherited": "TextField"
+      },
+      {
+        "name": "variant",
+        "type": "'outlined' | 'filled'",
+        "required": false,
+        "default": "'outlined'",
+        "description": "13.0: `outlined` is the form field (an outline on surface-container-low). `filled` is a\nborderless pill on surface-container, for search boxes and message composers.",
         "inherited": "TextField"
       },
       {
@@ -5875,6 +6141,14 @@
         "type": "() => void",
         "required": false,
         "description": "12.5: with `generated`, shows a clear button beside the mark. Clear the value here.",
+        "inherited": "TextField"
+      },
+      {
+        "name": "variant",
+        "type": "'outlined' | 'filled'",
+        "required": false,
+        "default": "'outlined'",
+        "description": "13.0: `outlined` is the form field (an outline on surface-container-low). `filled` is a\nborderless pill on surface-container, for search boxes and message composers.",
         "inherited": "TextField"
       },
       {
@@ -8334,7 +8608,7 @@
       },
       {
         "name": "elevation",
-        "type": "0 | 1 | 2 | 3",
+        "type": "0 | 0.5 | 1 | 2 | 3",
         "required": false,
         "default": "0",
         "description": ""

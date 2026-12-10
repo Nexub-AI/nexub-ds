@@ -77,7 +77,8 @@ describe('TextField', () => {
     expect(input.props.editable).toBe(false);
     expect(input.props.readOnly).toBe(true);
     expect(screen.queryByRole('button', { name: 'Clear' })).toBeNull();
-    expect(nodes().map(style).some((s) => s.backgroundColor === roles['surface-container-low'])).toBe(true);
+    // 13.0: one tier quieter than the editable field's surface-container-low.
+    expect(nodes().map(style).some((s) => s.backgroundColor === roles['surface-container'])).toBe(true);
   });
 
   it('clearable fires onChangeText("") then onClear', async () => {

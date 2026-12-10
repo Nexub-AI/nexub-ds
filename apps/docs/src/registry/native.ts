@@ -155,7 +155,11 @@ import { Send } from '@nexub/icons/native';
     name: 'Avatar',
     preview: 'avatar',
     differences: [],
-    code: `<Avatar src={user.photo} name={user.name} size="lg" status="online" />`,
+    code: `<Avatar src={user.photo} name={user.name} person={user.id} size="lg" status="online" ring="new" />`,
+    notes: [
+      '13.0: `person` takes a stable id and gives the initials that person\'s hue (`personHue(id)`, the same hash as web). Sizes are 22 / 32 / 40 / 48 / 58pt.',
+      '`ring` draws a 2.5pt ring with a 2.5pt gap outside the avatar box; `ringColor` is the colour behind the avatar, used to cut the status dot out of it.',
+    ],
   },
   'avatar-group': {
     name: 'AvatarGroup',
