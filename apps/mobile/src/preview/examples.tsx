@@ -37,6 +37,10 @@ import {
   ButtonGroup,
   Card,
   Carousel,
+  CountBadge,
+  ListRow,
+  MessageBubble,
+  MessageGroup,
   Checkbox,
   Chip,
   Coachmark,
@@ -317,6 +321,15 @@ export const EXAMPLES: Examples = {
       );
     },
   ],
+  'count-badge': [
+    () => (
+      <Inline gap="4">
+        <CountBadge count={3} />
+        <CountBadge count={42} />
+        <CountBadge count={240} accessibilityLabel="240 unread messages" />
+      </Inline>
+    ),
+  ],
   badge: [
     () => (
       <Inline>
@@ -343,6 +356,14 @@ export const EXAMPLES: Examples = {
         <Avatar name="Asha Rao" size="lg" badge />
         <Avatar name="Leo Tan" />
         <Avatar name="Mia Chen" size="sm" />
+      </Inline>
+    ),
+    () => (
+      <Inline gap="4">
+        <Avatar name="Asha Rao" person="asha@nexub.com" size="lg" ring="new" status="online" />
+        <Avatar name="Leo Tan" person="leo@nexub.com" size="lg" ring="seen" />
+        <Avatar name="Mia Chen" person="mia@nexub.com" size="md" />
+        <Avatar name="Sam Ito" person="sam@nexub.com" size="xs" />
       </Inline>
     ),
   ],
@@ -433,6 +454,7 @@ export const EXAMPLES: Examples = {
   'text-field': [
     () => <TextField label="Full name" placeholder="As on your ID" textContentType="name" autoComplete="name" />,
     () => <TextField label="Email" keyboardType="email-address" autoCapitalize="none" error="Enter a valid email address" defaultValue="asha@" />,
+    () => <TextField label="Message" variant="filled" placeholder="Write a message" />,
   ],
   'password-input': [() => <PasswordInput label="Password" helperText="At least 12 characters" />],
   'search-field': [() => <SearchField placeholder="Search transactions" />],
@@ -672,6 +694,71 @@ export const EXAMPLES: Examples = {
         </Inline>
       </Card>
     ),
+  ],
+  'list-row': [
+    () => (
+      <View>
+        <ListRow
+          title="Asha Rao"
+          secondary="Sounds good, see you at 6"
+          meta="9:41"
+          unread
+          badge={2}
+          leading={<Avatar name="Asha Rao" person="asha@nexub.com" size="lg" status="online" />}
+          onPress={() => {}}
+        />
+        <ListRow
+          title="Design crit"
+          secondary="Leo: shared a file"
+          meta="Yesterday"
+          unread
+          leading={<Avatar name="Design crit" person="crit" size="lg" />}
+          onPress={() => {}}
+        />
+        <ListRow
+          title="Mia Chen"
+          secondary="You: Thanks!"
+          meta="Mon"
+          leading={<Avatar name="Mia Chen" person="mia@nexub.com" size="lg" />}
+          onPress={() => {}}
+        />
+      </View>
+    ),
+    () => (
+      <View>
+        <ListRow title="Leo Tan" secondary="On my way" meta="9:12" selected leading={<Avatar name="Leo Tan" person="leo@nexub.com" size="lg" />} onPress={() => {}} />
+        <ListRow title="Sam Ito" secondary="Voice message" meta="8:30" leading={<Avatar name="Sam Ito" person="sam@nexub.com" size="lg" />} onPress={() => {}} />
+      </View>
+    ),
+  ],
+  'message-bubble': [
+    () => (
+      <Stack gap="3">
+        <MessageGroup from="other" avatar={<Avatar name="Asha Rao" person="asha@nexub.com" size="sm" />}>
+          <MessageBubble from="other">Are we still on for dinner?</MessageBubble>
+          <MessageBubble from="other" time="9:40" reactions={[{ emoji: '❤️', count: 2 }]}>
+            I booked the place by the river
+          </MessageBubble>
+        </MessageGroup>
+        <MessageGroup from="user">
+          <MessageBubble from="user">Yes! 7pm works</MessageBubble>
+          <MessageBubble from="user" time="9:41">See you there</MessageBubble>
+        </MessageGroup>
+      </Stack>
+    ),
+    function RichMessages() {
+      const [playing, setPlaying] = useState(false);
+      return (
+        <Stack gap="3">
+          <MessageBubble from="other" file={{ name: 'Itinerary.pdf', detail: '240 KB · PDF', onPress: () => {} }} time="9:30" />
+          <MessageBubble
+            from="user"
+            voice={{ duration: 42, progress: 0.4, playing, onPlayPause: () => setPlaying(!playing) }}
+            time="9:31"
+          />
+        </Stack>
+      );
+    },
   ],
   'list-item': [
     () => (

@@ -78,6 +78,12 @@ const CASES: Record<string, Case> = {
   // Display
   Amount: { props: { value: 12.5, currency: 'USD' } },
   Badge: { props: { children: 'New' } },
+  CountBadge: { props: { count: 3 }, a11y: ['text', '3 unread'] },
+  MessageBubble: { props: { from: 'other', name: 'Ada', children: 'Hello', time: '9:41' }, a11y: 'Ada: Hello, 9:41' },
+  MessageGroup: {
+    props: { from: 'user', children: <Lib.MessageBubble from="user">Hi</Lib.MessageBubble> },
+    a11y: 'You said: Hi',
+  },
   Avatar: { props: { name: 'Ada Lovelace' }, a11y: ['image', 'Ada Lovelace'] },
   AvatarGroup: { props: { children: [<Lib.Avatar key="a" name="Ada" />] }, a11y: ['image', 'Ada'] },
   IconChip: { props: { category: 'emerald', accessibilityLabel: 'Savings', children: <Plus /> }, a11y: ['image', 'Savings'] },
@@ -105,6 +111,7 @@ const CASES: Record<string, Case> = {
   // Containers
   Card: { props: { children: t('card') } },
   ListItem: { props: { title: 'Language', onPress: noop }, a11y: ['button', 'Language'] },
+  ListRow: { props: { title: 'Ada', secondary: 'See you', meta: '9:41', onPress: noop }, a11y: ['button', 'Ada, See you, 9:41'] },
   ListSection: { props: { header: 'Account', children: <Lib.ListItem title="Email" /> }, a11y: ['header', 'Account'] },
   Accordion: { props: { title: 'More', children: t('body') }, a11y: ['button', 'More'] },
   // Feedback

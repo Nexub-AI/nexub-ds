@@ -312,7 +312,7 @@ export function EventCalendar({
             const isToday = isSameDay(d, today);
             const label = isToday ? messages.todayDate(fullFmt.format(d)) : fullFmt.format(d);
             const heading = (
-              <Text variant="label-lg" color={isToday ? 'primary' : 'on-surface-variant'} style={{ flex: 1 }}>
+              <Text variant="label-lg" color={isToday ? 'primary-text' : 'on-surface-variant'} style={{ flex: 1 }}>
                 {fullFmt.format(d)}
               </Text>
             );
