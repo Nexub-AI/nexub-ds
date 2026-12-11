@@ -1,5 +1,18 @@
 # @nexub/marketing
 
+## 13.0.0
+
+### Patch Changes
+
+- Updated dependencies [c54be2d]
+- Updated dependencies [f1bbbc5]
+- Updated dependencies [1761679]
+  - @nexub/tokens@13.0.0
+  - @nexub/themes@13.0.0
+  - @nexub/react@13.0.0
+  - @nexub/patterns@13.0.0
+  - @nexub/icons@13.0.0
+
 ## 12.10.2
 
 ## 12.10.1

@@ -1,5 +1,12 @@
 # @nexub/diagram
 
+## 13.0.0
+
+### Patch Changes
+
+- Updated dependencies [f1bbbc5]
+  - @nexub/react@13.0.0
+
 ## 12.10.2
 
 ## 12.10.1
