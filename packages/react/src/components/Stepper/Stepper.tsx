@@ -100,7 +100,7 @@ export const Stepper = React.forwardRef<HTMLElement, StepperProps>(function Step
                 (done && !isCurrent
                   ? 'bg-[var(--color-primary)] text-[var(--color-on-primary)]'
                   : isCurrent
-                    ? 'border-2 border-[var(--color-primary)] bg-[var(--color-surface)] text-[var(--color-primary)]'
+                    ? 'border-2 border-[var(--color-primary)] bg-[var(--color-surface)] text-[var(--color-primary-text)]'
                     : 'border-2 border-[var(--color-outline-variant)] bg-[var(--color-surface)] text-[var(--color-on-surface-muted)]'),
               )}
             >

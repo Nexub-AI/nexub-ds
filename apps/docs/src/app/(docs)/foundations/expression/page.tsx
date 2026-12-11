@@ -161,16 +161,19 @@ export default function ExpressionPage() {
 
       <Section id="setup" title="Turn it on">
         <Prose>
-          Since 5.0, Vivid is the default: <code>ThemeProvider</code> sets <code>data-expression=&quot;vivid&quot;</code> on{' '}
-          <code>&lt;html&gt;</code> when the app has not set one. Import the stylesheet after your theme files, and set the
-          attribute in your server HTML too so the first paint is already Vivid.
+          Since 13.0, Vivid is for marketing surfaces only and Calm is the default: <code>ThemeProvider</code> sets{' '}
+          <code>data-expression=&quot;calm&quot;</code> on <code>&lt;html&gt;</code> when the app has not set one (5.0 to 12.x
+          defaulted to Vivid). On a marketing site, import the stylesheet after your theme files and set the attribute in
+          your server HTML too, so the first paint is already Vivid.
         </Prose>
-        <CodeBlock lang="css" code={`@import "@nexub/themes/vivid";   /* after your theme files */`} />
-        <CodeBlock lang="html" code={`<html data-expression="vivid">   <!-- the default from 5.0 -->
-<html data-expression="calm">    <!-- keep the Calm look -->`} />
+        <CodeBlock lang="css" code={`@import "@nexub/themes/vivid";   /* marketing surfaces only, after your theme files */`} />
+        <CodeBlock lang="html" code={`<html data-expression="calm">    <!-- the default from 13.0: product UI -->
+<html data-expression="vivid">   <!-- a marketing site -->`} />
         <Prose>
-          Or pass <code>defaultExpression=&quot;calm&quot;</code> to <code>ThemeProvider</code>. Without ThemeProvider, set the
-          attribute yourself; a <code>&lt;section data-expression=&quot;vivid&quot;&gt;</code> still opts in one area of a Calm app.
+          Or pass <code>defaultExpression=&quot;vivid&quot;</code> to <code>ThemeProvider</code> on a marketing site. A{' '}
+          <code>&lt;section data-expression=&quot;vivid&quot;&gt;</code> still opts in one hero or campaign area. Product UI gets
+          no gradient fills on buttons, no glow shadows and no gradient rings: use <code>--color-primary</code>, an Avatar{' '}
+          <code>ring=&quot;new&quot;</code> and no glow instead.
         </Prose>
       </Section>
 

@@ -26,12 +26,14 @@ test('neutrals are the built surfaces, nothing else', () => {
   assert.ok(JSON.stringify(neutrals).length < 4000, 'the client prop stays small');
 });
 
-test('pairs follow the seed tests: on-accent, on-container, accent on every surface, inverse', () => {
+test('pairs follow the seed tests: on-accent, on-container, accent as text on every surface, inverse', () => {
   const primary = checkPairs('#e4572e', 'primary', 'standard', 'light', neutrals);
   assert.deepEqual(primary.map((c) => c.id), [
     'on-primary/primary',
     'on-primary-container/primary-container',
-    ...SURFACE_ROLES.map((s) => `primary/${s}`),
+    ...SURFACE_ROLES.map((s) => `primary-text/${s}`),
+    'primary/surface',
+    'primary/surface-container-low',
     'inverse-primary/inverse-surface',
   ]);
   assert.equal(primary.at(-1)!.min, 3);
@@ -44,7 +46,7 @@ test('ratios are the seed roles against the built surfaces', () => {
   const roles = createSeedRoles('#0f9d58', { contrast: 'medium' }).dark;
   const [onAccent, , onSurface] = checkPairs('#0f9d58', 'primary', 'medium', 'dark', neutrals);
   assert.equal(onAccent!.ratio, contrastRatio(roles['on-primary']!, roles.primary!));
-  assert.equal(onSurface!.ratio, contrastRatio(roles.primary!, native.color.roles.medium.dark.surface));
+  assert.equal(onSurface!.ratio, contrastRatio(roles['primary-text']!, native.color.roles.medium.dark.surface));
   assert.equal(onAccent!.pass, onAccent!.ratio >= 4.5);
 });
 
@@ -52,7 +54,7 @@ test('seeds across the wheel pass every pair at every level and scheme', () => {
   for (const seed of ['#e4572e', '#ffeb3b', '#00e5ff', '#808080', '#0a0a0a', '#fafafa', '#7b1fa2'])
     for (const target of ['primary', 'tertiary'] as const) {
       const all = checkAll(seed, target, neutrals);
-      assert.equal(all.total, 6 * (target === 'primary' ? 12 : 11));
+      assert.equal(all.total, 6 * (target === 'primary' ? 14 : 11));
       assert.deepEqual(all.failures.map((f) => `${seed} ${f.level}/${f.scheme} ${f.id}`), []);
     }
 });
@@ -60,10 +62,10 @@ test('seeds across the wheel pass every pair at every level and scheme', () => {
 test('the live summary is one sentence per state, short #rgb expanded', () => {
   const checks = checkPairs('#f80', 'primary', 'standard', 'light', neutrals);
   const text = summary('#f80', 'light', 'standard', checks, checkAll('#f80', 'primary', neutrals));
-  assert.match(text, /^#ff8800, light, standard contrast: 12 of 12 pairs pass WCAG 2\. All 72 checks pass/);
+  assert.match(text, /^#ff8800, light, standard contrast: 14 of 14 pairs pass WCAG 2\. All 84 checks pass/);
   assert.match(
-    summary('#f80', 'dark', 'high', checks, { total: 72, passed: 70 }),
-    /2 of 72 checks fail across every level and scheme\.$/,
+    summary('#f80', 'dark', 'high', checks, { total: 84, passed: 82 }),
+    /2 of 84 checks fail across every level and scheme\.$/,
   );
 });
 

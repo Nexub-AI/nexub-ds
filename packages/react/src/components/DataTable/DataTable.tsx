@@ -1023,7 +1023,7 @@ export function DataTable<TData>({
                       'relative inline-flex size-6 shrink-0 items-center justify-center rounded-shape-min hover:bg-[var(--color-surface-container-high)]',
                       filterValue === undefined
                         ? 'text-[var(--color-on-surface-variant)]'
-                        : 'text-[var(--color-primary)]',
+                        : 'text-[var(--color-primary-text)]',
                     )}
                   >
                     <Filter size="xs" aria-hidden="true" />

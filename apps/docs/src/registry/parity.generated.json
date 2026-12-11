@@ -115,6 +115,71 @@
     "onPurpose": [],
     "nativeOnly": []
   },
+  "count-badge": {
+    "web": "CountBadge",
+    "native": "CountBadge",
+    "shared": [
+      "count",
+      "max"
+    ],
+    "webOnly": [
+      "label",
+      "showZero"
+    ],
+    "onPurpose": [],
+    "nativeOnly": []
+  },
+  "list-row": {
+    "web": "ListRow",
+    "native": "ListRow",
+    "shared": [
+      "badge",
+      "disabled",
+      "leading",
+      "meta",
+      "secondary",
+      "selected",
+      "title",
+      "unread"
+    ],
+    "webOnly": [
+      "href"
+    ],
+    "onPurpose": [],
+    "nativeOnly": [
+      "onLongPress",
+      "onPress"
+    ]
+  },
+  "message-bubble": {
+    "web": "MessageBubble",
+    "native": "MessageBubble",
+    "shared": [
+      "children",
+      "from",
+      "messages",
+      "name",
+      "reactions",
+      "time"
+    ],
+    "webOnly": [
+      "avatar",
+      "collapse",
+      "grouped",
+      "meta",
+      "onRetry",
+      "status",
+      "variant"
+    ],
+    "onPurpose": [],
+    "nativeOnly": [
+      "file",
+      "image",
+      "onReactionsPress",
+      "tail",
+      "voice"
+    ]
+  },
   "avatar": {
     "web": "Avatar",
     "native": "Avatar",
@@ -124,6 +189,9 @@
       "category",
       "fallback",
       "name",
+      "person",
+      "ring",
+      "ringColor",
       "size",
       "src",
       "status"
@@ -241,7 +309,8 @@
       "showCount",
       "size",
       "trailingAddon",
-      "trailingIcon"
+      "trailingIcon",
+      "variant"
     ],
     "webOnly": [],
     "onPurpose": [],
@@ -290,7 +359,8 @@
       "size",
       "trailing",
       "trailingAddon",
-      "trailingIcon"
+      "trailingIcon",
+      "variant"
     ]
   },
   "password-input": {
@@ -309,6 +379,7 @@
       "showCount",
       "size",
       "trailingAddon",
+      "variant",
       "visible"
     ],
     "webOnly": [],
@@ -341,7 +412,9 @@
       "size",
       "trailingAddon"
     ],
-    "webOnly": [],
+    "webOnly": [
+      "variant"
+    ],
     "onPurpose": [
       "clearable"
     ],
@@ -375,7 +448,8 @@
       "size",
       "trailingAddon",
       "trailingIcon",
-      "value"
+      "value",
+      "variant"
     ],
     "webOnly": [],
     "onPurpose": [],
@@ -1014,7 +1088,9 @@
       "trailingIcon",
       "value"
     ],
-    "webOnly": [],
+    "webOnly": [
+      "variant"
+    ],
     "onPurpose": [
       "showCount"
     ],
@@ -1242,7 +1318,8 @@
       "streaming",
       "trailing",
       "trailingAddon",
-      "trailingIcon"
+      "trailingIcon",
+      "variant"
     ]
   },
   "countdown": {

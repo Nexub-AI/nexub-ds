@@ -125,3 +125,55 @@ describe('Avatar status change (10.5)', () => {
     expect(dot(container)).toHaveClass('nx-tick', 'bg-[var(--color-error)]');
   });
 });
+
+describe('Avatar 13.0', () => {
+  it('person picks a stable hue from personHue', () => {
+    // personHue('alice@nexub.com') === 5
+    render(<Avatar name="Alice" person="alice@nexub.com" category="violet" />);
+    const avatar = screen.getByRole('img', { name: 'Alice' });
+    expect(avatar).toHaveAttribute('data-person', '5');
+    expect(avatar).toHaveClass('bg-[var(--color-person-5-container)]', 'text-[var(--color-on-person-5-container)]');
+    // person wins over category
+    expect(avatar).not.toHaveAttribute('data-category');
+  });
+
+  it('without person, nothing changes', () => {
+    render(<Avatar name="Alice" />);
+    expect(screen.getByRole('img')).not.toHaveAttribute('data-person');
+  });
+
+  it('the status dot is not clipped: the avatar box does not hide overflow', () => {
+    const { container } = render(<Avatar name="Ada" status="online" size="xs" />);
+    const root = screen.getByRole('img');
+    expect(root).not.toHaveClass('overflow-hidden');
+    const dot = container.querySelector('.rounded-full.absolute')!;
+    expect(dot.parentElement).toBe(root);
+    expect(dot).toHaveClass('bg-[var(--color-online)]');
+    expect(dot.className).toContain('var(--avatar-ring-color,var(--color-surface-container-low))');
+  });
+
+  it('ring draws a story ring: new and seen', () => {
+    const { rerender } = render(<Avatar name="Ada" ring="new" />);
+    expect(screen.getByRole('img')).toHaveAttribute('data-ring', 'new');
+    expect(screen.getByRole('img').className).toContain('var(--color-ring-new)');
+    rerender(<Avatar name="Ada" ring="seen" />);
+    expect(screen.getByRole('img').className).toContain('var(--color-outline-variant)');
+    rerender(<Avatar name="Ada" ring="none" />);
+    expect(screen.getByRole('img')).not.toHaveAttribute('data-ring');
+  });
+
+  it('ringColor sets the surface behind through the CSSOM', () => {
+    const { rerender } = render(<Avatar name="Ada" status="online" ringColor="var(--color-surface)" />);
+    const root = screen.getByRole('img');
+    expect(root.style.getPropertyValue('--avatar-ring-color')).toBe('var(--color-surface)');
+    rerender(<Avatar name="Ada" status="online" />);
+    expect(root.style.getPropertyValue('--avatar-ring-color')).toBe('');
+  });
+
+  it('sizes are 22 / 32 / 40 / 48 / 58px', () => {
+    const { rerender } = render(<Avatar name="Ada" size="xs" />);
+    expect(screen.getByRole('img')).toHaveClass('h-[1.375rem]');
+    rerender(<Avatar name="Ada" size="xl" />);
+    expect(screen.getByRole('img')).toHaveClass('h-[3.625rem]');
+  });
+});

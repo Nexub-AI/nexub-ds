@@ -63,7 +63,25 @@ describe('NavigationRail sliding pill (10.5)', () => {
     expect(container.querySelectorAll('[data-nx="rail-indicator"]')).toHaveLength(1);
     expect(screen.getByRole('navigation').style.getPropertyValue('--nx-ind-o')).toBe('1');
     const pill = container.querySelector('[data-nx="rail-pill"][data-active]')!;
-    expect(pill).toHaveClass('bg-[var(--nav-active-bg,var(--color-secondary-container))]', 'group-data-[nx-indicator=ready]/rail:bg-transparent');
+    expect(pill).toHaveClass(
+      'bg-[var(--nav-active-bg,light-dark(var(--color-surface-container-low),var(--color-surface-container-highest)))]',
+      'group-data-[nx-indicator=ready]/rail:bg-transparent',
+    );
+  });
+});
+
+describe('NavigationRail 13.0', () => {
+  it('active pill: surface-container-low with elevation-0-5 in light, surface-container-highest in dark; label-sm', () => {
+    const { container } = render(
+      <NavigationRail.Root>
+        <NavigationRail.Item href="/a" icon={<svg />} label="Home" active />
+        <NavigationRail.Item href="/b" icon={<svg />} label="Pay" />
+      </NavigationRail.Root>,
+    );
+    const pill = container.querySelector('[data-nx="rail-pill"][data-active]')!;
+    expect(pill).toHaveClass('shadow-[var(--elevation-0-5)]', 'text-[var(--nav-active-fg,var(--color-on-surface))]');
+    expect(container.querySelector('[data-nx="rail-indicator"]')!.className).toContain('var(--elevation-0-5)');
+    expect(screen.getByText('Home')).toHaveClass('text-label-sm');
   });
 });
 

@@ -55,3 +55,13 @@ describe('FilterChip 10.4 consistent controls', () => {
     expect(screen.getByText('3')).toHaveClass('tabular-nums');
   });
 });
+
+describe('FilterChip 13.0', () => {
+  it('selected is primary-container without a border; unselected has a 1px outline-variant border', () => {
+    const { rerender } = render(<FilterChip selected>Open</FilterChip>);
+    const shell = () => screen.getByRole('button').parentElement!;
+    expect(shell()).toHaveClass('bg-[var(--color-primary-container)]', 'text-[var(--color-on-primary-container)]', 'border-transparent');
+    rerender(<FilterChip>Open</FilterChip>);
+    expect(shell()).toHaveClass('border', 'border-[var(--color-outline-variant)]');
+  });
+});

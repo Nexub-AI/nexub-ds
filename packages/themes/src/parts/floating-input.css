@@ -17,7 +17,7 @@
   font-size: var(--type-body-md-size);
   line-height: var(--type-body-md-lineHeight);
 }
-.nx-float-field > input:focus + label { color: var(--color-primary); }
+.nx-float-field > input:focus + label { color: var(--color-primary-text, var(--color-primary)); }
 .nx-float-field > input[aria-invalid='true'] + label { color: var(--color-error); }
 @media (prefers-reduced-motion: no-preference) {
   .nx-float-field > label {

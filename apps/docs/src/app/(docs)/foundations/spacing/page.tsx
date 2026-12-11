@@ -30,7 +30,7 @@ export default function SpacingPage() {
             const name = String(n).replace('.', '-');
             return (
               <div key={n} className="flex items-center gap-4 border-b border-outline-variant py-1.5">
-                <code className="w-30 shrink-0 font-mono text-label-sm text-primary">--spacing-{name}</code>
+                <code className="w-30 shrink-0 font-mono text-label-sm text-primary-text">--spacing-{name}</code>
                 <code className="w-14 shrink-0 font-mono text-label-sm text-on-surface-muted">{px}px</code>
                 <div
                   className="h-4 min-w-0.5 rounded-xs bg-primary opacity-70"

@@ -51,7 +51,7 @@ function Pair({ bg, fg, label }: { bg: string; fg: string; label: string }) {
       style={{ background: `var(--color-${bg})`, color: `var(--color-${fg})` }}
     >
       <div className="font-semibold">{label}</div>
-      <div className={mono + ' opacity-90'}>--color-{bg}</div>
+      <div className={mono}>--color-{bg}</div>
     </div>
   );
 }
@@ -78,8 +78,12 @@ color: var(--color-on-surface);
 
       <h2>Surfaces</h2>
       <p>
-        In-flow content steps through the container tiers; floating layers (menus, dialogs) use{' '}
-        <code>surface-elevated</code>, which is lighter than the page in dark mode.
+        <strong>Calm Depth</strong> (13.0): content separates by tone, not lines. In light the page (
+        <code>surface</code>) is one step toned and cards (<code>surface-container-low</code>) are white; in
+        dark (Graphite) the page is a neutral grey and each layer is a visible step lighter: page, then cards,
+        then fields (<code>surface-container</code>). Hover is <code>-high</code>, selected navigation is{' '}
+        <code>-highest</code>, a selected list row is <code>selected</code>. Floating layers (menus, dialogs)
+        use <code>surface-elevated</code>.
       </p>
       <div className={grid}>
         {surfaces.map((s) => (
@@ -106,7 +110,7 @@ color: var(--color-on-surface);
           ['on-surface', 'Primary text'],
           ['on-surface-variant', 'Secondary text'],
           ['on-surface-muted', 'Tertiary text (still ≥ 4.5:1 on every container)'],
-          ['primary', 'Links'],
+          ['primary-text', 'Links and selected labels (primary as text)'],
         ].map(([role, label]) => (
           <div key={role} className="flex gap-3 items-baseline">
             <span className="min-w-0 sm:min-w-80" style={{ color: `var(--color-${role})` }}>{label}</span>
@@ -122,6 +126,39 @@ color: var(--color-on-surface);
           <code className={mono}>--color-outline-variant (hairlines, dividers)</code>
         </div>
       </div>
+
+      <p>
+        The primary is a fill with white text in both schemes. On a surface, as text or an icon, use{' '}
+        <code>primary-text</code>: in dark the fill is too deep to read as text on a card.
+      </p>
+
+      <h2>People</h2>
+      <p>
+        Every person gets one stable colour for their avatar, status ring and message tint: a soft tint with
+        a deep ink of the same hue, so a face never reads as a button. <code>personHue(id)</code> from{' '}
+        <code>@nexub/react</code> and <code>@nexub/react-native</code> picks 1–8 (FNV-1a of the id), so the
+        same person has the same colour in every Nexub app. No gradients.
+      </p>
+      <CodeBlock lang="css" code={`background: var(--color-person-3-container);
+color: var(--color-on-person-3-container);   /* ≥ 4.5:1; high contrast pushes it further */
+border-color: var(--color-person-3);          /* the solid accent: rings, chart dots */`} />
+      <div className={grid}>
+        {Array.from({ length: 8 }, (_, i) => i + 1).map((n) => (
+          <div
+            key={n}
+            className="flex items-center gap-3 rounded-shape-field px-3.5 py-3"
+            style={{ background: `var(--color-person-${n}-container)`, color: `var(--color-on-person-${n}-container)` }}
+          >
+            <span className="size-3 rounded-full" style={{ background: `var(--color-person-${n})` }} />
+            <span className={mono}>person-{n}</span>
+          </div>
+        ))}
+      </div>
+      <p>
+        Status colours: <code>--color-online</code> (presence dot), <code>--color-like</code> (hearts),{' '}
+        <code>--color-bubble-out</code> (outgoing messages; a calmer blue in dark), <code>--color-ring-new</code>{' '}
+        (an unseen story) and <code>--color-edge</code> (the dark-mode card edge; transparent in light).
+      </p>
 
       <h2>Contrast levels</h2>
       <p>

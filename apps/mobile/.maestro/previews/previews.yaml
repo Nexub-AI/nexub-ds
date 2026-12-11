@@ -331,6 +331,21 @@ appId: ai.nexub.mobile
 - retry:
     maxRetries: 1
     commands:
+      - openLink: nexub://preview/count-badge?ex=0
+      - runFlow:
+          when:
+            visible: "Open"
+          commands:
+            - tapOn: "Open"
+      - extendedWaitUntil:
+          visible:
+            id: "preview-ready-count-badge-0"
+          timeout: 15000
+- waitForAnimationToEnd
+- takeScreenshot: count-badge--0--${maestro.platform}
+- retry:
+    maxRetries: 1
+    commands:
       - openLink: nexub://preview/avatar?ex=0
       - runFlow:
           when:
@@ -343,6 +358,21 @@ appId: ai.nexub.mobile
           timeout: 15000
 - waitForAnimationToEnd
 - takeScreenshot: avatar--0--${maestro.platform}
+- retry:
+    maxRetries: 1
+    commands:
+      - openLink: nexub://preview/avatar?ex=1
+      - runFlow:
+          when:
+            visible: "Open"
+          commands:
+            - tapOn: "Open"
+      - extendedWaitUntil:
+          visible:
+            id: "preview-ready-avatar-1"
+          timeout: 15000
+- waitForAnimationToEnd
+- takeScreenshot: avatar--1--${maestro.platform}
 - retry:
     maxRetries: 1
     commands:
@@ -463,6 +493,21 @@ appId: ai.nexub.mobile
           timeout: 15000
 - waitForAnimationToEnd
 - takeScreenshot: text-field--1--${maestro.platform}
+- retry:
+    maxRetries: 1
+    commands:
+      - openLink: nexub://preview/text-field?ex=2
+      - runFlow:
+          when:
+            visible: "Open"
+          commands:
+            - tapOn: "Open"
+      - extendedWaitUntil:
+          visible:
+            id: "preview-ready-text-field-2"
+          timeout: 15000
+- waitForAnimationToEnd
+- takeScreenshot: text-field--2--${maestro.platform}
 - retry:
     maxRetries: 1
     commands:
@@ -838,6 +883,66 @@ appId: ai.nexub.mobile
           timeout: 15000
 - waitForAnimationToEnd
 - takeScreenshot: card--0--${maestro.platform}
+- retry:
+    maxRetries: 1
+    commands:
+      - openLink: nexub://preview/list-row?ex=0
+      - runFlow:
+          when:
+            visible: "Open"
+          commands:
+            - tapOn: "Open"
+      - extendedWaitUntil:
+          visible:
+            id: "preview-ready-list-row-0"
+          timeout: 15000
+- waitForAnimationToEnd
+- takeScreenshot: list-row--0--${maestro.platform}
+- retry:
+    maxRetries: 1
+    commands:
+      - openLink: nexub://preview/list-row?ex=1
+      - runFlow:
+          when:
+            visible: "Open"
+          commands:
+            - tapOn: "Open"
+      - extendedWaitUntil:
+          visible:
+            id: "preview-ready-list-row-1"
+          timeout: 15000
+- waitForAnimationToEnd
+- takeScreenshot: list-row--1--${maestro.platform}
+- retry:
+    maxRetries: 1
+    commands:
+      - openLink: nexub://preview/message-bubble?ex=0
+      - runFlow:
+          when:
+            visible: "Open"
+          commands:
+            - tapOn: "Open"
+      - extendedWaitUntil:
+          visible:
+            id: "preview-ready-message-bubble-0"
+          timeout: 15000
+- waitForAnimationToEnd
+- takeScreenshot: message-bubble--0--${maestro.platform}
+- retry:
+    maxRetries: 1
+    commands:
+      - openLink: nexub://preview/message-bubble?ex=1
+      - runFlow:
+          when:
+            visible: "Open"
+          commands:
+            - tapOn: "Open"
+      - extendedWaitUntil:
+          visible:
+            id: "preview-ready-message-bubble-1"
+          timeout: 15000
+- waitForAnimationToEnd
+- takeScreenshot: message-bubble--1--${maestro.platform}
 - retry:
     maxRetries: 1
     commands:

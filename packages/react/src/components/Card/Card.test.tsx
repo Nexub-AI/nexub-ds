@@ -97,3 +97,22 @@ describe('Card effects and links', () => {
     expect(link.className).toContain('after:absolute');
   });
 });
+
+describe('Card 13.0 Calm Depth', () => {
+  it('in-flow card: surface-container-low, --color-edge border, elevation-0-5 and the dark top highlight', () => {
+    render(<Card>Card</Card>);
+    const el = screen.getByText('Card');
+    expect(el).toHaveClass(
+      'bg-[var(--card-bg,var(--color-surface-container-low))]',
+      'border',
+      'border-[color:var(--card-border,var(--color-edge))]',
+      'shadow-[var(--elevation-0-5)]',
+    );
+    expect(el.className).toContain('light-dark(transparent,oklch(1_0_0/0.06))');
+  });
+
+  it('glass keeps its own material, without the solid highlight', () => {
+    render(<Card surface="glass">Glass</Card>);
+    expect(screen.getByText('Glass').className).not.toContain('oklch(1_0_0/0.06)');
+  });
+});

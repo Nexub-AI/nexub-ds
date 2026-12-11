@@ -347,7 +347,7 @@ const Dropzone = React.forwardRef<HTMLDivElement, FileUploadDropzoneProps>(
           ) : (
             (children ?? (
               <span className={cn('text-body-sm', !disabled && 'text-on-surface-muted')}>
-                <span className={cn('font-semibold', !disabled && 'text-primary')}>{messages.clickToUpload}</span>{' '}
+                <span className={cn('font-semibold', !disabled && 'text-[var(--color-primary-text)]')}>{messages.clickToUpload}</span>{' '}
                 {messages.orDragAndDrop}
               </span>
             ))

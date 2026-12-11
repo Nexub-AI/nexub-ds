@@ -63,7 +63,10 @@ jobs:
     # A passing run took ~58 min (Release build 23–34, previews ~19), so 60
     # cancelled any slow runner. 10.9 adds the pattern screens in dark, high
     # contrast, RTL and large text: 72 more screenshots, about 15 minutes.
-    timeout-minutes: 105
+    # 13.0 (Calm Depth) measured ~107 min without the soak (Release build 32,
+    # previews 32, 204 screenshots), so 105 cut off passing runs after the
+    # screenshot gate; the nightly soak adds ~35 min on top.
+    timeout-minutes: 150
     env:
       CCACHE_DIR: ${{ github.workspace }}/.ccache
       # Path-independent hits, and room for a full React Native build.

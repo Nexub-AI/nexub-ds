@@ -15,8 +15,12 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { scanSource, cssPlan, renderCss, pruneCss } from '../packages/tokens/bin/nexub-usage.mjs';
 
-/** Half of the 11.6 budget for react/styles.css (ROADMAP_12.x.md, 12.1). */
-export const BUDGET = 21900;
+/**
+ * 12.1 set this to half of the 11.6 budget for react/styles.css (21,900 B, ROADMAP_12.x.md).
+ * 13.0 raised it to the measured Calm Depth page (owner decision 2026-12-10): the person and
+ * status colours, the field/card/avatar rules and the new tones add about 1 kB gzip.
+ */
+export const BUDGET = 22900;
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const pkgs = join(root, 'packages');

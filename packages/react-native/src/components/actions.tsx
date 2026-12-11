@@ -25,7 +25,7 @@ const VARIANT: Record<ButtonVariant, [RoleName | undefined, RoleName]> = {
   filled: ['primary', 'on-primary'],
   tonal: ['secondary-container', 'on-secondary-container'],
   outlined: [undefined, 'on-surface'],
-  text: [undefined, 'primary'],
+  text: [undefined, 'primary-text'],
   glass: [undefined, 'on-surface'],
   hero: ['primary', 'on-primary'],
 };
@@ -291,7 +291,7 @@ export function IconButton({
   const theme = useTheme();
   const [bgRole, fgRole] = tone ? TONE_ROLES[tone] : VARIANT[variant];
   const fgSelected: RoleName = selected
-    ? 'primary'
+    ? 'primary-text'
     : variant === 'text' && !tone
       ? 'on-surface-variant'
       : fgRole;
@@ -415,7 +415,7 @@ export function Link({
   ...rest
 }: LinkProps) {
   const { roles, tokens, messages } = useTheme();
-  const color = variant === 'muted' ? 'on-surface-muted' : 'primary';
+  const color = variant === 'muted' ? 'on-surface-muted' : 'primary-text';
   const open = onPress ?? (href ? () => void Linking.openURL(href).catch(() => {}) : undefined);
   return (
     <Pressable

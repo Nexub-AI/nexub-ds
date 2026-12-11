@@ -20,6 +20,15 @@ const entry: ComponentEntry = {
     { name: 'onRetry', type: '() => void', required: false, description: 'With `status="error"`, adds a Retry button.' },
     { name: 'collapse', type: 'number | false', default: 'false', required: false, description: '12.2: clamp the content to this many lines. Only when it is taller does a "Read more" / "Show less" toggle appear, with a fade at the clamped edge. Keep MessageActions outside a collapsed bubble, or the clamp hides it.' },
     { name: 'messages', type: 'Partial<MessageStrings>', required: false, description: 'Local string overrides, including `readMore`, `showLess`, `showAll` and `moreActions` (12.2).' },
+    { name: 'variant', type: "'text' | 'image' | 'file' | 'voice'", default: "'text'", required: false, description: '13.0: the content. `image`: an `<img>` child fills the bubble, clipped by its corners (tail kept). `file`: a `MessageFile` child. `voice`: a `MessageVoice` child.' },
+    { name: 'grouped', type: "'first' | 'middle' | 'last'", required: false, description: '13.0: the bubble\'s place in a run from one sender. The name shows on the first; the avatar, the 4px tail corner and `time` on the last. Leave unset for a lone bubble.' },
+    { name: 'time', type: 'ReactNode', required: false, description: '13.0: under the bubble, e.g. "09:41". A run of grouped bubbles shares one, under the last.' },
+    { name: 'reactions', type: '{ emoji: string; count?: number; label?: string }[]', required: false, description: '13.0: a small pill over the bottom edge (surface-elevated, elevation-1), read as "Reactions: Heart 2". Hearts are drawn in `--color-like`.' },
+    { name: 'MessageFile fileName / size', type: 'string', required: false, description: '13.0: a file card for `variant="file"`: an icon tile, the name and the formatted size.' },
+    { name: 'MessageFile href / onDownload', type: 'string / () => void', required: false, description: 'The download link (unsafe URLs are dropped) or a download button. Named "Download Q3 report.pdf".' },
+    { name: 'MessageVoice duration', type: 'string', required: false, description: '13.0: a voice message for `variant="voice"`. Required: the formatted length, e.g. "0:42".' },
+    { name: 'MessageVoice waveform / progress', type: 'number[] / number', required: false, description: 'Bar heights (0–1; a default shape without it) and how much has played (0–1). Played bars are on-primary-container, the rest outline-variant.' },
+    { name: 'MessageVoice playing / onPlayToggle', type: 'boolean / () => void', required: false, description: 'The play / pause button in primary-container; hidden without `onPlayToggle`.' },
     { name: 'MessageActions text', type: 'string', required: false, description: 'Text Copy puts on the clipboard.' },
     { name: 'MessageActions copy', type: 'boolean', default: 'true', required: false, description: 'Set false to hide Copy.' },
     { name: 'MessageActions feedback / defaultFeedback / onFeedback', type: "'up' | 'down' | null", required: false, description: 'Thumbs up/down appear when `onFeedback` is set. Pressing the active one clears it.' },
@@ -56,6 +65,10 @@ const entry: ComponentEntry = {
     {
       title: 'Highlight',
       description: '12.2 (beta): amounts, dates and statuses in running text. A plain span, not `<mark>`, so screen readers do not announce a search highlight.',
+    },
+    {
+      title: 'People chat',
+      description: '13.0: outgoing bubbles in `--color-bubble-out`, incoming on surface-container-low (surface-container in dark), 24px corners with a 4px tail. Grouped bubbles share one time; reactions, an image, a file and a voice message.',
     },
   ],
   usage: {

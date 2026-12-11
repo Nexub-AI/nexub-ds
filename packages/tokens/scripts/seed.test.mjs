@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { LEVELS, ROLES, palettes, tonesAt } from './generate.mjs';
+import { LEVELS, ROLES, palettes, signaturePalettes, tonesAt } from './generate.mjs';
 import { createSeedTheme, createSeedThemeCss } from '../src/seed.js';
 
 const lum = (hex) => {
@@ -42,12 +42,17 @@ test('seeded accents meet the same WCAG pairs as generate.test.mjs, every seed Ã
           };
           const hex = (role) => (theme[`--color-${role}`] ? split(theme[`--color-${role}`])[col] : fixed(role));
           const a = target;
-          const pairs = [
-            [`on-${a}`, a, 4.5],
-            [`on-${a}-container`, `${a}-container`, 4.5],
-            ...SURFACES.map((s) => [a, s, 4.5]),
-            ...(a === 'primary' ? [['inverse-primary', 'inverse-surface', 3]] : []),
-          ];
+          // 13.0: the primary is a fill (white text in both schemes); as text it is primary-text.
+          const pairs =
+            a === 'primary'
+              ? [
+                  ['on-primary', 'primary', 4.5],
+                  ['on-primary-container', 'primary-container', 4.5],
+                  ...SURFACES.map((s) => ['primary-text', s, 4.5]),
+                  ...['surface', 'surface-container-low'].map((s) => ['primary', s, 3]),
+                  ['inverse-primary', 'inverse-surface', 3],
+                ]
+              : [[`on-${a}`, a, 4.5], [`on-${a}-container`, `${a}-container`, 4.5], ...SURFACES.map((s) => [a, s, 4.5])];
           for (const [fg, bg, min] of pairs) {
             const r = ratio(hex(fg), hex(bg));
             if (r < min) failures.push(`${name}/${target}/${level}/${scheme} ${fg} on ${bg}: ${r.toFixed(2)} < ${min}`);
@@ -58,17 +63,18 @@ test('seeded accents meet the same WCAG pairs as generate.test.mjs, every seed Ã
 });
 
 test('the built-in primary seed reproduces roles.css primary tones', () => {
-  const pal = palettes().primary;
-  const theme = createSeedTheme('#0059c8');
-  assert.equal(theme['--color-primary'], `light-dark(${pal[40]}, ${pal[80]})`);
-  assert.equal(theme['--color-on-primary-container'], `light-dark(${pal[10]}, ${pal[90]})`);
+  const pal = signaturePalettes().primary;
+  const theme = createSeedTheme('#0b66d6');
+  assert.equal(theme['--color-primary'], `light-dark(${pal[45]}, ${pal[48]})`);
+  assert.equal(theme['--color-on-primary-container'], `light-dark(${pal[37]}, ${pal[77]})`);
+  assert.equal(theme['--color-primary-text'], `light-dark(${pal[40]}, ${pal[77]})`);
   assert.equal(theme['--color-inverse-primary'], `light-dark(${pal[80]}, ${pal[40]})`);
-  assert.equal(createSeedTheme('#0059c8', { contrast: 'high' })['--color-primary'], `light-dark(${pal[30]}, ${pal[90]})`);
+  assert.equal(createSeedTheme('#0b66d6', { contrast: 'high' })['--color-primary'], `light-dark(${pal[35]}, ${pal[48]})`);
 });
 
 test('roles per target', () => {
   assert.deepEqual(Object.keys(createSeedTheme('#4099f1')), [
-    '--color-primary', '--color-on-primary', '--color-primary-container', '--color-on-primary-container', '--color-inverse-primary',
+    '--color-primary', '--color-on-primary', '--color-primary-container', '--color-on-primary-container', '--color-primary-text', '--color-inverse-primary',
   ]);
   assert.deepEqual(Object.keys(createSeedTheme('#4099f1', { target: 'tertiary' })), [
     '--color-tertiary', '--color-on-tertiary', '--color-tertiary-container', '--color-on-tertiary-container',

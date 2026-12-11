@@ -25,6 +25,8 @@ const Bottom = React.createContext(false);
 /**
  * Navigation for medium-width windows (M3 navigation rail): between TopNav
  * (compact) and Sidebar (expanded). Icons over labels, an active pill behind the icon.
+ * 13.0: the pill is surface-container-low with --elevation-0-5 in light and
+ * surface-container-highest in dark; no coloured bar. `orientation="bottom"` is the phone tab bar.
  */
 const Root = React.forwardRef<HTMLElement, NavigationRailRootProps>(
   ({ className, header, orientation = 'vertical', children, 'aria-label': ariaLabel, ...props }, forwardedRef) => {
@@ -51,7 +53,8 @@ const Root = React.forwardRef<HTMLElement, NavigationRailRootProps>(
         aria-hidden="true"
         data-nx="rail-indicator"
         className={cn(
-          'pointer-events-none absolute left-0 top-0 hidden rounded-full bg-[var(--nav-active-bg,var(--color-secondary-container))]',
+          // 13.0: surface-container-low with --elevation-0-5 in light, surface-container-highest in dark.
+          'pointer-events-none absolute left-0 top-0 hidden rounded-full bg-[var(--nav-active-bg,light-dark(var(--color-surface-container-low),var(--color-surface-container-highest)))] shadow-[var(--elevation-0-5)]',
           'h-[var(--nx-ind-h,0px)] w-[var(--nx-ind-w,0px)] translate-x-[var(--nx-ind-x,0px)] translate-y-[var(--nx-ind-y,0px)] opacity-[var(--nx-ind-o,0)]',
           '[[data-nx-indicator=ready]>&]:block [[data-nx-indicator=ready]>&]:transition-transform [[data-nx-indicator=ready]>&]:duration-spatial-default [[data-nx-indicator=ready]>&]:ease-spatial-default',
         )}
@@ -101,7 +104,7 @@ const Item = React.forwardRef<HTMLAnchorElement, NavigationRailItemProps>(
             'before:transition-opacity before:duration-effects-fast before:ease-effects-fast',
             'group-hover:before:opacity-[var(--state-hover)] group-active:before:opacity-[var(--state-pressed)]',
             active
-              ? 'bg-[var(--nav-active-bg,var(--color-secondary-container))] text-[var(--nav-active-fg,var(--color-on-secondary-container))] group-data-[nx-indicator=ready]/rail:bg-transparent'
+              ? 'bg-[var(--nav-active-bg,light-dark(var(--color-surface-container-low),var(--color-surface-container-highest)))] shadow-[var(--elevation-0-5)] text-[var(--nav-active-fg,var(--color-on-surface))] group-data-[nx-indicator=ready]/rail:bg-transparent group-data-[nx-indicator=ready]/rail:shadow-none'
               : 'text-[var(--color-on-surface-variant)]',
           )}
         >
@@ -123,7 +126,7 @@ const Item = React.forwardRef<HTMLAnchorElement, NavigationRailItemProps>(
         </span>
         <span
           className={cn(
-            'text-label-md transition-[color] duration-effects-fast ease-effects-fast',
+            'text-label-sm transition-[color] duration-effects-fast ease-effects-fast',
             bottom && 'max-w-full truncate',
             active ? 'text-[var(--color-on-surface)]' : 'text-[var(--color-on-surface-variant)]',
           )}

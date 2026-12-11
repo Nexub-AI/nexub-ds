@@ -4,7 +4,7 @@ import * as React from 'react';
 import * as RadixSelect from '@radix-ui/react-select';
 import { Check, ChevronDown, ChevronUp, X } from '@nexub/icons';
 import { cn } from '../../utils/cn.js';
-import { field, fieldFocusVisible, fieldInvalid, fieldReadOnly, type Size } from '../../utils/control.js';
+import { field, fieldFocusVisible, fieldInvalid, fieldReadOnly, type FieldVariant, type Size } from '../../utils/control.js';
 import { COLLISION_PADDING, type SheetProp } from '../../utils/popper.js';
 import { floatingSurface, menuLabel, menuSeparator } from '../../utils/surface.js';
 import { useControllableState } from '../../hooks/useControllableState.js';
@@ -80,10 +80,12 @@ export interface SelectTriggerProps extends RadixSelect.SelectTriggerProps {
   size?: Size;
   /** Shows the value but can't be opened or changed; stays focusable. */
   readOnly?: boolean;
+  /** 13.0: `outlined` (default) or `filled` (a surface-container pill, for search bars only). */
+  variant?: FieldVariant;
 }
 
 const Trigger = React.forwardRef<HTMLButtonElement, SelectTriggerProps>(
-  ({ className, children, invalid, size = 'md', readOnly = false, onKeyDown, ...props }, ref) => {
+  ({ className, children, invalid, size = 'md', readOnly = false, variant = 'outlined', onKeyDown, ...props }, ref) => {
     const ctx = React.useContext(SelectContext);
     const messages = useNexubMessages();
     const innerRef = React.useRef<HTMLButtonElement>(null);
@@ -97,10 +99,13 @@ const Trigger = React.forwardRef<HTMLButtonElement, SelectTriggerProps>(
     const trigger = (
       <RadixSelect.Trigger
         ref={mergedRef}
+        data-variant={variant}
         className={cn(
           'flex w-full items-center justify-between',
           triggerSizes[size],
           field,
+          // 13.0 `variant="filled"`: surface-container, no border at rest, pill corners.
+          variant === 'filled' && 'rounded-full border-transparent hover:border-transparent bg-[var(--field-filled-bg,var(--color-surface-container))]',
           fieldFocusVisible,
           fieldReadOnly,
           // Open reads like focus: the 2px primary border.
