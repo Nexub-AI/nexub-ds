@@ -14,6 +14,7 @@ const apps = [
   ['people', 'People'], ['payhub', 'PayHub'], ['commerce', 'Commerce'], ['contracts', 'Contracts'],
   ['leap', 'Leap'], ['founder-hub', 'Founder Hub'], ['mind', 'Mind'], ['go', 'Go'], ['verify', 'Verify'], ['forms', 'Forms'], ['crm', 'CRM'],
   ['devx', 'devX'], ['partnerhub', 'PartnerHub'], ['book-hub', 'Book Hub'], ['audit-hub', 'Audit Hub'],
+  ['assist', 'Assist'],
 ] as const;
 
 // Read at build time and inline, so the docs need no copy of the brand assets.
@@ -57,8 +58,9 @@ export default function BrandAssetsPage() {
 
       <h2>App icons</h2>
       <p>
-        Every Nexub app gets the same tile and the same violet, with its own line glyph: dark glass for
-        dark themes, plain white (<code>-light.svg</code>) for light themes. Apps differ by shape, never by
+        Every Nexub app gets the same tile and the same ink, with its own line glyph: a white glyph on
+        a graphite tile for dark themes, a blue glyph on plain white (<code>-light.svg</code>) for light
+        themes. The hub tile carries the Nexub mark in its own colours. Apps differ by shape, never by
         colour. Each also ships as 192 and 512 px PNGs, plus iOS and
         Android icons under <code>mobile/</code>.
       </p>
@@ -72,7 +74,7 @@ export default function BrandAssetsPage() {
         <tbody>
           <tr><td><code>nexub-mark.svg</code></td><td>The mark in brand colours.</td></tr>
           <tr><td><code>nexub-mark-mono.svg</code></td><td>Single-colour mark (<code>fill=&quot;currentColor&quot;</code>).</td></tr>
-          <tr><td><code>app-icon.svg</code></td><td>App icon: the dark glass tile with the mark in violet. SVG favicon, launcher tiles.</td></tr>
+          <tr><td><code>app-icon.svg</code></td><td>App icon: the graphite tile with the mark in its brand colours. SVG favicon, launcher tiles.</td></tr>
           <tr><td><code>app-icon-192.png</code>, <code>app-icon-512.png</code></td><td>Web manifest icons, <code>apple-touch-icon</code>.</td></tr>
           <tr><td><code>app-icon-account.svg</code>, <code>-192.png</code>, <code>-512.png</code></td><td>The Account tile: same tile, person glyph.</td></tr>
           <tr><td><code>favicon.ico</code></td><td>16, 32 and 48 px favicon.</td></tr>
@@ -147,7 +149,7 @@ import accountIcon from '@nexub/brand/app-icon-account.svg';
       <ol>
         <li>
           Draw the glyph as line art on a 24 × 24 grid, the same way Lucide icons are drawn: paths, circles and
-          rects only, with no colours, fills or stroke attributes. The build draws it in violet with a 1.6 stroke
+          rects only, with no colours, fills or stroke attributes. The build draws it in white (blue on light tiles) with a 1.6 stroke
           and round ends. Save it as <code>packages/brand/glyphs/&lt;product&gt;.svg</code> (see{' '}
           <code>glyphs/payhub.svg</code>).
         </li>

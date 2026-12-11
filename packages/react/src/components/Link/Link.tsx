@@ -13,11 +13,11 @@ export const linkVariants = cva(
     variants: {
       variant: {
         default:
-          'text-[var(--color-primary)] underline-offset-4 hover:underline',
+          'text-[var(--color-primary-text)] underline-offset-4 hover:underline',
         muted:
           'text-[var(--color-on-surface-muted)] hover:text-[var(--color-on-surface)]',
         underlined:
-          'text-[var(--color-primary)] underline underline-offset-4 hover:decoration-2',
+          'text-[var(--color-primary-text)] underline underline-offset-4 hover:decoration-2',
       },
     },
     defaultVariants: {

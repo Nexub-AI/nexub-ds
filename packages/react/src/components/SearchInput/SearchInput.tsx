@@ -9,10 +9,12 @@ import { Input, type InputProps } from '../Input/Input.js';
 
 export interface SearchInputProps extends Omit<InputProps, 'leadingIcon' | 'trailingIcon'> {
   onClear?: () => void;
+  /** 13.0: search boxes are `filled` (a surface-container pill) by default. @default 'filled' */
+  variant?: InputProps['variant'];
 }
 
 export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
-  ({ value, defaultValue: _defaultValue, onChange, onClear, className, ...props }, ref) => {
+  ({ value, defaultValue: _defaultValue, onChange, onClear, className, variant = 'filled', ...props }, ref) => {
     const [currentValue = '', setValue] = useControllableState<string>({
       value: value === undefined ? undefined : String(value),
       defaultValue: _defaultValue as string | undefined,
@@ -47,6 +49,7 @@ export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
       <Input
         ref={ref}
         type="search"
+        variant={variant}
         value={currentValue}
         onChange={handleChange}
         className={className}

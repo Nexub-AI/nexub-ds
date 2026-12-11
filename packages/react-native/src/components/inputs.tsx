@@ -111,6 +111,11 @@ export interface TextFieldProps extends Omit<TextInputProps, 'style' | 'editable
   onAcceptSuggestion?: () => void;
   /** 12.5: with `generated`, shows a clear button beside the mark. Clear the value here. */
   onClearSuggestion?: () => void;
+  /**
+   * 13.0: `outlined` is the form field (an outline on surface-container-low). `filled` is a
+   * borderless pill on surface-container, for search boxes and message composers. @default 'outlined'
+   */
+  variant?: 'outlined' | 'filled';
   style?: StyleProp<ViewStyle>;
 }
 
@@ -199,11 +204,13 @@ function Field({
   generated,
   onAcceptSuggestion,
   onClearSuggestion,
+  variant = 'outlined',
   ...rest
 }: TextFieldProps & { chrome?: 'field' | 'search' }) {
   const theme = useTheme();
   const { roles, tokens, fonts, messages } = theme;
   const search = chrome === 'search';
+  const filled = search || variant === 'filled';
   const [focused, setFocused] = React.useState(false);
   // Track the length for uncontrolled use; controlled reads `value`.
   const [uncontrolledLength, setLength] = React.useState((rest.defaultValue ?? '').length);
@@ -246,10 +253,10 @@ function Field({
   };
   const showClear = clearable && length > 0 && !disabled && !readOnly;
   const body = tokens.type[size === 'sm' || search ? 'body-md' : 'body-lg'];
-  const restBorder = search ? 'transparent' : readOnly ? roles['outline-variant'] : roles.outline;
+  const restBorder = filled ? 'transparent' : readOnly ? roles['outline-variant'] : roles.outline;
   // Focus and error change the outline's colour and weight on the effects spring.
   const borderColor = useSpringValue(bad ? roles.error : focused && !readOnly ? roles.primary : restBorder);
-  const borderWidth = useSpringValue(bad || (focused && !readOnly) ? 2 : search ? 0 : 1);
+  const borderWidth = useSpringValue(bad || (focused && !readOnly) ? 2 : filled ? 0 : 1);
   const outline = useAnimatedStyle(() => ({
     borderColor: borderColor.value,
     borderWidth: borderWidth.value,
@@ -259,7 +266,7 @@ function Field({
   const trail = trailingIcon ?? trailing;
   const busy = !!loading || !!streaming;
   const hint = [error ?? helperText, suggested ? messages.suggested : undefined].filter(Boolean).join('. ') || undefined;
-  const radius = search ? tokens.shape.control : tokens.shape.field;
+  const radius = filled ? controlHeight(theme, size) / 2 : tokens.shape.field;
   return (
     <View style={[{ gap: tokens.spacing['1-5'], opacity: disabled ? disabledOpacity(theme) : 1 }, style]}>
       {!search && (
@@ -303,11 +310,8 @@ function Field({
             flexDirection: 'row',
             overflow: 'hidden',
             borderRadius: radius,
-            backgroundColor: search
-              ? roles['surface-container-high']
-              : readOnly
-                ? roles['surface-container-low']
-                : roles['surface-container-lowest'],
+            // 13.0: outlined on surface-container-low (read-only one tier quieter), filled on surface-container.
+            backgroundColor: roles[filled || readOnly ? 'surface-container' : 'surface-container-low'],
           },
           outline,
         ]}
@@ -446,7 +450,7 @@ export function PasswordInput({
 }
 
 export interface SearchFieldProps
-  extends Omit<TextFieldProps, 'label' | 'clearable' | 'generated' | 'onAcceptSuggestion' | 'onClearSuggestion'> {
+  extends Omit<TextFieldProps, 'label' | 'clearable' | 'generated' | 'onAcceptSuggestion' | 'onClearSuggestion' | 'variant'> {
   /** Accessible name. @default messages.search */
   label?: string;
   /** @default 'md' */
@@ -1087,7 +1091,7 @@ export function Switch({
   const scale = SWITCH_SCALE[size];
   return (
     <>
-      {loading && <ActivityIndicator size="small" color={roles.primary} />}
+      {loading && <ActivityIndicator size="small" color={roles['primary-text']} />}
       {drawn ? (
         <Pressable
           accessibilityRole="switch"
@@ -1425,7 +1429,8 @@ export function Chip({
   const theme = useTheme();
   const { roles, tokens, messages } = theme;
   const height = controlHeight(theme, 'sm');
-  const fg = selected ? 'on-secondary-container' : 'on-surface-variant';
+  // 13.0: selected is the primary container with no border; unselected a 1px outline-variant.
+  const fg = selected ? 'on-primary-container' : 'on-surface-variant';
   return (
     // Selecting grows the chip for its check: the width change glides.
     <Animated.View
@@ -1459,7 +1464,7 @@ export function Chip({
           gap: tokens.spacing['1-5'],
           borderWidth: selected ? 0 : 1,
           borderColor: roles['outline-variant'],
-          backgroundColor: selected ? roles['secondary-container'] : 'transparent',
+          backgroundColor: selected ? theme.colors.primaryContainer : 'transparent',
         }}
       >
         <LayoutAnimationConfig skipEntering>

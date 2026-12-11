@@ -18,7 +18,7 @@ export function DiagramListView({ nodes, edges, order, labels }: DiagramListView
   const titles = (ids: string[]) => ids.map((id) => nodeTitle(byId.get(id))).join(', ');
   return (
     <details data-diagram-list="" className="text-body-sm">
-      <summary className="nx-state-layer inline-flex cursor-pointer select-none items-center gap-1 rounded-shape-control px-2 py-1 text-label-md text-primary">
+      <summary className="nx-state-layer inline-flex cursor-pointer select-none items-center gap-1 rounded-shape-control px-2 py-1 text-label-md text-primary-text">
         {labels.showAsList}
       </summary>
       <ul className="mt-2 flex flex-col gap-2 ps-2">

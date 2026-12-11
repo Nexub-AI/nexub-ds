@@ -25,7 +25,7 @@ export function DesignTokens({ groups, title }: { groups: ComponentTokenGroup[];
             head={['Token', 'Aliases', 'Notes']}
             mono={[0, 1]}
             rows={g.rows.map((r) => [
-              <span key="n" className="whitespace-nowrap font-semibold text-primary">{r.name}</span>,
+              <span key="n" className="whitespace-nowrap font-semibold text-primary-text">{r.name}</span>,
               <span key="a" className="whitespace-nowrap text-on-surface-variant">{r.aliases}</span>,
               <span key="d" className="text-on-surface-muted">
                 {r.description ?? (r.css === `var(${r.aliases})` ? '—' : `Default: ${r.css}`)}

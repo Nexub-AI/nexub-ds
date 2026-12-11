@@ -38,7 +38,7 @@ import '@nexub/themes/glass';  // only if you use Liquid Glass
 
 **Next.js App Router:** presentational components (Heading, Text, Container, Section, Stack, Badge, EyebrowChip, Logo, Float, Marquee and every `@nexub/marketing` section except `MarketingNav`, `PricingTable` and `FAQ`) are server components. Import per component (`@nexub/react/Button`, `@nexub/marketing/Hero`, `cn` from `@nexub/react/cn`) or set `experimental.optimizePackageImports: ['@nexub/react', '@nexub/marketing', '@nexub/icons']`, or the page ships every client component. Compound components (`Accordion.Root`, `TopNav.Root`) only work inside a `'use client'` file. To use `next/font`, import `@nexub/themes/core` (no fonts, no page backdrop) instead of `base` and name the font variables `--font-family-sans` and `--font-family-display`. With Tailwind, never also import `@nexub/react/styles.css`.
 
-Wrap the app in `<ThemeProvider defaultTheme="system" storageKey="app-theme">` from `@nexub/react`. In server-rendered apps (Next.js), put `<ThemeScript storageKey="app-theme" />` in `<head>` and add `suppressHydrationWarning` to `<html>`. Product brands: set `data-product="leap" | "bookub" | "payub" | "founderub"` on the root. This remaps the `tertiary` role. Since 10.1: `@nexub/themes/products` adds every app key (`people`, `contracts`, `forms`, `commerce`, `money`, `capital`, `mind`, `go`, `command-hub`, `runner`, and the aliases `book-hub`, `payhub`, `founder-hub`), and `@nexub/themes/divisions` adds `data-division="os" | "commerce" | "fintech" | "intelligence" | "autonomous"`. Marketing sections take `division`; `Card accent` takes any app or division key. On nexub.com use `MarketingNav` items with `columns` for the grouped mega-menu.
+Wrap the app in `<ThemeProvider defaultTheme="system" storageKey="app-theme">` from `@nexub/react`. In server-rendered apps (Next.js), put `<ThemeScript storageKey="app-theme" />` in `<head>` and add `suppressHydrationWarning` to `<html>`. Product brands: set `data-product="leap" | "bookub" | "payub" | "founderub"` on the root. This remaps the `tertiary` role. Since 10.1: `@nexub/themes/products` adds every app key (`people`, `contracts`, `forms`, `assist`, `commerce`, `money`, `capital`, `mind`, `go`, `command-hub`, `runner`, and the aliases `book-hub`, `payhub`, `founder-hub`), and `@nexub/themes/divisions` adds `data-division="os" | "commerce" | "fintech" | "intelligence" | "autonomous"`. Marketing sections take `division`; `Card accent` takes any app or division key. On nexub.com use `MarketingNav` items with `columns` for the grouped mega-menu.
 
 ## 2. How to build a screen
 
@@ -102,6 +102,8 @@ Copy is clear, direct, human and confident. Use sentence case, active voice, con
 - [ ] There are no hex or rgb colors, Tailwind palette colors, arbitrary px values or custom shadows. Everything is a token utility or `var(--…)`.
 - [ ] Every background role is paired with its `on-` role. Secondary text uses `on-surface-variant` or `on-surface-muted`.
 - [ ] Each view has at most one filled button (marketing: at most one hero button).
+- [ ] Calm Depth (13.0): in-flow cards are `surface-container-low` on `surface`, no border in light; dark adds `--color-edge` and the top highlight (`Card` does both). Form fields keep their 1px outline border at rest; the filled pill is only for search boxes and composers. Focus stays the system ring (`shadow-focus`). One filled primary per view, secondary actions tonal (`primary-container`). Product UI has no gradient fills on buttons, no glow shadows and no gradient rings: Vivid is for marketing surfaces only.
+- [ ] Primary as text or an icon on a surface (links, selected labels) is `--color-primary-text`, never `--color-primary`, which is a fill.
 - [ ] In Next.js, server pages import per component and use no compound component outside a `'use client'` file.
 - [ ] The screen works in light and dark (`data-theme`) and at `data-contrast="high"`.
 - [ ] Every input has a label. Icon-only buttons have an `aria-label`. Keyboard paths work.
@@ -124,6 +126,8 @@ Roles are `light-dark()` values: they follow `data-theme` and `data-contrast` au
 | `on-primary` | `bg-on-primary` / `text-on-primary` / `border-on-primary` | `--color-on-primary` |  |
 | `primary-container` | `bg-primary-container` / `text-primary-container` / `border-primary-container` | `--color-primary-container` |  |
 | `on-primary-container` | `bg-on-primary-container` / `text-on-primary-container` / `border-on-primary-container` | `--color-on-primary-container` |  |
+| `primary-text` | `bg-primary-text` / `text-primary-text` / `border-primary-text` | `--color-primary-text` |  |
+| `selected` | `bg-selected` / `text-selected` / `border-selected` | `--color-selected` |  |
 | `secondary` | `bg-secondary` / `text-secondary` / `border-secondary` | `--color-secondary` |  |
 | `on-secondary` | `bg-on-secondary` / `text-on-secondary` / `border-on-secondary` | `--color-on-secondary` |  |
 | `secondary-container` | `bg-secondary-container` / `text-secondary-container` / `border-secondary-container` | `--color-secondary-container` |  |
@@ -304,6 +308,7 @@ Raw radii (`rounded-sm` … `rounded-3xl`, `--radius-*`) exist; prefer the shape
 | `--elevation-1` | `shadow-elevation-1` | 0 0 0 1px light-dark(rgb(26 28 30 / 0.06), rgb(255 255 255 / 0.06)), 0 1px 2px light-dark(rgb(26 28 30 / 0.06), rgb(0 0 0 / 0.4)), 0 2px 6px light-dark(rgb(26 28 30 / 0.04), rgb(0 0 0 / 0.3)) |
 | `--elevation-2` | `shadow-elevation-2` | 0 0 0 1px light-dark(rgb(26 28 30 / 0.06), rgb(255 255 255 / 0.08)), 0 2px 4px light-dark(rgb(26 28 30 / 0.06), rgb(0 0 0 / 0.4)), 0 8px 20px light-dark(rgb(26 28 30 / 0.08), rgb(0 0 0 / 0.45)) |
 | `--elevation-3` | `shadow-elevation-3` | 0 0 0 1px light-dark(rgb(26 28 30 / 0.06), rgb(255 255 255 / 0.08)), 0 4px 8px light-dark(rgb(26 28 30 / 0.08), rgb(0 0 0 / 0.45)), 0 20px 48px light-dark(rgb(26 28 30 / 0.16), rgb(0 0 0 / 0.55)) |
+| `--elevation-0-5` |  | 0 1px 2px light-dark(rgb(40 44 56 / 0.05), transparent) |
 
 Shadows are only for things that float. In-flow cards use tone (`surface-container-*`) and a hairline, not a shadow.
 
@@ -401,6 +406,7 @@ Never use a component marked deprecated.
 - [Kanban](components/kanban.md) `@nexub/react`: Columns of cards people move by dragging or with Alt+Arrow keys.
 - [KPI Tile](components/kpi-tile.md) `@nexub/react`: A headline number with its change versus last period and a trend line.
 - [Line Chart](components/line-chart.md) `@nexub/react`: Show a trend over ordered categories such as time. Server-rendered SVG on the chart palette.
+- [List Row](components/list-row.md) `@nexub/react`: A conversation or inbox row: avatar, title, time, a secondary line and an unread badge, with no dividers.
 - [Number Ticker](components/number-ticker.md) `@nexub/react`: A number whose digits roll to new values on the spatial spring. The first render never animates.
 - [Org Chart](components/org-chart.md) `@nexub/react`: People top-down as cards joined by lines, keyboard navigable as a tree. A TreeView on narrow screens.
 - [QR Code](components/qr-code.md) `@nexub/react`: A QR code as an SVG, always dark on light so it scans in every theme, with its value shown as text.
@@ -505,6 +511,7 @@ Never use a component marked deprecated.
 
 - [Badge](components/badge.md) `@nexub/react`: Small status indicator or label. Communicates state, category, or count.
 - [Chip](components/chip.md) `@nexub/react`: Compact label chip, optionally dismissible.
+- [Count Badge](components/count-badge.md) `@nexub/react`: An unread count: a 20px primary pill that caps at 99+ and reads the real number.
 - [Country Badge](components/country-badge.md) `@nexub/react`: A pill with a country flag and its name or code.
 - [Eyebrow Chip](components/eyebrow-chip.md) `@nexub/react`: A compact eyebrow label, typically used above headings.
 - [Filter Chip](components/filter-chip.md) `@nexub/react`: Interactive chip for filtering, supports selected/unselected state.
@@ -651,7 +658,7 @@ Never use a component marked deprecated.
 
 These exist; read their TypeScript props in `node_modules/<package>/dist/index.d.ts`.
 
-- `@nexub/react`: AgentKit, Chart, ChoiceFields, Code, DataTableVirtual, Highlight, Marquee, MessageCard, Motion, NexubProvider, OTPInput, QRCode, ThemeProvider, Usage
+- `@nexub/react`: AgentKit, Chart, ChoiceFields, Code, DataTableVirtual, Highlight, Marquee, MessageCard, MessageFile, MessageVoice, Motion, NexubProvider, OTPInput, QRCode, ThemeProvider, Usage
 - `@nexub/patterns`: ActivityPage, AppHeader, AppLauncher, BookingPage, ChatPage, CheckoutPage, DashboardPage, DetailPage, ForgotPasswordPage, InvoicePage, KycPage, NotificationsPage, OnboardingPage, PageFrame, PaywallPage, SearchResultsPage, SettingsLayout, SettingsPage, SignInPage, SignUpPage, TablePage, TeamPage, TransactionDetailPage, VerifyCodePage
 
 
@@ -1494,6 +1501,9 @@ Displays a user's profile picture with initials fallback.
 | `badge` | `boolean` |  | Shows a status badge on the avatar. |
 | `badgeColor` | `string` |  | Colour of the status badge. |
 | `fallback` | `ReactNode` |  | Custom fallback rendered when the image fails to load and no name is provided. |
+| `person` | `string` |  | 13.0: a stable person id (user id or email). The initials get that person's hue, `--color-person-N-container`, N = `personHue(person)` (FNV-1a of the UTF-8 bytes, the same on web and native). Wins over `category`. |
+| `ring` | `'new' \| 'seen' \| 'none'` | `'none'` | 13.0: a story ring, 2.5px with a 2.5px gap of `ringColor`, drawn outside the box. `new` is `--color-ring-new`, `seen` `--color-outline-variant`. |
+| `ringColor` | `string` | `'var(--color-surface-container-low)'` | 13.0: the surface behind the avatar: the status dot's 2.5px ring and the story ring's gap. |
 | `AgentAvatar icon` | `ReactNode` |  | AgentAvatar (12.2, beta): the app glyph inside the tile, e.g. an `@nexub/icons` icon. Default: a bot. |
 | `AgentAvatar src` | `string` |  | AgentAvatar: an image for the tile instead of `icon` (e.g. an `@nexub/brand` app tile). Falls back to `icon` if it fails. |
 | `AgentAvatar name` | `string` |  | AgentAvatar: who the agent is ("Payhub agent"). Read as "Payhub agent, AI agent" (`messages.aiAgent`). |
@@ -1544,8 +1554,27 @@ import { Avatar } from '@nexub/react';
 export default function Example() {
   return (
     <div className="flex gap-3 flex-wrap items-center justify-center">
-      <Avatar name="Online" badge badgeColor="var(--color-success)" />
-      <Avatar name="Away" badge badgeColor="var(--color-warning)" />
+      <Avatar name="Ada Lovelace" status="online" />
+      <Avatar name="Grace Hopper" status="away" />
+    </div>
+  );
+}
+```
+
+## Example: People and story rings
+
+13.0: `person` gives each person a stable hue, the same on web and native. `ring="new"` and `ring="seen"` draw a story ring; the online dot sits outside the image, so it is never clipped.
+
+```tsx
+import { Avatar } from '@nexub/react';
+
+export default function Example() {
+  return (
+    <div className="flex flex-wrap items-center justify-center gap-5">
+      <Avatar name="Ada Lovelace" person="ada@nexub.com" size="lg" ring="new" ringColor="var(--color-surface)" />
+      <Avatar name="Grace Hopper" person="grace@nexub.com" size="lg" ring="seen" ringColor="var(--color-surface)" />
+      <Avatar name="Alan Turing" person="alan@nexub.com" size="lg" status="online" ringColor="var(--color-surface)" />
+      <Avatar name="Katherine Johnson" person="katherine@nexub.com" size="lg" />
     </div>
   );
 }
@@ -3873,6 +3902,70 @@ export default function Example() {
 - `Escape`: Closes the menu.
 
 Related: [dropdown-menu](dropdown-menu.md), [menubar](menubar.md)
+
+
+---
+
+# Count Badge
+
+An unread count: a 20px primary pill that caps at 99+ and reads the real number.
+
+- Package: `@nexub/react` · Category: Labels & Badges · Status: alpha
+- Import: `import { CountBadge } from '@nexub/react';`
+- Docs: https://nexub-ds-docs.pages.dev/components/count-badge
+
+## When to use
+
+- Unread counts on list rows, tabs and navigation items.
+
+## When not to use
+
+- Status or category labels: use Badge or Chip.
+- Counts that are content, such as a total: show the number as text.
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `count` (required) | `number` |  | The count. Nothing renders at 0 unless `showZero`. |
+| `max` | `number` | `99` | Above this the badge shows "99+". |
+| `showZero` | `boolean` | `false` | Render at 0 too. |
+| `label` | `string` |  | Read instead of the number, e.g. "3 unread messages". Default: the localised "3 unread" (`messages.unreadNotifications`). |
+
+## Example: Default
+
+```tsx
+import { CountBadge } from '@nexub/react';
+
+export default function Example() {
+  return <CountBadge count={3} />;
+}
+```
+
+## Example: Counts
+
+One and two digits, and the 99+ cap.
+
+```tsx
+import { CountBadge } from '@nexub/react';
+
+export default function Example() {
+  return (
+    <div className="flex items-center gap-3">
+      <CountBadge count={1} />
+      <CountBadge count={12} />
+      <CountBadge count={140} />
+    </div>
+  );
+}
+```
+
+## Accessibility
+
+- Roles: none: the number is hidden and a visually hidden label is read
+- Reads "140 unread" even when the badge shows 99+.
+
+Related: [list-row](list-row.md), [badge](badge.md), [navigation-rail](navigation-rail.md)
 
 
 ---
@@ -6375,7 +6468,7 @@ export default function Example() {
       className="w-full max-w-120"
     >
       <FileUpload.Dropzone>
-        <Text size="body-sm"><span className="font-semibold text-primary">Choose a CSV</span> or drop it here</Text>
+        <Text size="body-sm"><span className="font-semibold text-primary-text">Choose a CSV</span> or drop it here</Text>
         <Text size="caption" tone="muted">One file, up to 5 MB</Text>
       </FileUpload.Dropzone>
       <FileUpload.List>
@@ -8578,6 +8671,105 @@ export default function Example() {
 
 ---
 
+# List Row
+
+A conversation or inbox row: avatar, title, time, a secondary line and an unread badge, with no dividers.
+
+- Package: `@nexub/react` · Category: Data Display · Status: alpha
+- Import: `import { ListRow } from '@nexub/react';`
+- Docs: https://nexub-ds-docs.pages.dev/components/list-row
+
+## When to use
+
+- Chat lists, inboxes and people pickers: one row per conversation or person, the current one selected.
+- Rows that need an unread state: the time and preview turn stronger and a count or a dot appears.
+
+## When not to use
+
+- Tabular data with columns: use Table or DataTable.
+- Settings and menus: use the menu components or a plain list of links.
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `leading` | `ReactNode` |  | Leading slot, usually an `Avatar` (with `person` for a stable hue). |
+| `title` (required) | `ReactNode` |  | The first line, truncated. |
+| `meta` | `ReactNode` |  | Trailing text on the first line, usually the time. |
+| `secondary` | `ReactNode` |  | The second line, e.g. the last message, truncated to one line. |
+| `unread` | `boolean \| number` |  | A number shows a `CountBadge` (99+ cap), `true` an 8px primary dot read as "Unread". The time turns on-primary-container and the second line on-surface. |
+| `badge` | `ReactNode` |  | A trailing badge on the second line; replaces the unread badge. |
+| `selected` | `boolean` | `false` | `--color-selected` behind the row, with `aria-current` (`"page"` for links) or `aria-selected` (options). |
+| `href` | `string` |  | Renders a link. Unsafe URLs (javascript: …) are dropped. `role="option"` instead renders an option for a listbox you manage (`aria-selected`); with neither, the row is a button. |
+| `disabled` | `boolean` | `false` | A disabled button (or `aria-disabled` link and option). |
+
+## Example: Chat list
+
+Hover is surface-container-high, the selected row `--color-selected`; unread rows show a count or a dot.
+
+```tsx
+import * as React from 'react';
+import { Avatar, ListRow } from '@nexub/react';
+
+const chats = [
+  { id: 'ada@nexub.com', name: 'Ada Lovelace', time: '09:41', text: 'The dashboard looks great.', unread: 3 },
+  { id: 'grace@nexub.com', name: 'Grace Hopper', time: '09:12', text: 'Can you review the PR?', unread: true },
+  { id: 'alan@nexub.com', name: 'Alan Turing', time: 'Mon', text: 'Thanks, that worked.', unread: false },
+];
+
+export default function Example() {
+  const [selected, setSelected] = React.useState('alan@nexub.com');
+  return (
+    <ul aria-label="Chats" className="flex w-full max-w-sm flex-col gap-0.5">
+      {chats.map((c) => (
+        <li key={c.id}>
+          <ListRow
+            leading={<Avatar name={c.name} person={c.id} />}
+            title={c.name}
+            meta={c.time}
+            secondary={c.text}
+            unread={c.unread}
+            selected={selected === c.id}
+            onClick={() => setSelected(c.id)}
+          />
+        </li>
+      ))}
+    </ul>
+  );
+}
+```
+
+## Example: Links
+
+`href` makes each row a link; the selected one is `aria-current="page"`.
+
+```tsx
+import { ListRow } from '@nexub/react';
+
+export default function Example() {
+  return (
+    <nav aria-label="Folders" className="flex w-full max-w-sm flex-col gap-0.5">
+      <ListRow href="#inbox" title="Inbox" secondary="12 new" unread={12} selected />
+      <ListRow href="#archive" title="Archive" secondary="Nothing new" />
+    </nav>
+  );
+}
+```
+
+## Accessibility
+
+- Roles: button (default), link (`href`) or option (`role="option"`)
+- `Tab`: Moves to the row (buttons and links). Options are moved by the listbox you build around them.
+- `Enter / Space`: Activates the row.
+- The row reads its title, time, second line and the unread state ("3 unread" or "Unread") as one name.
+- Selected rows are `aria-current` (buttons and links) or `aria-selected` (options).
+- Focus is the system focus ring, which follows the 16px corners.
+
+Related: [avatar](avatar.md), [count-badge](count-badge.md), [notification-item](notification-item.md), [message-bubble](message-bubble.md)
+
+
+---
+
 # Logo
 
 The Nexub mark and wordmark, with an optional product name.
@@ -8864,6 +9056,15 @@ One message in a conversation. User messages sit in a bubble at the end; assista
 | `onRetry` | `() => void` |  | With `status="error"`, adds a Retry button. |
 | `collapse` | `number \| false` | `false` | 12.2: clamp the content to this many lines. Only when it is taller does a "Read more" / "Show less" toggle appear, with a fade at the clamped edge. Keep MessageActions outside a collapsed bubble, or the clamp hides it. |
 | `messages` | `Partial<MessageStrings>` |  | Local string overrides, including `readMore`, `showLess`, `showAll` and `moreActions` (12.2). |
+| `variant` | `'text' \| 'image' \| 'file' \| 'voice'` | `'text'` | 13.0: the content. `image`: an `<img>` child fills the bubble, clipped by its corners (tail kept). `file`: a `MessageFile` child. `voice`: a `MessageVoice` child. |
+| `grouped` | `'first' \| 'middle' \| 'last'` |  | 13.0: the bubble's place in a run from one sender. The name shows on the first; the avatar, the 4px tail corner and `time` on the last. Leave unset for a lone bubble. |
+| `time` | `ReactNode` |  | 13.0: under the bubble, e.g. "09:41". A run of grouped bubbles shares one, under the last. |
+| `reactions` | `{ emoji: string; count?: number; label?: string }[]` |  | 13.0: a small pill over the bottom edge (surface-elevated, elevation-1), read as "Reactions: Heart 2". Hearts are drawn in `--color-like`. |
+| `MessageFile fileName / size` | `string` |  | 13.0: a file card for `variant="file"`: an icon tile, the name and the formatted size. |
+| `MessageFile href / onDownload` | `string / () => void` |  | The download link (unsafe URLs are dropped) or a download button. Named "Download Q3 report.pdf". |
+| `MessageVoice duration` | `string` |  | 13.0: a voice message for `variant="voice"`. Required: the formatted length, e.g. "0:42". |
+| `MessageVoice waveform / progress` | `number[] / number` |  | Bar heights (0–1; a default shape without it) and how much has played (0–1). Played bars are on-primary-container, the rest outline-variant. |
+| `MessageVoice playing / onPlayToggle` | `boolean / () => void` |  | The play / pause button in primary-container; hidden without `onPlayToggle`. |
 | `MessageActions text` | `string` |  | Text Copy puts on the clipboard. |
 | `MessageActions copy` | `boolean` | `true` | Set false to hide Copy. |
 | `MessageActions feedback / defaultFeedback / onFeedback` | `'up' \| 'down' \| null` |  | Thumbs up/down appear when `onFeedback` is set. Pressing the active one clears it. |
@@ -9034,6 +9235,44 @@ export default function Example() {
           Payment is <Highlight tone="success">confirmed</Highlight>, the receipt is{' '}
           <Highlight tone="warning">missing</Highlight> and the refund <Highlight tone="error">failed</Highlight>.
         </p>
+      </MessageBubble>
+    </div>
+  );
+}
+```
+
+## Example: People chat
+
+13.0: outgoing bubbles in `--color-bubble-out`, incoming on surface-container-low (surface-container in dark), 24px corners with a 4px tail. Grouped bubbles share one time; reactions, an image, a file and a voice message.
+
+```tsx
+import * as React from 'react';
+import { Avatar, MessageBubble, MessageFile, MessageVoice } from '@nexub/react';
+
+export default function Example() {
+  const [playing, setPlaying] = React.useState(false);
+  const ada = <Avatar size="sm" name="Ada Lovelace" person="ada@nexub.com" />;
+  return (
+    <div className="flex w-full max-w-140 flex-col gap-1">
+      <MessageBubble from="other" name="Ada Lovelace" grouped="first" avatar={ada}>
+        Morning! Did the build go out?
+      </MessageBubble>
+      <MessageBubble
+        from="other"
+        name="Ada Lovelace"
+        grouped="last"
+        avatar={ada}
+        time="09:40"
+        reactions={[{ emoji: '❤️', count: 2, label: 'Heart' }]}
+      >
+        The dashboard looks great.
+      </MessageBubble>
+      <MessageBubble from="user" grouped="first">Yes, 13.0 shipped last night.</MessageBubble>
+      <MessageBubble from="user" grouped="last" time="09:41" variant="file">
+        <MessageFile fileName="Release notes 13.0.pdf" size="1.2 MB" href="#" />
+      </MessageBubble>
+      <MessageBubble from="other" name="Ada Lovelace" avatar={ada} variant="voice" time="09:43">
+        <MessageVoice duration="0:42" progress={0.35} playing={playing} onPlayToggle={() => setPlaying((p) => !p)} />
       </MessageBubble>
     </div>
   );

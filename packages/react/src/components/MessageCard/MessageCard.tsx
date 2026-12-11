@@ -192,7 +192,7 @@ export const MessageCard = React.forwardRef<HTMLDivElement, MessageCardProps>(
                 aria-expanded={expanded}
                 aria-controls={contentId}
                 onClick={() => setExpanded((e) => !e)}
-                className="nx-state-layer -mx-1 mt-1 rounded-shape-min px-1 text-label-md font-medium text-[var(--color-primary)] underline underline-offset-2"
+                className="nx-state-layer -mx-1 mt-1 rounded-shape-min px-1 text-label-md font-medium text-[var(--color-primary-text)] underline underline-offset-2"
               >
                 {expanded ? m.showLess : m.showAll}
               </button>

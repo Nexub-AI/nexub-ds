@@ -4,7 +4,11 @@ import * as React from 'react';
 import { X } from '@nexub/icons';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '../../utils/cn.js';
-import { field, fieldDisabledWithin, fieldFocusWithin, fieldInvalid, fieldReadOnlyWithin } from '../../utils/control.js';
+import { field, fieldDisabledWithin, fieldFocusWithin, fieldInvalid, fieldReadOnlyWithin, type FieldVariant } from '../../utils/control.js';
+
+// 13.0 `variant="filled"`: surface-container, no border at rest, pill corners (search and composers).
+const fieldFilled =
+  'rounded-full border-transparent hover:border-transparent bg-[var(--field-filled-bg,var(--color-surface-container))]';
 import { useMergedRefs } from '../../hooks/useMergedRefs.js';
 import { useNexubMessages } from '../NexubProvider/NexubProvider.js';
 import { IconButton } from '../IconButton/IconButton.js';
@@ -53,12 +57,18 @@ export const inputWrapperVariants = cva(
         md: 'h-control-md px-3.5 gap-2',
         lg: 'h-control-lg px-4 gap-2',
       },
+      // 13.0: `filled` is for search boxes and composers only.
+      variant: {
+        outlined: '',
+        filled: fieldFilled,
+      },
       invalid: {
         true: fieldInvalid,
       },
     },
     defaultVariants: {
       size: 'md',
+      variant: 'outlined',
     },
   },
 );
@@ -93,6 +103,11 @@ export interface InputProps
   showCount?: boolean;
   /** Spinner in the trailing slot and `aria-busy` on the input. */
   loading?: boolean;
+  /**
+   * 13.0: `outlined` (default) is a 1px outline border on surface-container-low. `filled` is a
+   * surface-container pill with no border, for search boxes and composers only.
+   */
+  variant?: FieldVariant;
 }
 
 // Near the limit = the last 10% (at least 1 character).
@@ -113,6 +128,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
       clearable,
       showCount,
       loading,
+      variant = 'outlined',
       ...props
     },
     ref,
@@ -182,7 +198,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
 
     if (hasAddon) {
       return (
-        <div className={cn('flex w-full overflow-hidden', field, fieldFocusWithin, fieldReadOnlyWithin, invalid && fieldInvalid)}>
+        <div className={cn('flex w-full overflow-hidden', field, variant === 'filled' && fieldFilled, fieldFocusWithin, fieldReadOnlyWithin, invalid && fieldInvalid)}>
           {leadingAddon && (
             <span className={cn(addonVariants({ side: 'leading' }))}>
               {leadingAddon}
@@ -205,7 +221,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
     }
 
     return (
-      <div className={cn(inputWrapperVariants({ size, invalid }), wrapperClassName)}>
+      <div data-variant={variant} className={cn(inputWrapperVariants({ size, variant, invalid }), wrapperClassName)}>
         {leadingIcon && (
           <span className="shrink-0 text-[var(--color-on-surface-variant)]">{leadingIcon}</span>
         )}

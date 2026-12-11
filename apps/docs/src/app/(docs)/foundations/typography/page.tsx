@@ -71,7 +71,7 @@ export default function TypographyPage() {
               key={t.name}
               className="grid grid-cols-[96px_1fr] items-center gap-4 border-b border-outline-variant py-3 md:grid-cols-[120px_1fr_160px]"
             >
-              <code className="font-mono text-label-sm text-primary">{t.name}</code>
+              <code className="font-mono text-label-sm text-primary-text">{t.name}</code>
               <span className={'truncate text-on-surface ' + t.className}>The quick brown fox</span>
               <span className="hidden font-mono text-label-sm text-on-surface-muted md:block">text-{t.name}</span>
             </div>

@@ -1,9 +1,9 @@
 /* @nexub/themes — products.css
    Auto-generated from @nexub/tokens (tokens/product/divisions.json + color.json)
    by scripts/build-products.mjs. Do not edit.
-   Overrides the accent under [data-product] for every app: leap, people, payub, contracts, bookub, forms, founderub, commerce, money, capital, mind, go, command-hub, runner, book-hub, payhub, founder-hub. */
+   Overrides the accent under [data-product] for every app: leap, people, payub, contracts, bookub, forms, founderub, assist, commerce, money, capital, mind, go, command-hub, runner, book-hub, payhub, founder-hub. */
 
-:is([data-product='people'], [data-product='contracts'], [data-product='forms']) {
+:is([data-product='people'], [data-product='contracts'], [data-product='forms'], [data-product='assist']) {
   --color-accent-50: var(--color-accent-os-50);
   --color-accent-100: var(--color-accent-os-100);
   --color-accent-200: var(--color-accent-os-200);
@@ -23,20 +23,20 @@
   --color-tertiary-container: light-dark(#d2e4ff, #00497f);
   --color-on-tertiary-container: light-dark(#001c37, #d2e4ff);
 }
-[data-contrast='medium']:is([data-product='people'], [data-product='contracts'], [data-product='forms']), [data-contrast='medium'] :is([data-product='people'], [data-product='contracts'], [data-product='forms']) {
+[data-contrast='medium']:is([data-product='people'], [data-product='contracts'], [data-product='forms'], [data-product='assist']), [data-contrast='medium'] :is([data-product='people'], [data-product='contracts'], [data-product='forms'], [data-product='assist']) {
   --color-tertiary: light-dark(#005493, #bad7ff);
   --color-on-tertiary: light-dark(#ffffff, #002748);
   --color-tertiary-container: light-dark(#d2e4ff, #00497f);
   --color-on-tertiary-container: light-dark(#001225, #eaf1ff);
 }
-[data-contrast='high']:is([data-product='people'], [data-product='contracts'], [data-product='forms']), [data-contrast='high'] :is([data-product='people'], [data-product='contracts'], [data-product='forms']) {
+[data-contrast='high']:is([data-product='people'], [data-product='contracts'], [data-product='forms'], [data-product='assist']), [data-contrast='high'] :is([data-product='people'], [data-product='contracts'], [data-product='forms'], [data-product='assist']) {
   --color-tertiary: light-dark(#00497f, #d2e4ff);
   --color-on-tertiary: light-dark(#ffffff, #001c37);
   --color-tertiary-container: light-dark(#d2e4ff, #00497f);
   --color-on-tertiary-container: light-dark(#000000, #ffffff);
 }
 @media (prefers-contrast: more) {
-:root:not([data-contrast]):is([data-product='people'], [data-product='contracts'], [data-product='forms']), :root:not([data-contrast]) :is([data-product='people'], [data-product='contracts'], [data-product='forms']) {
+:root:not([data-contrast]):is([data-product='people'], [data-product='contracts'], [data-product='forms'], [data-product='assist']), :root:not([data-contrast]) :is([data-product='people'], [data-product='contracts'], [data-product='forms'], [data-product='assist']) {
   --color-tertiary: light-dark(#00497f, #d2e4ff);
   --color-on-tertiary: light-dark(#ffffff, #001c37);
   --color-tertiary-container: light-dark(#d2e4ff, #00497f);

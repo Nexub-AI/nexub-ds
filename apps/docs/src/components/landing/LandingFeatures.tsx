@@ -55,7 +55,7 @@ export function LandingFeatures() {
               >
                 <Icon size="md" />
               </span>
-              <Text weight="bold" className="text-headline-lg leading-none mb-1 text-primary">
+              <Text weight="bold" className="text-headline-lg leading-none mb-1 text-primary-text">
                 {stat}
               </Text>
               <Heading level={3} size="h6" className="mb-2">

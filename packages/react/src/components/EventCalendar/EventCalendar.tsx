@@ -439,7 +439,7 @@ export function EventCalendar({
   };
   const timed = (time: string, title: string) => (
     <>
-      {time && <span className="me-1 tabular-nums opacity-80">{time}</span>}
+      {time && <span className="me-1 tabular-nums font-medium">{time}</span>}
       {title}
     </>
   );
@@ -527,7 +527,7 @@ export function EventCalendar({
                       <h3
                         id={id}
                         aria-current={isSameDay(d, today) ? 'date' : undefined}
-                        className="me-auto text-label-lg font-medium text-[var(--color-on-surface-variant)] aria-[current]:text-[var(--color-primary)]"
+                        className="me-auto text-label-lg font-medium text-[var(--color-on-surface-variant)] aria-[current]:text-[var(--color-primary-text)]"
                       >
                         {fullFmt.format(d)}
                       </h3>

@@ -16,7 +16,7 @@ export const Default: Story = {
       <FileUpload.Root accept={['image/*', '.pdf']} maxFiles={5}>
         <FileUpload.Dropzone>
           <p style={{ fontSize: '14px', color: 'var(--color-on-surface-muted)' }}>
-            <span style={{ fontWeight: 600, color: 'var(--color-primary)' }}>
+            <span style={{ fontWeight: 600, color: 'var(--color-primary-text)' }}>
               Click to upload
             </span>{' '}
             or drag and drop

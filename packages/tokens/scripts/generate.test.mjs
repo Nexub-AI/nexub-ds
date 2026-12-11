@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { peopleColors, STATUS_COLORS } from './generate.mjs';
 import { LEVELS, P3_ROLES, PRODUCTS, ROLES, SPRINGS, chartCategorical, categoryColors, palettes, applyRem, remValues, rolesCss, signaturePalettes, spring, tertiary, tonesAt } from './generate.mjs';
 
 const lum = (hex) => {
@@ -15,15 +16,29 @@ const ratio = (a, b) => {
 };
 
 const SURFACES = ['surface', 'surface-dim', 'surface-bright', 'surface-container-lowest', 'surface-container-low', 'surface-container', 'surface-container-high', 'surface-container-highest', 'surface-elevated'];
-const ACCENTS = ['primary', 'secondary', 'tertiary', 'error', 'success', 'warning', 'info', ...PRODUCTS];
+// 13.0 Calm Depth: primary is a fill (white text on it in both schemes); as
+// text or an icon on a surface it is primary-text. The other accents still
+// double as text colours.
+const ACCENTS = ['secondary', 'tertiary', 'error', 'success', 'warning', 'info', ...PRODUCTS];
+// Where fields and controls sit: the page, cards, field fills and dialogs.
+const FIELD_SURFACES = ['surface', 'surface-container-lowest', 'surface-container-low', 'surface-container', 'surface-elevated'];
 const PAIRS = [
+  ['on-primary', 'primary', 4.5],
+  ['on-primary-container', 'primary-container', 4.5],
+  ...SURFACES.map((s) => ['primary-text', s, 4.5]),
+  // Non-text: focus ring and indicators on the page and cards (WCAG 1.4.11).
+  ...['surface', 'surface-container-low'].map((s) => ['primary', s, 3]),
+  ['on-surface', 'selected', 4.5],
+  ['on-surface-variant', 'selected', 4.5],
+  ['primary-text', 'selected', 4.5],
   ...ACCENTS.flatMap((a) => [
     [`on-${a}`, a, 4.5],
     [`on-${a}-container`, `${a}-container`, 4.5],
     ...SURFACES.map((s) => [a, s, 4.5]), // accents double as link/text color
   ]),
   ...['on-surface', 'on-surface-variant', 'on-surface-muted'].flatMap((t) => SURFACES.map((s) => [t, s, 4.5])),
-  ...SURFACES.map((s) => ['outline', s, 3]),
+  // Field borders: 3:1 wherever a field sits (WCAG 1.4.11).
+  ...FIELD_SURFACES.map((s) => ['outline', s, 3]),
   ['inverse-on-surface', 'inverse-surface', 4.5],
   ['inverse-primary', 'inverse-surface', 3],
 ];
@@ -88,14 +103,16 @@ test('signature: every role pair meets WCAG AA in light/dark × standard/medium/
   assert.deepEqual(aaFailures({ ...palettes(), ...signaturePalettes() }), []);
 });
 
-test('signature: neutrals are near-zero chroma (no lavender cast)', () => {
-  const spread = (hex) => {
-    const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
-    return Math.max(...c) - Math.min(...c);
-  };
+// 13.0 Calm Depth: a cool grey (blue channel highest, a hair) with no visible
+// cast: the RGB spread stays small, and the ramp is blue-leaning, never warm.
+test('signature: neutrals are a faint cool grey (no lavender or brown cast)', () => {
+  const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
   const { neutral } = signaturePalettes();
-  for (const t of [4, 6, 10, 12, 17, 22, 87, 90, 92, 94, 96, 98, 100]) assert.ok(spread(neutral[t]) <= 1, `neutral-${t} ${neutral[t]}`);
-  assert.ok(spread(palettes().neutral[98]) > spread(neutral[98]), 'the token-source neutral is the tinted one');
+  for (const t of [4, 9, 14, 19, 22, 26, 87, 89, 92, 95, 97]) {
+    const [r, g, b] = rgb(neutral[t]);
+    assert.ok(Math.max(r, g, b) - Math.min(r, g, b) <= 6, `neutral-${t} ${neutral[t]} has a visible cast`);
+    assert.ok(b >= r, `neutral-${t} ${neutral[t]} leans warm`);
+  }
 });
 
 test('styles: Signature on :root re-points every palette tone the roles read (the only style since 9.0)', () => {
@@ -300,4 +317,34 @@ test('division fills reach AA under white text, and the ring 3:1 on every surfac
       }
     }
   }
+});
+
+// ─── 13.0 Calm Depth: people and status colours ──────────────────────────────
+test('people: every ink clears 4.5:1 on its container (standard and high), light and dark', () => {
+  for (const p of peopleColors())
+    for (const i of [0, 1]) {
+      assert.ok(ratio(p.onContainer[i], p.container[i]) >= 4.5, `person-${p.index} ${i ? 'dark' : 'light'}`);
+      const hi = ratio(p.onContainerHigh[i], p.container[i]);
+      assert.ok(hi >= ratio(p.onContainer[i], p.container[i]) && hi >= 4.5, `person-${p.index} high ${i ? 'dark' : 'light'}`);
+    }
+});
+
+test('status: like 4.5:1 and online 3:1 on cards; white on the dark outgoing bubble 4.5:1', () => {
+  const pal = signaturePalettes();
+  const card = [pal.neutral[ROLES['surface-container-low'][1]], pal.neutral[ROLES['surface-container-low'][2]]];
+  for (const i of [0, 1]) {
+    assert.ok(ratio(STATUS_COLORS.like[i], card[i]) >= 4.5, `like ${i}`);
+    assert.ok(ratio(STATUS_COLORS.online[i], card[i]) >= 3, `online ${i}`);
+  }
+  assert.ok(ratio('#ffffff', STATUS_COLORS.bubbleOut[1]) >= 4.5);
+});
+
+test('surfaces: the Calm Depth ramp stays in order in both schemes', () => {
+  const order = ['surface-container-low', 'surface-container', 'surface-container-high', 'surface-container-highest'];
+  const lt = order.map((r) => ROLES[r][1]);
+  const dk = order.map((r) => ROLES[r][2]);
+  assert.deepEqual([...lt].sort((a, b) => b - a), lt, 'light: each step darker');
+  assert.deepEqual([...dk].sort((a, b) => a - b), dk, 'dark: each step lighter');
+  assert.ok(ROLES.surface[1] < ROLES['surface-container-low'][1], 'light: cards are lighter than the page');
+  assert.ok(ROLES.surface[2] < ROLES['surface-container-low'][2], 'dark: cards are lighter than the page');
 });

@@ -27,7 +27,7 @@ export type DivisionKey = (typeof DIVISIONS)[number];
 
 /** Every app key `data-product` accepts (@nexub/themes/products), aliases included:
  * book-hub = bookub, payhub = payub, founder-hub = founderub. */
-export const PRODUCT_KEYS = ['leap', 'people', 'payub', 'contracts', 'bookub', 'forms', 'founderub', 'commerce', 'money', 'capital', 'mind', 'go', 'command-hub', 'runner', 'book-hub', 'payhub', 'founder-hub'] as const;
+export const PRODUCT_KEYS = ['leap', 'people', 'payub', 'contracts', 'bookub', 'forms', 'founderub', 'assist', 'commerce', 'money', 'capital', 'mind', 'go', 'command-hub', 'runner', 'book-hub', 'payhub', 'founder-hub'] as const;
 export type ProductKey = (typeof PRODUCT_KEYS)[number];
 
 /** The attributes for an accent key: a division sets `data-division`, an app

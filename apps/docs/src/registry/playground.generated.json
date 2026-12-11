@@ -430,6 +430,16 @@
       },
       {
         "kind": "select",
+        "name": "ring",
+        "options": [
+          "none",
+          "new",
+          "seen"
+        ],
+        "default": "none"
+      },
+      {
+        "kind": "select",
         "name": "status",
         "options": [
           "online",
@@ -754,10 +764,10 @@
         "name": "variant",
         "options": [
           "glass",
+          "text",
           "filled",
           "tonal",
           "outlined",
-          "text",
           "hero",
           "subtle",
           "destructive",
@@ -866,6 +876,10 @@
       },
       {
         "prop": "variant",
+        "value": "text"
+      },
+      {
+        "prop": "variant",
         "value": "filled"
       },
       {
@@ -875,10 +889,6 @@
       {
         "prop": "variant",
         "value": "outlined"
-      },
-      {
-        "prop": "variant",
-        "value": "text"
       },
       {
         "prop": "variant",
@@ -965,14 +975,15 @@
           "bookub",
           "payub",
           "founderub",
+          "go",
           "people",
           "contracts",
           "forms",
+          "assist",
           "commerce",
           "money",
           "capital",
           "mind",
-          "go",
           "command-hub",
           "runner",
           "book-hub",
@@ -1855,6 +1866,33 @@
   },
   "context-menu": {
     "skip": "no controllable props and no states"
+  },
+  "count-badge": {
+    "tag": "CountBadge",
+    "children": "none",
+    "fixed": [],
+    "controls": [
+      {
+        "kind": "switch",
+        "name": "showZero",
+        "default": false
+      },
+      {
+        "kind": "text",
+        "name": "label"
+      },
+      {
+        "kind": "number",
+        "name": "count",
+        "initial": 3
+      },
+      {
+        "kind": "number",
+        "name": "max",
+        "default": 99
+      }
+    ],
+    "states": []
   },
   "countdown": {
     "tag": "Countdown",
@@ -4225,6 +4263,15 @@
     "controls": [
       {
         "kind": "select",
+        "name": "variant",
+        "options": [
+          "filled",
+          "outlined"
+        ],
+        "default": "outlined"
+      },
+      {
+        "kind": "select",
         "name": "size",
         "options": [
           "sm",
@@ -4288,6 +4335,14 @@
       {
         "prop": "size",
         "value": "lg"
+      },
+      {
+        "prop": "variant",
+        "value": "filled"
+      },
+      {
+        "prop": "variant",
+        "value": "outlined"
       }
     ]
   },
@@ -4621,6 +4676,39 @@
       }
     ]
   },
+  "list-row": {
+    "tag": "ListRow",
+    "children": "none",
+    "fixed": [
+      "leading={<Avatar name={c.name} person={c.id} />}",
+      "title={c.name}",
+      "meta={c.time}",
+      "secondary={c.text}",
+      "unread={c.unread}",
+      "selected={selected === c.id}",
+      "onClick={() => setSelected(c.id)}"
+    ],
+    "controls": [
+      {
+        "kind": "switch",
+        "name": "disabled"
+      }
+    ],
+    "states": [
+      {
+        "prop": "default",
+        "value": true
+      },
+      {
+        "prop": "disabled",
+        "value": true
+      },
+      {
+        "prop": "selected",
+        "value": true
+      }
+    ]
+  },
   "logo": {
     "tag": "Logo",
     "children": "none",
@@ -4748,6 +4836,17 @@
     "controls": [
       {
         "kind": "select",
+        "name": "variant",
+        "options": [
+          "text",
+          "image",
+          "file",
+          "voice"
+        ],
+        "default": "text"
+      },
+      {
+        "kind": "select",
         "name": "from",
         "options": [
           "user",
@@ -4756,6 +4855,15 @@
           "other"
         ],
         "initial": "user"
+      },
+      {
+        "kind": "select",
+        "name": "grouped",
+        "options": [
+          "first",
+          "middle",
+          "last"
+        ]
       },
       {
         "kind": "select",
@@ -4771,7 +4879,28 @@
         "initial": "How do I cancel my subscription?"
       }
     ],
-    "states": []
+    "states": [
+      {
+        "prop": "default",
+        "value": true
+      },
+      {
+        "prop": "variant",
+        "value": "text"
+      },
+      {
+        "prop": "variant",
+        "value": "image"
+      },
+      {
+        "prop": "variant",
+        "value": "file"
+      },
+      {
+        "prop": "variant",
+        "value": "voice"
+      }
+    ]
   },
   "money-input": {
     "tag": "MoneyInput",
@@ -4781,6 +4910,14 @@
       "defaultValue={1250}"
     ],
     "controls": [
+      {
+        "kind": "select",
+        "name": "variant",
+        "options": [
+          "filled",
+          "outlined"
+        ]
+      },
       {
         "kind": "select",
         "name": "size",
@@ -4840,6 +4977,14 @@
       {
         "prop": "size",
         "value": "lg"
+      },
+      {
+        "prop": "variant",
+        "value": "filled"
+      },
+      {
+        "prop": "variant",
+        "value": "outlined"
       }
     ]
   },
@@ -5505,6 +5650,14 @@
     "controls": [
       {
         "kind": "select",
+        "name": "variant",
+        "options": [
+          "filled",
+          "outlined"
+        ]
+      },
+      {
+        "kind": "select",
         "name": "size",
         "options": [
           "sm",
@@ -5570,6 +5723,14 @@
       {
         "prop": "size",
         "value": "lg"
+      },
+      {
+        "prop": "variant",
+        "value": "filled"
+      },
+      {
+        "prop": "variant",
+        "value": "outlined"
       }
     ]
   },
@@ -6169,6 +6330,15 @@
     "controls": [
       {
         "kind": "select",
+        "name": "variant",
+        "options": [
+          "filled",
+          "outlined"
+        ],
+        "default": "filled"
+      },
+      {
+        "kind": "select",
         "name": "size",
         "options": [
           "sm",
@@ -6222,6 +6392,14 @@
       {
         "prop": "size",
         "value": "lg"
+      },
+      {
+        "prop": "variant",
+        "value": "filled"
+      },
+      {
+        "prop": "variant",
+        "value": "outlined"
       }
     ]
   },
@@ -6463,14 +6641,15 @@
           "bookub",
           "payub",
           "founderub",
+          "go",
           "people",
           "contracts",
           "forms",
+          "assist",
           "commerce",
           "money",
           "capital",
           "mind",
-          "go",
           "command-hub",
           "runner",
           "book-hub",
@@ -6838,10 +7017,10 @@
         "name": "variant",
         "options": [
           "glass",
+          "text",
           "filled",
           "tonal",
           "outlined",
-          "text",
           "hero",
           "subtle",
           "destructive",
@@ -6958,6 +7137,10 @@
       },
       {
         "prop": "variant",
+        "value": "text"
+      },
+      {
+        "prop": "variant",
         "value": "filled"
       },
       {
@@ -6967,10 +7150,6 @@
       {
         "prop": "variant",
         "value": "outlined"
-      },
-      {
-        "prop": "variant",
-        "value": "text"
       },
       {
         "prop": "variant",
@@ -7479,6 +7658,15 @@
     "controls": [
       {
         "kind": "select",
+        "name": "variant",
+        "options": [
+          "filled",
+          "outlined"
+        ],
+        "default": "outlined"
+      },
+      {
+        "kind": "select",
         "name": "size",
         "options": [
           "sm",
@@ -7545,6 +7733,14 @@
       {
         "prop": "size",
         "value": "lg"
+      },
+      {
+        "prop": "variant",
+        "value": "filled"
+      },
+      {
+        "prop": "variant",
+        "value": "outlined"
       }
     ]
   },
@@ -7585,6 +7781,14 @@
       "defaultValue=\"09:00\""
     ],
     "controls": [
+      {
+        "kind": "select",
+        "name": "variant",
+        "options": [
+          "filled",
+          "outlined"
+        ]
+      },
       {
         "kind": "select",
         "name": "size",
@@ -7641,6 +7845,14 @@
       {
         "prop": "size",
         "value": "lg"
+      },
+      {
+        "prop": "variant",
+        "value": "filled"
+      },
+      {
+        "prop": "variant",
+        "value": "outlined"
       }
     ]
   },

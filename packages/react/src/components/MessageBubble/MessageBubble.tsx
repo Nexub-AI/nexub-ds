@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { Copy, RefreshCw, ThumbsDown, ThumbsUp } from '@nexub/icons';
+import { Copy, Heart, RefreshCw, ThumbsDown, ThumbsUp } from '@nexub/icons';
 import { cn } from '../../utils/cn.js';
 import { IconButton } from '../IconButton/IconButton.js';
 import { Provider as TooltipProvider, Tooltip } from '../Tooltip/Tooltip.js';
@@ -27,6 +27,8 @@ export interface MessageStrings {
   showAll: string;
   /** 12.2: MessageCard's overflow menu button. */
   moreActions: string;
+  /** 13.0: read before the reaction list. */
+  reactions: string;
 }
 
 // ponytail: local English fallbacks until these keys land in NexubMessages.
@@ -44,6 +46,7 @@ export const defaultMessageStrings: MessageStrings = {
   showLess: 'Show less',
   showAll: 'Show all',
   moreActions: 'More actions',
+  reactions: 'Reactions',
 };
 
 /** 11.5: `other` is a third party in a group conversation (another person or agent). */
@@ -70,6 +73,32 @@ export interface MessageBubbleProps extends React.HTMLAttributes<HTMLElement> {
    * toggle appears and the clamped edge fades out. @default false
    */
   collapse?: number | false;
+  /**
+   * 13.0: the bubble's content. `image`: an `<img>` child fills the bubble, clipped by its corners.
+   * `file`: a `MessageFile` child. `voice`: a `MessageVoice` child. @default 'text'
+   */
+  variant?: MessageVariant;
+  /**
+   * 13.0: this bubble's place in a run of bubbles from one sender. `first` shows the name,
+   * `last` shows the avatar, the tail and `time`; `middle` shows none of them. Leave unset for a lone bubble.
+   */
+  grouped?: 'first' | 'middle' | 'last';
+  /** 13.0: shown under the bubble, e.g. "09:41". In a group, only under the last bubble. */
+  time?: React.ReactNode;
+  /** 13.0: a small pill over the bubble's bottom edge. Hearts are drawn in `--color-like`. */
+  reactions?: MessageReaction[];
+}
+
+/** 13.0 */
+export type MessageVariant = 'text' | 'image' | 'file' | 'voice';
+
+/** 13.0: one reaction on a message. */
+export interface MessageReaction {
+  emoji: string;
+  /** Shown when more than 1. */
+  count?: number;
+  /** Read instead of the emoji, e.g. "Heart". */
+  label?: string;
 }
 
 // Classes for 1–6 lines (strict-CSP safe, as Truncate and Text); larger counts set the clamp
@@ -80,11 +109,42 @@ const LINE_CLAMP: Record<number, string> = {
 // The fade is a mask (alpha only), so it shows the bubble's own surface in either theme.
 const FADE = '[mask-image:linear-gradient(to_bottom,var(--color-surface)_calc(100%-1.5em),transparent)]';
 
-const USER_BUBBLE =
-  'whitespace-pre-wrap break-words rounded-shape-container rounded-ee-[0.375rem] bg-[var(--color-primary-container)] px-4 py-2.5 text-body-md text-[var(--color-on-primary-container)]';
+// 13.0: bubbles are 24px (shape-overlay) with a 4px tail corner on the sender's side.
+// Outgoing: --color-bubble-out with on-primary text. Incoming: surface-container-low in light,
+// surface-container in dark, so it reads on either theme's page.
+const BUBBLE = 'whitespace-pre-wrap break-words rounded-shape-overlay text-body-md';
+const OUT = 'bg-[var(--color-bubble-out)] text-[var(--color-on-primary)]';
+const IN = 'bg-[color:light-dark(var(--color-surface-container-low),var(--color-surface-container))] text-[var(--color-on-surface)]';
+const PADDING: Record<MessageVariant, string> = {
+  text: 'px-4 py-2.5',
+  // The image fills the bubble; the bubble's corners (tail included) clip it.
+  image: 'overflow-hidden p-0 [&_img]:block [&_img]:h-auto [&_img]:max-w-full',
+  file: 'p-2',
+  voice: 'py-2 ps-2 pe-4',
+};
 
+const HEARTS = new Set(['❤️', '❤', '♥️', '♥']);
 export const MessageBubble = React.forwardRef<HTMLElement, MessageBubbleProps>(
-  ({ from, avatar, name, meta, status, onRetry, messages, collapse = false, className, children, ...props }, ref) => {
+  (
+    {
+      from,
+      avatar,
+      name,
+      meta,
+      status,
+      onRetry,
+      messages,
+      collapse = false,
+      variant = 'text',
+      grouped,
+      time,
+      reactions,
+      className,
+      children,
+      ...props
+    },
+    ref,
+  ) => {
     const m = { ...defaultMessageStrings, ...useNexubMessages(), ...messages };
     const lines = typeof collapse === 'number' && collapse > 0 ? Math.floor(collapse) : 0;
     const contentId = React.useId();
@@ -151,7 +211,7 @@ export const MessageBubble = React.forwardRef<HTMLElement, MessageBubbleProps>(
           <button
             type="button"
             onClick={onRetry}
-            className="nx-state-layer rounded-shape-min px-1 font-medium text-[var(--color-primary)] underline-offset-2 hover:underline"
+            className="nx-state-layer rounded-shape-min px-1 font-medium text-[var(--color-primary-text)] underline-offset-2 hover:underline"
           >
             {m.retry}
           </button>
@@ -159,11 +219,66 @@ export const MessageBubble = React.forwardRef<HTMLElement, MessageBubbleProps>(
       </p>
     );
 
-    const shownName = from === 'other' ? name : undefined;
-    const header = (shownName || meta) && (
+    // 13.0 grouping: a run of bubbles from one sender shows the name on the first,
+    // the avatar and the time on the last, and the tail only on the last.
+    const isLast = !grouped || grouped === 'last';
+    const isFirst = !grouped || grouped === 'first';
+    const shownName = from === 'other' && isFirst ? name : undefined;
+    const shownMeta = isFirst ? meta : undefined;
+    const header = (shownName || shownMeta) && (
       <div className="mb-1 flex items-baseline gap-2 text-label-sm text-[var(--color-on-surface-muted)]">
         {shownName && <span className="font-medium text-[var(--color-on-surface)]">{shownName}</span>}
-        {meta && <span>{meta}</span>}
+        {shownMeta && <span>{shownMeta}</span>}
+      </div>
+    );
+    const footer = time && isLast && (
+      <div data-nx="message-time" className="mt-1 px-1 text-label-sm text-[var(--color-on-surface-muted)]">
+        {time}
+      </div>
+    );
+    const reactionList = reactions?.filter((r) => r.emoji);
+    const reactionPill = reactionList && reactionList.length > 0 && (
+      <div
+        data-nx="message-reactions"
+        className={cn(
+          'absolute -bottom-3 flex h-6 items-center gap-1 rounded-full bg-[var(--color-surface-elevated)] px-2 text-label-sm tabular-nums text-[var(--color-on-surface-variant)] shadow-elevation-1',
+          from === 'user' ? 'start-3' : 'end-3',
+        )}
+      >
+        <span className="sr-only">
+          {`${m.reactions}: ${reactionList.map((r) => (r.count && r.count > 1 ? `${r.label ?? r.emoji} ${r.count}` : (r.label ?? r.emoji))).join(', ')}`}
+        </span>
+        {reactionList.map((r) => (
+          <span key={r.emoji} aria-hidden="true" className="inline-flex items-center gap-0.5">
+            {HEARTS.has(r.emoji) ? <Heart size={14} className="fill-[var(--color-like)] text-[var(--color-like)]" /> : <span>{r.emoji}</span>}
+            {r.count && r.count > 1 ? <span>{r.count}</span> : null}
+          </span>
+        ))}
+      </div>
+    );
+
+    const avatarSlot = avatar && (
+      // Grouped bubbles before the last keep the avatar's width, so the run lines up.
+      <div className={cn('shrink-0 self-end', !isLast && 'invisible')} aria-hidden={isLast ? undefined : true}>
+        {avatar}
+      </div>
+    );
+
+    const bubble = (side: 'out' | 'in') => (
+      <div className={cn('relative max-w-full', reactionPill && 'mb-3')}>
+        <div
+          data-variant={variant}
+          className={cn(
+            BUBBLE,
+            side === 'out' ? OUT : IN,
+            PADDING[variant],
+            isLast && (side === 'out' ? 'rounded-ee-[0.25rem]' : 'rounded-es-[0.25rem]'),
+          )}
+        >
+          {content}
+          {toggle}
+        </div>
+        {reactionPill}
       </div>
     );
 
@@ -173,36 +288,26 @@ export const MessageBubble = React.forwardRef<HTMLElement, MessageBubbleProps>(
         aria-label={label}
         aria-busy={status === 'sending' || undefined}
         data-from={from}
+        data-grouped={grouped}
         className={cn(
           'group flex w-full',
-          from === 'user' && (avatar ? 'items-start justify-end gap-3' : 'flex-col items-end'),
-          (from === 'assistant' || from === 'other') && 'items-start gap-3',
+          from === 'user' && 'items-end justify-end gap-2',
+          from === 'other' && 'items-end gap-2',
+          from === 'assistant' && 'items-start gap-3',
           from === 'system' && 'justify-center text-center text-label-sm text-[var(--color-on-surface-muted)]',
           className,
         )}
         {...props}
       >
-        {from === 'user' && avatar ? (
-          // 12.2: the avatar mirrors the assistant's, at the inline-end.
+        {from === 'user' ? (
           <>
-            <div className="flex min-w-0 max-w-[85%] flex-col items-end">
+            <div className="flex min-w-0 max-w-[72%] flex-col items-end">
               {header}
-              <div className={cn(USER_BUBBLE, 'max-w-full')}>
-                {content}
-                {toggle}
-              </div>
+              {bubble('out')}
               {error}
+              {footer}
             </div>
-            <div className="shrink-0">{avatar}</div>
-          </>
-        ) : from === 'user' ? (
-          <>
-            {header}
-            <div className={cn(USER_BUBBLE, 'max-w-[85%]')}>
-              {content}
-              {toggle}
-            </div>
-            {error}
+            {avatarSlot}
           </>
         ) : from === 'assistant' ? (
           <>
@@ -212,18 +317,17 @@ export const MessageBubble = React.forwardRef<HTMLElement, MessageBubbleProps>(
               {content}
               {toggle}
               {error}
+              {footer}
             </div>
           </>
         ) : from === 'other' ? (
           <>
-            {avatar && <div className="shrink-0">{avatar}</div>}
-            <div className="flex min-w-0 max-w-[85%] flex-col items-start">
+            {avatarSlot}
+            <div className="flex min-w-0 max-w-[72%] flex-col items-start">
               {header}
-              <div className="whitespace-pre-wrap break-words rounded-shape-container rounded-es-[0.375rem] bg-[var(--color-surface-container-high)] px-4 py-2.5 text-body-md text-[var(--color-on-surface)]">
-                {content}
-                {toggle}
-              </div>
+              {bubble('in')}
               {error}
+              {footer}
             </div>
           </>
         ) : (
@@ -238,6 +342,7 @@ export const MessageBubble = React.forwardRef<HTMLElement, MessageBubbleProps>(
   },
 );
 MessageBubble.displayName = 'MessageBubble';
+
 
 export type Feedback = 'up' | 'down' | null;
 
@@ -319,12 +424,12 @@ export const MessageActions = React.forwardRef<HTMLDivElement, MessageActionsPro
             <>
               <Tooltip label={m.goodResponse}>
                 <IconButton size="sm" label={m.goodResponse} aria-pressed={feedback === 'up'} onClick={() => toggle('up')}>
-                  <ThumbsUp size="sm" aria-hidden="true" className={cn(feedback === 'up' && 'text-[var(--color-primary)]')} />
+                  <ThumbsUp size="sm" aria-hidden="true" className={cn(feedback === 'up' && 'text-[var(--color-primary-text)]')} />
                 </IconButton>
               </Tooltip>
               <Tooltip label={m.badResponse}>
                 <IconButton size="sm" label={m.badResponse} aria-pressed={feedback === 'down'} onClick={() => toggle('down')}>
-                  <ThumbsDown size="sm" aria-hidden="true" className={cn(feedback === 'down' && 'text-[var(--color-primary)]')} />
+                  <ThumbsDown size="sm" aria-hidden="true" className={cn(feedback === 'down' && 'text-[var(--color-primary-text)]')} />
                 </IconButton>
               </Tooltip>
             </>

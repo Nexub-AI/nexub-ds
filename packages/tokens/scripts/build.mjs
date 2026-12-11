@@ -5,7 +5,7 @@ import { Hct, argbFromHex, hexFromArgb } from '@material/material-color-utilitie
 import { fileURLToPath } from 'node:url';
 import { compose, swift } from './platforms.mjs';
 import { writeFigma, writeFigmaVariables } from './figma.mjs';
-import { APP_ALIASES, CHART_KEYS, DIVISIONS, DIVISION_APPS, LEVELS, MOTION_PRESETS, PRODUCTS, ROLES, REM_COMPAT_CSS, SIGNATURE, SPRINGS, applyRem, categoryColors, divisionPalettes, palettes, rolesCss, signaturePalettes, signatureRoles, spring, tertiary, tonesAt } from './generate.mjs';
+import { APP_ALIASES, CHART_KEYS, DIVISIONS, DIVISION_APPS, LEVELS, MOTION_PRESETS, PRODUCTS, ROLES, REM_COMPAT_CSS, SIGNATURE, SPRINGS, applyRem, categoryColors, peopleColors, STATUS_COLORS, divisionPalettes, palettes, rolesCss, signaturePalettes, signatureRoles, spring, tertiary, tonesAt } from './generate.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, '..');
@@ -325,8 +325,39 @@ export function nativeTokens(t) {
       ),
     ]),
   );
+  // 13.0 people (person palette) per contrast level × scheme, and status colours per scheme.
+  // Same values as --color-person-* / --color-online etc. in roles.css. bubbleOut and
+  // ringNew are the (signature) primary in light.
+  const people = Object.fromEntries(
+    LEVELS.map((lvl) => [
+      lvl,
+      Object.fromEntries(
+        ['light', 'dark'].map((scheme, i) => [
+          scheme,
+          peopleColors().map((pc) => ({
+            container: pc.container[i],
+            onContainer: (lvl === 'high' ? pc.onContainerHigh : pc.onContainer)[i],
+            accent: pc.accent[i],
+          })),
+        ]),
+      ),
+    ]),
+  );
+  const status = Object.fromEntries(
+    ['light', 'dark'].map((scheme, i) => [
+      scheme,
+      Object.fromEntries(
+        Object.entries(STATUS_COLORS).map(([k, pair]) => [
+          k,
+          pair[i] === 'rgb(255 255 255 / 0.07)' ? 'rgba(255,255,255,0.07)' : (pair[i] ?? sigRoles.standard[scheme].primary),
+        ]),
+      ),
+    ]),
+  );
   return {
     color: {
+      people,
+      status,
       roles: schemes({ ...ROLES, ...tertiary('primary') }),
       products,
       divisions,
@@ -553,6 +584,11 @@ writeFileSync(`${root}/dist/json/divisions.json`, readFileSync(`${root}/tokens/p
 
 // Component tier (DTCG, documentation + tooling only: components read these
 // with var() fallbacks, so nothing is declared on :root).
+// 13.0: the person palette and status colours as plain data (light / dark hex).
+writeFileSync(
+  `${root}/dist/json/people.json`,
+  JSON.stringify({ people: peopleColors(), status: STATUS_COLORS }, null, 2) + '\n',
+);
 writeFileSync(`${root}/dist/json/component.json`, readFileSync(`${root}/tokens/component/component.json`));
 
 console.log('✓ @nexub/tokens built successfully.');

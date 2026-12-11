@@ -55,7 +55,7 @@ export default function IllustrationPage() {
         <div className="grid gap-3">
           {whenToUse.map((w) => (
             <Card key={w.context} className="grid gap-1 p-4 sm:grid-cols-[160px_1fr] sm:gap-4">
-              <Text weight="semibold" className="!text-primary">{w.context}</Text>
+              <Text weight="semibold" className="!text-primary-text">{w.context}</Text>
               <Text tone="secondary">{w.guidance}</Text>
             </Card>
           ))}

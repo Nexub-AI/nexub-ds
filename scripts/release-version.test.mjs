@@ -20,15 +20,15 @@ test('no rollover from 10.0 on', () => {
   assert.equal(nextVersion('10.10.0', '10.11.0'), '10.11.0');
 });
 
-test('12.0: the approved major passes from 11.x, and only that one', () => {
-  assert.equal(nextVersion('11.9.0', '12.0.0'), '12.0.0');
-  assert.equal(nextVersion('11.9.3', '12.0.0'), '12.0.0');
-  assert.equal(nextVersion('12.0.0', '12.1.0'), '12.1.0');
-  assert.equal(nextVersion('12.0.0', '12.0.1'), '12.0.1');
-  assert.throws(() => nextVersion('12.0.0', '13.0.0'), /major bump/);
-  assert.throws(() => nextVersion('12.4.0', '13.0.0'), /major bump/);
-  assert.throws(() => nextVersion('11.9.0', '13.0.0'), /major bump/);
-  assert.throws(() => nextVersion('10.9.0', '12.0.0'), /major bump/);
+test('13.0: the approved major passes from 12.x, and only that one', () => {
+  assert.equal(nextVersion('12.10.2', '13.0.0'), '13.0.0');
+  assert.equal(nextVersion('12.4.0', '13.0.0'), '13.0.0');
+  assert.equal(nextVersion('13.0.0', '13.1.0'), '13.1.0');
+  assert.equal(nextVersion('13.0.0', '13.0.1'), '13.0.1');
+  assert.throws(() => nextVersion('13.0.0', '14.0.0'), /major bump/);
+  assert.throws(() => nextVersion('13.4.0', '14.0.0'), /major bump/);
+  assert.throws(() => nextVersion('12.10.2', '14.0.0'), /major bump/);
+  assert.throws(() => nextVersion('11.9.0', '12.0.0'), /major bump/);
   assert.throws(() => nextVersion('10.9.0', '11.0.0'), /major bump/);
 });
 

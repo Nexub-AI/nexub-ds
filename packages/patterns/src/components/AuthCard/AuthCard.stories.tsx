@@ -39,7 +39,7 @@ export const Default: Story = {
           <>
             <span>
               Don&apos;t have an account?{' '}
-              <a href="#" style={{ color: 'var(--color-primary)', textDecoration: 'underline' }}>
+              <a href="#" style={{ color: 'var(--color-primary-text)', textDecoration: 'underline' }}>
                 Sign up
               </a>
             </span>

@@ -13,7 +13,8 @@
   "field": {
     "$extensions": { "dev.nexub": { "docs": ["input", "textarea", "select", "combobox", "combobox-field", "multi-select", "date-picker", "date-range-picker", "otp-input", "color-picker", "emoji-picker", "icon-picker"] } },
     "$description": "Input, Textarea, Select and Combobox triggers.",
-    "bg":     { "$type": "color",     "$value": "{color.surface-container-lowest}", "$extensions": { "dev.nexub": { "css": "var(--color-surface-container-lowest)" } } },
+    "bg":     { "$type": "color",     "$value": "{color.surface-container-low}", "$description": "13.0: outlined fields sit on the card colour.", "$extensions": { "dev.nexub": { "css": "var(--color-surface-container-low)" } } },
+    "filled-bg": { "$type": "color",  "$value": "{color.surface-container}", "$description": "variant=\"filled\": search boxes and composers (no border, pill).", "$extensions": { "dev.nexub": { "css": "var(--color-surface-container)" } } },
     "fg":     { "$type": "color",     "$value": "{color.on-surface}",               "$extensions": { "dev.nexub": { "css": "var(--color-on-surface)" } } },
     "border": { "$type": "color",     "$value": "{color.outline}",                  "$extensions": { "dev.nexub": { "css": "var(--color-outline)" } } },
     "radius": { "$type": "dimension", "$value": "{shape.field}",                    "$extensions": { "dev.nexub": { "css": "var(--shape-field)" } } }
@@ -22,7 +23,7 @@
     "$extensions": { "dev.nexub": { "docs": ["card"] } },
     "bg":     { "$type": "color",     "$value": "{color.surface-elevated}", "$extensions": { "dev.nexub": { "css": "var(--color-surface-elevated)" } } },
     "fg":     { "$type": "color",     "$value": "{color.on-surface}",       "$extensions": { "dev.nexub": { "css": "var(--color-on-surface)" } } },
-    "border": { "$type": "color",     "$value": "{color.outline-variant}",  "$description": "At 60% opacity.", "$extensions": { "dev.nexub": { "css": "color-mix(in srgb,var(--color-outline-variant) 60%,transparent)" } } },
+    "border": { "$type": "color",     "$value": "{color.edge}",  "$description": "13.0 Calm Depth: --color-edge, transparent in light (cards separate by tone) and a faint white line in dark.", "$extensions": { "dev.nexub": { "css": "var(--color-edge)" } } },
     "radius": { "$type": "dimension", "$value": "{shape.container}",        "$extensions": { "dev.nexub": { "css": "var(--shape-container)" } } }
   },
   "badge": {
@@ -72,7 +73,7 @@
   "tabs": {
     "$extensions": { "dev.nexub": { "docs": ["tabs"] } },
     "fg": { "$type": "color", "$value": "{color.on-surface-variant}", "$extensions": { "dev.nexub": { "css": "var(--color-on-surface-variant)" } } },
-    "active-fg": { "$type": "color", "$value": "{color.primary}", "$description": "Line variant; the pill variant keeps on-surface.", "$extensions": { "dev.nexub": { "css": "var(--color-primary)" } } },
+    "active-fg": { "$type": "color", "$value": "{color.primary-text}", "$description": "Line variant; the pill variant keeps on-surface.", "$extensions": { "dev.nexub": { "css": "var(--color-primary-text)" } } },
     "indicator": { "$type": "color", "$value": "{color.primary}", "$description": "The sliding bar of the line variant.", "$extensions": { "dev.nexub": { "css": "var(--color-primary)" } } }
   },
   "table": {
@@ -96,7 +97,8 @@
     "$extensions": { "dev.nexub": { "docs": ["avatar", "avatar-group"] } },
     "bg": { "$type": "color", "$value": "{color.surface-container-high}", "$extensions": { "dev.nexub": { "css": "var(--color-surface-container-high)" } } },
     "fg": { "$type": "color", "$value": "{color.on-surface-muted}", "$extensions": { "dev.nexub": { "css": "var(--color-on-surface-muted)" } } },
-    "radius": { "$type": "dimension", "$value": "9999px", "$description": "A circle.", "$extensions": { "dev.nexub": { "css": "9999px" } } }
+    "radius": { "$type": "dimension", "$value": "9999px", "$description": "A circle.", "$extensions": { "dev.nexub": { "css": "9999px" } } },
+    "ring-color": { "$type": "color", "$value": "{color.surface-container-low}", "$description": "13.0: the surface behind the avatar; draws the status-dot ring and the story-ring gap.", "$extensions": { "dev.nexub": { "css": "var(--color-surface-container-low)" } } }
   },
   "alert": {
     "$extensions": { "dev.nexub": { "docs": ["alert"] } },

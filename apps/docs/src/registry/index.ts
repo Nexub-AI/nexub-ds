@@ -175,6 +175,8 @@ import funnelEntry from './components/funnel';
 import heatmapEntry from './components/heatmap';
 import gaugeEntry from './components/gauge';
 import worldMapEntry from './components/world-map';
+import listRowEntry from './components/list-row';
+import countBadgeEntry from './components/count-badge';
 import bentoGridEntry from './patterns/bento-grid';
 
 // ─── 1.7.0 ────────────────────────────────────────────────────────────────────
@@ -396,6 +398,8 @@ export const componentEntries: ComponentEntry[] = [
   heatmapEntry,
   gaugeEntry,
   worldMapEntry,
+  listRowEntry,
+  countBadgeEntry,
   cardEntry,
   mediaCardEntry,
   // Dividers

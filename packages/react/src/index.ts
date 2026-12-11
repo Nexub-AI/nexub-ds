@@ -1,6 +1,8 @@
 // Utilities
 export { cn } from './utils/cn.js';
 export type { Size } from './utils/control.js';
+export { personHue } from './utils/personHue.js';
+export type { PersonHue } from './utils/personHue.js';
 export { startViewTransition } from './utils/viewTransition.js';
 export { safeHref, safeSrc } from './utils/safeHref.js';
 export type { SafeHrefOptions } from './utils/safeHref.js';
@@ -25,7 +27,11 @@ export type { ThinkingIndicatorProps, ThinkingIndicatorMessages } from './compon
 export { StreamingText } from './components/StreamingText/index.js';
 export type { StreamingTextProps } from './components/StreamingText/index.js';
 export { MessageBubble, MessageActions, defaultMessageStrings } from './components/MessageBubble/index.js';
-export type { MessageBubbleProps, MessageActionsProps, MessageFrom, MessageStrings, Feedback, MessageAction } from './components/MessageBubble/index.js';
+export type { MessageBubbleProps, MessageActionsProps, MessageFrom, MessageStrings, Feedback, MessageAction, MessageVariant, MessageReaction } from './components/MessageBubble/index.js';
+export { MessageFile } from './components/MessageFile/index.js';
+export type { MessageFileProps, MessageFileStrings } from './components/MessageFile/index.js';
+export { MessageVoice } from './components/MessageVoice/index.js';
+export type { MessageVoiceProps, MessageVoiceStrings } from './components/MessageVoice/index.js';
 export { MessageCard } from './components/MessageCard/index.js';
 export type { MessageCardProps, MessageCardAction, MessageCardField } from './components/MessageCard/index.js';
 export { Highlight } from './components/Highlight/index.js';
@@ -109,6 +115,10 @@ export { Badge, badgeVariants } from './components/Badge/index.js';
 export type { BadgeProps } from './components/Badge/index.js';
 export { AgentBadge } from './components/Badge/index.js';
 export type { AgentBadgeProps } from './components/Badge/index.js';
+export { CountBadge } from './components/CountBadge/index.js';
+export type { CountBadgeProps } from './components/CountBadge/index.js';
+export { ListRow } from './components/ListRow/index.js';
+export type { ListRowProps } from './components/ListRow/index.js';
 
 export { FilterChip } from './components/FilterChip/index.js';
 export type { FilterChipProps } from './components/FilterChip/index.js';

@@ -64,7 +64,7 @@ export function SelectableCardContent({
       {icon != null && (
         <span
           aria-hidden
-          className="flex shrink-0 text-[var(--color-on-surface-variant)] group-data-[state=checked]:text-[var(--color-primary)] group-data-[disabled]:text-[var(--color-text-disabled)]"
+          className="flex shrink-0 text-[var(--color-on-surface-variant)] group-data-[state=checked]:text-[var(--color-primary-text)] group-data-[disabled]:text-[var(--color-text-disabled)]"
         >
           {icon}
         </span>

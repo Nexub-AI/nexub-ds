@@ -225,7 +225,7 @@ export function MultiSelect<T extends string>({
                 <ListItem
                   variant="button"
                   title={messages.createOption(text)}
-                  leading={<Plus size="sm" color={roles.primary} />}
+                  leading={<Plus size="sm" color={roles['primary-text']} />}
                   onPress={() => {
                     onCreate(text);
                     setQuery('');
