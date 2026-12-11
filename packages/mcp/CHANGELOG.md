@@ -1,5 +1,11 @@
 # @nexub/mcp
 
+## 13.0.0
+
+### Patch Changes
+
+- @nexub/genui@13.0.0
+
 ## 12.10.2
 
 ### Patch Changes
