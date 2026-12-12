@@ -182,6 +182,13 @@ Roles are `light-dark()` values: they follow `data-theme` and `data-contrast` au
 | `inverse-on-surface` | `bg-inverse-on-surface` / `text-inverse-on-surface` / `border-inverse-on-surface` | `--color-inverse-on-surface` |  |
 | `inverse-primary` | `bg-inverse-primary` / `text-inverse-primary` / `border-inverse-primary` | `--color-inverse-primary` |  |
 | `scrim` | `bg-scrim` / `text-scrim` / `border-scrim` | `--color-scrim` |  |
+| `ground` | `bg-ground` / `text-ground` / `border-ground` | `--color-ground` |  |
+| `card` | `bg-card` / `text-card` / `border-card` | `--color-card` |  |
+| `pane` | `bg-pane` / `text-pane` / `border-pane` | `--color-pane` |  |
+| `info-tint` | `bg-info-tint` / `text-info-tint` / `border-info-tint` | `--color-info-tint` |  |
+| `on-info-tint` | `bg-on-info-tint` / `text-on-info-tint` / `border-on-info-tint` | `--color-on-info-tint` |  |
+| `neutral-tint` | `bg-neutral-tint` / `text-neutral-tint` / `border-neutral-tint` | `--color-neutral-tint` |  |
+| `on-neutral-tint` | `bg-on-neutral-tint` / `text-on-neutral-tint` / `border-on-neutral-tint` | `--color-on-neutral-tint` |  |
 | `tertiary` | `bg-tertiary` / `text-tertiary` / `border-tertiary` | `--color-tertiary` | Product brand accent (remapped by data-product) |
 | `on-tertiary` | `bg-on-tertiary` / `text-on-tertiary` / `border-on-tertiary` | `--color-on-tertiary` |  |
 | `tertiary-container` | `bg-tertiary-container` / `text-tertiary-container` / `border-tertiary-container` | `--color-tertiary-container` |  |
@@ -309,6 +316,7 @@ Raw radii (`rounded-sm` … `rounded-3xl`, `--radius-*`) exist; prefer the shape
 | `--elevation-2` | `shadow-elevation-2` | 0 0 0 1px light-dark(rgb(26 28 30 / 0.06), rgb(255 255 255 / 0.08)), 0 2px 4px light-dark(rgb(26 28 30 / 0.06), rgb(0 0 0 / 0.4)), 0 8px 20px light-dark(rgb(26 28 30 / 0.08), rgb(0 0 0 / 0.45)) |
 | `--elevation-3` | `shadow-elevation-3` | 0 0 0 1px light-dark(rgb(26 28 30 / 0.06), rgb(255 255 255 / 0.08)), 0 4px 8px light-dark(rgb(26 28 30 / 0.08), rgb(0 0 0 / 0.45)), 0 20px 48px light-dark(rgb(26 28 30 / 0.16), rgb(0 0 0 / 0.55)) |
 | `--elevation-0-5` |  | 0 1px 2px light-dark(rgb(40 44 56 / 0.05), transparent) |
+| `--elevation-card` |  | 0 1px 2px light-dark(rgb(41 46 56 / 0.05), transparent), inset 0 1px 0 light-dark(transparent, rgb(255 255 255 / 0.06)) |
 
 Shadows are only for things that float. In-flow cards use tone (`surface-container-*`) and a hairline, not a shadow.
 
@@ -525,6 +533,7 @@ Never use a component marked deprecated.
 - [Box](components/box.md) `@nexub/react`: Generic container primitive with style token props.
 - [Card](components/card.md) `@nexub/react`: Surface container for grouping related content. Supports flat, surface, and interactive variants.
 - [Container](components/container.md) `@nexub/react`: Centres content at a maximum width with responsive side padding.
+- [Detail Panel](components/detail-panel.md) `@nexub/react`: A list with a side panel for the selected row: sticky, 24–26rem wide at 1024px and up; below that the app shows the detail as its own page.
 - [Flex](components/flex.md) `@nexub/react`: Flexbox layout primitive.
 - [Grid](components/grid.md) `@nexub/react`: CSS Grid layout primitive.
 - [Media Card](components/media-card.md) `@nexub/react`: An image card with a glass caption over a soft scrim. With `href`, the whole card is one link.
@@ -1635,7 +1644,7 @@ Small status indicator or label. Communicates state, category, or count.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant` | `'solid' \| 'soft' \| 'outline'` | `'solid'` | Visual fill style. |
+| `variant` | `'solid' \| 'soft' \| 'outline'` | `'solid'` | Visual fill style. 13.1: `soft` is text on a status tint (`--color-{neutral,info,success,warning,error}-tint` with `--color-on-…-tint`); use it for status pills. |
 | `tone` | `'success' \| 'danger' \| 'warning' \| 'info' \| 'neutral'` | `'neutral'` | Semantic color tone. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Badge size. |
 | `leadingIcon` | `React.ReactNode` |  | Icon or dot rendered before the label. |
@@ -2331,7 +2340,7 @@ Surface container for grouping related content. Supports flat, surface, and inte
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant` | `'flat' \| 'surface' \| 'interactive' \| 'showcase'` | `'flat'` | `interactive` lifts 2px on hover (spatial spring, elevation 1 → 2), sinks to 0.99 on press and adds a state layer. Use it for cards that are links or buttons. `showcase` is the marketing-mode card (24px corners, soft shadow, hover lift); a flat card outside `data-mode="marketing"`. |
+| `variant` | `'flat' \| 'surface' \| 'interactive' \| 'showcase'` | `'flat'` | 13.1: `flat` (the default) is an in-flow card: `--color-card` on the `--color-ground` page, with `--color-card-edge` and the `--elevation-card` lift (Tailwind: `bg-card border-card-edge shadow-card`). `interactive` lifts 2px on hover (spatial spring, elevation 1 → 2), sinks to 0.99 on press and adds a state layer. Use it for cards that are links or buttons. `showcase` is the marketing-mode card (24px corners, soft shadow, hover lift); a flat card outside `data-mode="marketing"`. |
 | `accent` | `ProductKey \| DivisionKey` |  | With `variant="showcase"`: an app- or division-coloured top edge and tint in marketing mode. An app key sets `data-product`, a division key `data-division`. Keys beyond leap, bookub, payub and founderub need `@nexub/themes/products` or `@nexub/themes/divisions`. Only for product-specific content. |
 | `effect` | `'none' \| 'sheen' \| 'tilt'` | `'none'` | Opt-in. `sheen` is a soft light that follows the pointer, with a brighter rim near the edge. `tilt` (4.3) also leans the card toward the pointer in 3D. Off for touch, reduced motion and reduced transparency. |
 | `tone` | `ToneValue` | `undefined` | Applies a semantic left-border accent. |
@@ -5147,6 +5156,153 @@ export default function Example() {
 ```
 
 Related: [info-list](info-list.md), [table](table.md)
+
+
+---
+
+# Detail Panel
+
+A list with a side panel for the selected row: sticky, 24–26rem wide at 1024px and up; below that the app shows the detail as its own page.
+
+- Package: `@nexub/react` · Category: Layout · Status: alpha
+- Import: `import { DetailPanel } from '@nexub/react';`
+- Docs: https://nexub-ds-docs.pages.dev/components/detail-panel
+
+## When to use
+
+- Orders, tickets, contacts: a list where people open one row at a time and keep the list in view.
+
+## When not to use
+
+- Edits that need the whole screen: open a page.
+- Content that must stay on top of everything: use Drawer or Dialog.
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `open` (required) | `boolean` |  | Whether the panel is open (a row is selected). |
+| `onClose` (required) | `() => void` |  | Called by the close button and Escape. Clear the selection here. |
+| `title` (required) | `ReactNode` |  | The panel heading, e.g. the order number. Focus moves here on open. |
+| `panel` (required) | `ReactNode` |  | The panel content (the selected row’s detail). |
+| `children` (required) | `ReactNode` |  | The list. |
+| `panelKey` | `React.Key` |  | What the panel shows (the selected row’s id). When it changes while open, focus moves to the heading again and returns to the new row on close. |
+| `headingLevel` | `2 \| 3 \| 4` | `2` | Heading level of `title`. |
+| `closeLabel` | `string` |  | Accessible name of the close button. Default: the localised "Close". |
+| `onModeChange` | `(mode: 'split' \| 'page') => void` |  | Called when the layout switches at 1024px. |
+| `panelClassName` | `string` |  | Extra classes for the panel. Set `--detail-panel-top` (default 1rem) on the layout or the panel to stop the sticky panel under a sticky app bar. |
+| `useDetailPanelMode()` | `() => 'split' \| 'page'` |  | Hook: `split` at 1024px and up (list and panel), `page` below (show the detail as its own page). `page` on the server and first render. `DETAIL_PANEL_QUERY` is the media query. |
+
+## Example: Orders
+
+Select a row to open its detail. Below 1024px the panel does not render.
+
+```tsx
+import * as React from 'react';
+import { Badge, DescriptionList, DetailPanel } from '@nexub/react';
+
+const orders = [
+  { id: '1042', customer: 'Asha Rao', total: '$248.00', status: 'Paid' },
+  { id: '1041', customer: 'Liam Tan', total: '$92.50', status: 'Refunded' },
+  { id: '1040', customer: 'Mei Chen', total: '$1,310.00', status: 'Pending' },
+] as const;
+const tone = { Paid: 'success', Refunded: 'neutral', Pending: 'warning' } as const;
+
+export default function Example() {
+  const [selected, setSelected] = React.useState<string | null>(null);
+  const order = orders.find((o) => o.id === selected);
+  return (
+    <DetailPanel
+      open={order != null}
+      onClose={() => setSelected(null)}
+      panelKey={selected ?? undefined}
+      title={order ? `Order #${order.id}` : null}
+      panel={
+        order && (
+          <DescriptionList.Root>
+            <DescriptionList.Item label="Customer">{order.customer}</DescriptionList.Item>
+            <DescriptionList.Item label="Total">{order.total}</DescriptionList.Item>
+            <DescriptionList.Item label="Status">
+              <Badge variant="soft" tone={tone[order.status]}>{order.status}</Badge>
+            </DescriptionList.Item>
+          </DescriptionList.Root>
+        )
+      }
+    >
+      <ul className="flex flex-col gap-1">
+        {orders.map((o) => (
+          <li key={o.id}>
+            <button
+              type="button"
+              aria-pressed={o.id === selected}
+              onClick={() => setSelected(o.id)}
+              className="nx-state-layer flex w-full items-center gap-3 rounded-shape-control bg-card px-4 py-3 text-start shadow-card aria-pressed:bg-selected"
+            >
+              <span className="flex-1 font-medium">#{o.id} · {o.customer}</span>
+              <span className="tabular-nums">{o.total}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </DetailPanel>
+  );
+}
+```
+
+## Example: Page below 1024px
+
+Use `useDetailPanelMode()` to show the detail as its own page on smaller screens.
+
+```tsx
+import * as React from 'react';
+import { Button, DetailPanel, useDetailPanelMode } from '@nexub/react';
+
+const tickets = ['Login loop on Android', 'Refund not received', 'Invoice address wrong'];
+
+export default function Example() {
+  const mode = useDetailPanelMode();
+  const [selected, setSelected] = React.useState<number | null>(null);
+  const close = () => setSelected(null);
+
+  // Below 1024px there is no side panel: show the detail as its own page.
+  if (mode === 'page' && selected != null) {
+    return (
+      <section className="flex flex-col gap-3">
+        <Button variant="text" onClick={close} className="self-start">Back to tickets</Button>
+        <h2 className="text-title-lg font-semibold">{tickets[selected]}</h2>
+        <p className="text-body-md text-on-surface-variant">The full ticket, as a page.</p>
+      </section>
+    );
+  }
+
+  return (
+    <DetailPanel
+      open={selected != null}
+      onClose={close}
+      panelKey={selected ?? undefined}
+      title={selected != null ? tickets[selected] : null}
+      panel={<p className="text-body-md text-on-surface-variant">The ticket, beside the list.</p>}
+    >
+      <div className="flex flex-col gap-1">
+        {tickets.map((t, i) => (
+          <Button key={t} variant="text" onClick={() => setSelected(i)} className="justify-start">
+            {t}
+          </Button>
+        ))}
+      </div>
+    </DetailPanel>
+  );
+}
+```
+
+## Accessibility
+
+- Roles: complementary (`aside`), named by the heading
+- `Escape`: Closes the panel and returns focus to the row.
+- On open, focus moves to the heading; Tab reaches the close button next.
+- On close (button or Escape), focus returns to the row that opened the panel.
+
+Related: [data-table](data-table.md), [list-row](list-row.md), [drawer](drawer.md), [card](card.md)
 
 
 ---
@@ -11906,6 +12062,8 @@ Tab-style control for mutually exclusive selections.
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Size of the segmented control. |
 | `value` | `string` |  | The controlled selected value. |
 | `defaultValue` | `string` |  | The initial selected value when uncontrolled. |
+| `SegmentedControl.Item count` | `number` |  | 13.1: a number after the label (tabular, muted), e.g. how many rows the segment holds. Part of the accessible name ("Open 12"). |
+| `SegmentedControl.Item tone` | `'default' \| 'attention'` | `'default'` | 13.1: `attention` shows `count` as a CountBadge, for segments that need action. Hidden at 0. |
 
 ## Example: Default
 
@@ -11939,6 +12097,24 @@ export default function Example() {
         </SegmentedControl.Root>
       ))}
     </div>
+  );
+}
+```
+
+## Example: Counts
+
+13.1: `count` after each label; `tone="attention"` for the segment that needs action.
+
+```tsx
+import { SegmentedControl } from '@nexub/react';
+
+export default function Example() {
+  return (
+    <SegmentedControl.Root defaultValue="open" aria-label="Orders">
+      <SegmentedControl.Item value="open" count={24}>Open</SegmentedControl.Item>
+      <SegmentedControl.Item value="review" count={3} tone="attention">Review</SegmentedControl.Item>
+      <SegmentedControl.Item value="closed" count={318}>Closed</SegmentedControl.Item>
+    </SegmentedControl.Root>
   );
 }
 ```
@@ -12213,7 +12389,8 @@ Vertical app navigation: a header, grouped items with icons, and a pinned footer
 | `SidebarGroup collapsible` | `boolean` | `false` | 12.2: the label becomes a button (`aria-expanded`, `aria-controls`) with a chevron that folds the items away. Stays open, toggle hidden, in the icon rail. |
 | `SidebarGroup defaultOpen / open / onOpenChange` | `boolean / boolean / (open: boolean) => void` | `true` | 12.2: uncontrolled start state, or controlled open state, of a `collapsible` group. |
 | `SidebarItem icon` | `ReactNode` |  | Leading icon; the only thing shown when collapsed. |
-| `SidebarItem active` | `boolean` |  | Marks the current page (`aria-current="page"`). |
+| `SidebarItem active` | `boolean` |  | Marks the current page (`aria-current="page"`). 13.1: a top item shows as a card on the ground (card colour, `--elevation-card`, semibold). |
+| `SidebarItem level` | `'top' \| 'sub'` | `'top'` | 13.1: `sub` is a second-level item under a top item: indented, smaller, active as a `primary-container` tint. Hidden in the icon rail. |
 | `SidebarItem asChild` | `boolean` |  | Use your router `<Link>` as the item; pass it as the only child. |
 | `Sidebar.Separator / Footer` | `compound` |  | A divider, and a footer that stays pinned while the items scroll. |
 
@@ -12286,6 +12463,35 @@ export default function Example() {
         <Sidebar.Group label="Work" collapsible>
           <Sidebar.Item href="#" icon={<Home size="sm" />} active>Overview</Sidebar.Item>
           <Sidebar.Item href="#" icon={<Folder size="sm" />}>Projects</Sidebar.Item>
+        </Sidebar.Group>
+        <Sidebar.Group label="Admin" collapsible defaultOpen={false}>
+          <Sidebar.Item href="#" icon={<BarChart3 size="sm" />}>Reports</Sidebar.Item>
+          <Sidebar.Item href="#" icon={<Settings size="sm" />}>Settings</Sidebar.Item>
+        </Sidebar.Group>
+      </Sidebar.Root>
+    </div>
+  );
+}
+```
+
+## Example: Sub items
+
+13.1: `level="sub"` under a top item; fold the groups not in use.
+
+```tsx
+import { Sidebar } from '@nexub/react';
+import { BarChart3, Home, Package, Settings } from '@nexub/icons';
+
+export default function Example() {
+  return (
+    <div className="flex h-90 items-start">
+      <Sidebar.Root aria-label="Commerce" className="rounded-shape-container">
+        <Sidebar.Group label="Sell" collapsible>
+          <Sidebar.Item href="#" icon={<Home size="sm" />}>Home</Sidebar.Item>
+          <Sidebar.Item href="#" icon={<Package size="sm" />} active>Orders</Sidebar.Item>
+          <Sidebar.Item href="#" level="sub" active>Open</Sidebar.Item>
+          <Sidebar.Item href="#" level="sub">Returns</Sidebar.Item>
+          <Sidebar.Item href="#" level="sub">Drafts</Sidebar.Item>
         </Sidebar.Group>
         <Sidebar.Group label="Admin" collapsible defaultOpen={false}>
           <Sidebar.Item href="#" icon={<BarChart3 size="sm" />}>Reports</Sidebar.Item>
@@ -12578,6 +12784,7 @@ A tiny trend line with no axes, for stat cards and table cells.
 | `values` (required) | `number[]` |  | The points, oldest first. |
 | `label` | `string` |  | Accessible summary, such as "Revenue, last 12 weeks, up 8%". Without it the sparkline is decorative. |
 | `color` | `ChartColor` | `1` | Palette colour, 1–8. |
+| `tone` | `'good' \| 'warning' \| 'danger' \| 'neutral'` |  | 13.1: a semantic tone for the line. Wins over `color`. |
 | `area` | `boolean` | `false` | Fill the area under the line. |
 
 ## Example: In a stat
@@ -12593,6 +12800,24 @@ export default function Example() {
         <p className="text-title-lg text-on-surface">$68,420</p>
       </div>
       <Sparkline area values={[42, 48, 45, 56, 61, 68]} label="Up 62% over six months" color={2} />
+    </div>
+  );
+}
+```
+
+## Example: Tones
+
+13.1: `tone` colours the line by meaning.
+
+```tsx
+import { Sparkline } from '@nexub/react';
+
+export default function Example() {
+  return (
+    <div className="flex items-center gap-6">
+      <Sparkline values={[4, 6, 5, 8, 9, 12]} tone="good" label="Revenue, rising" />
+      <Sparkline values={[9, 8, 8, 6, 7, 5]} tone="danger" label="Conversion, falling" />
+      <Sparkline values={[5, 6, 5, 6, 5, 6]} tone="neutral" label="Refunds, flat" />
     </div>
   );
 }

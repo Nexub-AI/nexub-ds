@@ -5,7 +5,7 @@ import { Hct, argbFromHex, hexFromArgb } from '@material/material-color-utilitie
 import { fileURLToPath } from 'node:url';
 import { compose, swift } from './platforms.mjs';
 import { writeFigma, writeFigmaVariables } from './figma.mjs';
-import { APP_ALIASES, CHART_KEYS, DIVISIONS, DIVISION_APPS, LEVELS, MOTION_PRESETS, PRODUCTS, ROLES, REM_COMPAT_CSS, SIGNATURE, SPRINGS, applyRem, categoryColors, peopleColors, STATUS_COLORS, divisionPalettes, palettes, rolesCss, signaturePalettes, signatureRoles, spring, tertiary, tonesAt } from './generate.mjs';
+import { APP_ALIASES, CHART_KEYS, DIVISIONS, DIVISION_APPS, LEVELS, MOTION_PRESETS, PRODUCTS, ROLES, REM_COMPAT_CSS, SIGNATURE, SPRINGS, applyRem, categoryColors, peopleColors, STATUS_COLORS, statusTints, divisionPalettes, palettes, rolesCss, signaturePalettes, signatureRoles, spring, tertiary, tonesAt } from './generate.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, '..');
@@ -79,9 +79,13 @@ function presetExtend(dictionary) {
     } else if (ns === 'shape') {
       borderRadius[`shape-${rest.join('-')}`] = `var(${varName})`;
     } else if (ns === 'shadow') {
-      boxShadow[rest.join('-')] = `var(${varName})`;
+      // shadow-card is --elevation-card since 13.1 (set under elevation).
+      if (rest.join('-') !== 'card') boxShadow[rest.join('-')] = `var(${varName})`;
     } else if (ns === 'elevation') {
       boxShadow[`elevation-${rest.join('-')}`] = `var(${varName})`;
+      // 13.1: the shadow-card utility is the in-flow card's lift. The legacy
+      // --shadow-card variable keeps its value for var() users.
+      if (rest.join('-') === 'card') boxShadow.card = `var(${varName})`;
     } else if (ns === 'z') {
       zIndex[rest.join('-')] = `var(${varName})`;
     } else if (ns === 'font' && rest[0] === 'family') {
@@ -106,6 +110,14 @@ function presetExtend(dictionary) {
 
   // Chart palettes are generated into roles.css (bg-chart-1, fill-chart-seq-3, stroke-chart-div-7).
   colors.chart = Object.fromEntries(CHART_KEYS.map((k) => [k, `var(--color-chart-${k})`]));
+  // 13.1: border-card-edge (and border-edge), the card's hairline: transparent in light, white 7% in dark.
+  colors.edge = 'var(--color-edge)';
+  colors['card-edge'] = 'var(--color-card-edge)';
+  // 13.1 status tints: bg-success-tint text-on-success-tint (info/neutral tints are roles above).
+  for (const k of ['success', 'warning', 'error']) {
+    colors[`${k}-tint`] = `var(--color-${k}-tint)`;
+    colors[`on-${k}-tint`] = `var(--color-on-${k}-tint)`;
+  }
 
   return {
     colors,
@@ -587,7 +599,7 @@ writeFileSync(`${root}/dist/json/divisions.json`, readFileSync(`${root}/tokens/p
 // 13.0: the person palette and status colours as plain data (light / dark hex).
 writeFileSync(
   `${root}/dist/json/people.json`,
-  JSON.stringify({ people: peopleColors(), status: STATUS_COLORS }, null, 2) + '\n',
+  JSON.stringify({ people: peopleColors(), status: STATUS_COLORS, statusTints: statusTints() }, null, 2) + '\n',
 );
 writeFileSync(`${root}/dist/json/component.json`, readFileSync(`${root}/tokens/component/component.json`));
 

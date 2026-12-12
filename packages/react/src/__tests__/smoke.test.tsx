@@ -147,6 +147,7 @@ const cases: Record<string, () => React.ReactElement> = {
   WorldMap: () => <N.WorldMap points={[{ country: 'SG', value: 42, label: '42 tenants' }]} />,
   ListRow: () => <N.ListRow title="Ada Lovelace" meta="09:41" secondary="See you" unread={2} />,
   CountBadge: () => <N.CountBadge count={3} />,
+  DetailPanel: () => <N.DetailPanel open={false} onClose={() => {}} title="Order" panel={null}>List</N.DetailPanel>,
   MessageFile: () => <N.MessageFile fileName="Q3.pdf" size="2 MB" href="/q3.pdf" />,
   MessageVoice: () => <N.MessageVoice duration="0:42" onPlayToggle={() => {}} />,
   SortableGroup: () => <N.SortableGroup lists={[{ id: 'a', label: 'A', items: ['x'] }]} onChange={() => {}} getLabel={(s: string) => s}><N.Sortable list="a">{(s: string) => s}</N.Sortable></N.SortableGroup>,

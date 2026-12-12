@@ -779,12 +779,15 @@ export interface SparklineProps extends Omit<React.SVGAttributes<SVGSVGElement>,
   label?: string;
   /** Palette colour or (11.3) a tone. */
   color?: ChartPaint;
+  /** 13.1: a semantic tone for the line (`good`, `warning`, `danger`, `neutral`). Wins over `color`. */
+  tone?: ChartTone;
   /** Fill the area under the line. */
   area?: boolean;
 }
 
 /** A tiny trend line with no axes, for stat cards and table cells. Fills its box (default 6rem × 2rem). */
-export function Sparkline(props: SparklineProps) {
+export function Sparkline({ tone, color, ...rest }: SparklineProps) {
+  const props = { ...rest, color: tone ?? color };
   return wantsLayer(props) ? <InteractiveSparkline {...props} /> : <SparklineView {...props} />;
 }
 

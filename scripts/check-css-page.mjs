@@ -19,8 +19,10 @@ import { scanSource, cssPlan, renderCss, pruneCss } from '../packages/tokens/bin
  * 12.1 set this to half of the 11.6 budget for react/styles.css (21,900 B, ROADMAP_12.x.md).
  * 13.0 raised it to the measured Calm Depth page (owner decision 2026-12-10): the person and
  * status colours, the field/card/avatar rules and the new tones add about 1 kB gzip.
+ * 13.1 raised it to the measured page again (22,870 → 23,058 B): the ground, card, pane and
+ * status-tint roles and the card lift, which every page loads (PR "Budget raises").
  */
-export const BUDGET = 22900;
+export const BUDGET = 23100;
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const pkgs = join(root, 'packages');

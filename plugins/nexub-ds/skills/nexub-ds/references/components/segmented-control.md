@@ -13,6 +13,8 @@ Tab-style control for mutually exclusive selections.
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Size of the segmented control. |
 | `value` | `string` |  | The controlled selected value. |
 | `defaultValue` | `string` |  | The initial selected value when uncontrolled. |
+| `SegmentedControl.Item count` | `number` |  | 13.1: a number after the label (tabular, muted), e.g. how many rows the segment holds. Part of the accessible name ("Open 12"). |
+| `SegmentedControl.Item tone` | `'default' \| 'attention'` | `'default'` | 13.1: `attention` shows `count` as a CountBadge, for segments that need action. Hidden at 0. |
 
 ## Example: Default
 
@@ -30,4 +32,4 @@ export default function Example() {
 }
 ```
 
-More examples (Sizes): https://nexub-ds-docs.pages.dev/components/segmented-control
+More examples (Sizes, Counts): https://nexub-ds-docs.pages.dev/components/segmented-control

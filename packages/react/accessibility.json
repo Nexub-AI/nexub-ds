@@ -594,6 +594,20 @@
       "screenReader": []
     },
     {
+      "slug": "detail-panel",
+      "name": "Detail Panel",
+      "package": "@nexub/react",
+      "automated": "pass",
+      "exceptions": [],
+      "keyboard": [
+        "Escape: Closes the panel and returns focus to the row."
+      ],
+      "screenReader": [
+        "On open, focus moves to the heading; Tab reaches the close button next.",
+        "On close (button or Escape), focus returns to the row that opened the panel."
+      ]
+    },
+    {
       "slug": "diagram-canvas",
       "name": "Diagram Canvas",
       "package": "@nexub/diagram",

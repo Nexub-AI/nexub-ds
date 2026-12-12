@@ -59,6 +59,11 @@ describe('charts', () => {
     expect(screen.getByRole('img', { name: 'Up 8%' })).toBeTruthy();
   });
 
+  it('13.1 Sparkline tone colours the line and wins over color', () => {
+    const { container } = render(<Sparkline values={[1, 3, 2]} tone="danger" color={3} />);
+    expect(container.querySelector('polyline')).toHaveClass('stroke-error');
+  });
+
   it('niceDomain spans zero and rounds both ends', () => {
     expect(niceDomain([3, 18])).toEqual([0, 20]);
     expect(niceDomain([-7, 18])).toEqual([-10, 20]);

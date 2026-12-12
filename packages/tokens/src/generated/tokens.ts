@@ -924,7 +924,8 @@ export const tokens = {
     "1": "0 0 0 1px light-dark(rgb(26 28 30 / 0.06), rgb(255 255 255 / 0.06)), 0 1px 2px light-dark(rgb(26 28 30 / 0.06), rgb(0 0 0 / 0.4)), 0 2px 6px light-dark(rgb(26 28 30 / 0.04), rgb(0 0 0 / 0.3))",
     "2": "0 0 0 1px light-dark(rgb(26 28 30 / 0.06), rgb(255 255 255 / 0.08)), 0 2px 4px light-dark(rgb(26 28 30 / 0.06), rgb(0 0 0 / 0.4)), 0 8px 20px light-dark(rgb(26 28 30 / 0.08), rgb(0 0 0 / 0.45))",
     "3": "0 0 0 1px light-dark(rgb(26 28 30 / 0.06), rgb(255 255 255 / 0.08)), 0 4px 8px light-dark(rgb(26 28 30 / 0.08), rgb(0 0 0 / 0.45)), 0 20px 48px light-dark(rgb(26 28 30 / 0.16), rgb(0 0 0 / 0.55))",
-    "0-5": "0 1px 2px light-dark(rgb(40 44 56 / 0.05), transparent)"
+    "0-5": "0 1px 2px light-dark(rgb(40 44 56 / 0.05), transparent)",
+    "card": "0 1px 2px light-dark(rgb(41 46 56 / 0.05), transparent), inset 0 1px 0 light-dark(transparent, rgb(255 255 255 / 0.06))"
   },
   "state": {
     "hover": "0.08",

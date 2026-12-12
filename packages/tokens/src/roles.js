@@ -90,6 +90,21 @@ export const ROLES = {
   'inverse-primary': ['primary', 80, 40, 80, 40],
   // Behind modals and under image captions; black in both themes.
   scrim: ['neutral', 0, 0, 0, 0],
+  // 13.1 platform refresh: names for the page and its cards, so apps never pick
+  // a container. ground is the page behind content (= surface); card is an
+  // in-flow card on it (= surface-container-low: white in light, a graphite
+  // step up in dark); pane is a raised side pane (DetailPanel), a half step
+  // under the cards in dark.
+  ground: ['neutral', 97, 9, 97, 9],
+  card: ['neutral', 100, 14, 100, 14],
+  pane: ['neutral', 100, 12, 100, 12],
+  // 13.1 status tints (Badge soft): info is primary-container's pair, neutral
+  // the filled field's. success/warning/error-tint are the brief's OKLCH values
+  // (statusTints() in scripts/generate.mjs), not tonal roles.
+  'info-tint': ['primary-soft', 94, 22, 92, 20],
+  'on-info-tint': ['primary', 37, 77, 25, 90],
+  'neutral-tint': ['neutral', 95, 19, 95, 19],
+  'on-neutral-tint': ['neutral-variant', 36, 74, 20, 90],
 };
 // Product brands remap the tertiary family.
 /** @param {string} product @returns {Record<string, RoleTones>} */
