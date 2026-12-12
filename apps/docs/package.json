@@ -23,22 +23,22 @@
     "@nexub/tokens": "workspace:*",
     "@xyflow/react": "^12.12.1",
     "html-to-image": "^1.11.13",
-    "next": "^16.4.6",
+    "next": "^16.5.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "shiki": "^4.6.0"
   },
   "devDependencies": {
-    "@next/bundle-analyzer": "^16.4.6",
+    "@next/bundle-analyzer": "^16.5.0",
     "@tailwindcss/postcss": "^4.3.5",
-    "@types/node": "^26.6.10",
+    "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.5",
-    "eslint-config-next": "^16.4.6",
-    "postcss": "^8.5.33",
+    "eslint-config-next": "^16.5.0",
+    "postcss": "^8.5.34",
     "tailwindcss": "^4.3.5",
     "typescript": "~6.0.3",
-    "wrangler": "4.168.0"
+    "wrangler": "4.170.0"
   }
 }
