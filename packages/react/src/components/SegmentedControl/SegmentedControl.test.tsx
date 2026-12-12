@@ -54,4 +54,31 @@ describe('SegmentedControl', () => {
     fireEvent.click(screen.getByRole('radio', { name: /grid/i }));
     expect(onValueChange).toHaveBeenCalledWith('grid');
   });
+
+  it('13.1 count: a muted tabular number after the label, part of the name', () => {
+    render(
+      <SegmentedControl.Root defaultValue="open" aria-label="Status">
+        <SegmentedControl.Item value="open" count={12}>
+          Open
+        </SegmentedControl.Item>
+      </SegmentedControl.Root>,
+    );
+    const item = screen.getByRole('radio', { name: 'Open 12' });
+    const count = item.querySelector('[data-nx="segment-count"]');
+    expect(count).toHaveTextContent('12');
+    expect(count).toHaveClass('tabular-nums', 'text-[var(--color-on-surface-muted)]');
+  });
+
+  it('13.1 tone="attention": the count is a CountBadge read as the number', () => {
+    render(
+      <SegmentedControl.Root defaultValue="all" aria-label="Queue">
+        <SegmentedControl.Item value="all">All</SegmentedControl.Item>
+        <SegmentedControl.Item value="review" count={3} tone="attention">
+          Review
+        </SegmentedControl.Item>
+      </SegmentedControl.Root>,
+    );
+    const item = screen.getByRole('radio', { name: 'Review 3' });
+    expect(item.querySelector('[data-nx="count-badge"]')).toBeInTheDocument();
+  });
 });

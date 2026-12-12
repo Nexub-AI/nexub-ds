@@ -46,3 +46,16 @@ export const Agent: Story = {
     </div>
   ),
 };
+
+/** 13.1: soft badges are text on the status tints (status pills). */
+export const StatusTints: Story = {
+  render: () => (
+    <div className="flex flex-wrap items-center gap-2">
+      <Badge variant="soft" tone="success">Paid</Badge>
+      <Badge variant="soft" tone="warning">Pending</Badge>
+      <Badge variant="soft" tone="danger">Failed</Badge>
+      <Badge variant="soft" tone="info">New</Badge>
+      <Badge variant="soft" tone="neutral">Draft</Badge>
+    </div>
+  ),
+};

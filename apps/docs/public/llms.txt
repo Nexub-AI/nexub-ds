@@ -63,6 +63,7 @@ Version 13.0.0. Install: `npm install @nexub/react @nexub/patterns @nexub/themes
 - [Date Range Picker](https://nexub-ds-docs.pages.dev/components/date-range-picker.md): Dual-calendar date range selector.
 - [Date Time Picker](https://nexub-ds-docs.pages.dev/components/date-time-picker.md): A DatePicker and a TimePicker that edit one Date, with an optional time-zone label.
 - [Description List](https://nexub-ds-docs.pages.dev/components/description-list.md): Key–value rows with list semantics: a receipt, a fee breakdown, the details of a record.
+- [Detail Panel](https://nexub-ds-docs.pages.dev/components/detail-panel.md): A list with a side panel for the selected row: sticky, 24–26rem wide at 1024px and up; below that the app shows the detail as its own page.
 - [Dialog](https://nexub-ds-docs.pages.dev/components/dialog.md): Modal dialog built on Radix UI. Fully accessible with focus trapping and ARIA roles.
 - [Diff View](https://nexub-ds-docs.pages.dev/components/diff-view.md): A unified diff with added and removed lines, for agent changes.
 - [Donut Chart](https://nexub-ds-docs.pages.dev/components/donut-chart.md): Parts of a whole, with an optional total in the hole. Keep it to six slices or fewer.

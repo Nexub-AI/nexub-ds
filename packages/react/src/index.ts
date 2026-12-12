@@ -342,6 +342,8 @@ export type { SliderProps, SliderMark } from './components/Slider/index.js';
 export { Toggle, toggleVariants } from './components/Toggle/index.js';
 export type { ToggleProps } from './components/Toggle/index.js';
 export { ToggleGroup } from './components/ToggleGroup/index.js';
+export { DetailPanel, useDetailPanelMode, DETAIL_PANEL_QUERY } from './components/DetailPanel/index.js';
+export type { DetailPanelProps } from './components/DetailPanel/index.js';
 export { SegmentedControl } from './components/SegmentedControl/index.js';
 export type { SegmentedControlProps, SegmentedControlItemProps } from './components/SegmentedControl/index.js';
 

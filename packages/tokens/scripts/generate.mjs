@@ -251,8 +251,32 @@ export const STATUS_COLORS = {
   bubbleOut: [null, '#1c65c8'],
   ringNew: [null, '#5b9eff'],
   edge: ['transparent', 'rgb(255 255 255 / 0.07)'],
+  // 13.1: the card's edge by name (bg-card + border-card-edge).
+  cardEdge: ['transparent', 'rgb(255 255 255 / 0.07)'],
 };
 const kebab = (k) => k.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`);
+
+// 13.1 status tints: text on a tint, for status pills and soft badges. The
+// platform refresh brief's OKLCH values [light, dark]; high contrast pushes the
+// ink further (the tint stays). info and neutral are tonal roles (roles.js).
+const STATUS_TINT_OKLCH = {
+  success: { tint: [[0.95, 0.05, 150], [0.3, 0.06, 150]], ink: [[0.42, 0.12, 150], [0.84, 0.12, 150]], inkHigh: [[0.3, 0.1, 150], [0.95, 0.05, 150]] },
+  warning: { tint: [[0.95, 0.06, 80], [0.31, 0.06, 75]], ink: [[0.45, 0.11, 70], [0.86, 0.11, 80]], inkHigh: [[0.32, 0.09, 70], [0.96, 0.05, 80]] },
+  error: { tint: [[0.95, 0.04, 25], [0.31, 0.07, 25]], ink: [[0.48, 0.17, 25], [0.85, 0.1, 25]], inkHigh: [[0.35, 0.14, 25], [0.95, 0.04, 25]] },
+};
+/** { success: { tint: [light, dark], ink: [...], inkHigh: [...] }, … } as hex. */
+export const statusTints = () =>
+  Object.fromEntries(
+    Object.entries(STATUS_TINT_OKLCH).map(([k, v]) => [
+      k,
+      Object.fromEntries(Object.entries(v).map(([part, pair]) => [part, pair.map((c) => oklchHex(...c))])),
+    ]),
+  );
+const tintCss = (high) =>
+  Object.entries(statusTints()).flatMap(([k, t]) => [
+    ...(high ? [] : [`  --color-${k}-tint: light-dark(${t.tint.join(', ')});`]),
+    `  --color-on-${k}-tint: light-dark(${(high ? t.inkHigh : t.ink).join(', ')});`,
+  ]);
 
 function peopleCss() {
   const people = peopleColors().flatMap((p) => [
@@ -263,12 +287,13 @@ function peopleCss() {
   const status = Object.entries(STATUS_COLORS).map(
     ([k, [l, d]]) => `  --color-${kebab(k)}: light-dark(${l ?? 'var(--color-primary)'}, ${d});`,
   );
-  return [...people, ...status].join('\n');
+  return [...people, ...status, ...tintCss(false)].join('\n');
 }
 const peopleHighCss = () =>
-  peopleColors()
-    .map((p) => `  --color-on-person-${p.index}-container: light-dark(${p.onContainerHigh.join(', ')});`)
-    .join('\n');
+  [
+    ...peopleColors().map((p) => `  --color-on-person-${p.index}-container: light-dark(${p.onContainerHigh.join(', ')});`),
+    ...tintCss(true),
+  ].join('\n');
 
 function chartCss() {
   return [

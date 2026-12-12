@@ -8,13 +8,13 @@ import { describe, it, expect } from 'vitest';
 
 const RULES: Record<string, RegExp> = {
   // Legacy colour names; roles only (--color-text-disabled is the disabled state,
-  // 13.0 --color-ring-new the Avatar story ring role).
+  // 13.0 --color-ring-new the Avatar story ring role, 13.1 --color-neutral-tint a status tint).
   'legacy-color':
-    /--color-(?:bg|text-(?!disabled\b)|border|brand|neutral|semantic|fill|accent|ring(?!-new\b)|chart)-|--color-(?:leap|bookub|payub|founderub)-\d|--color-(?:success|error|warning|info|primary|danger)-\d|\b(?:bg|text|border|ring|fill|stroke|from|to|via|outline|divide|placeholder|caret|accent|decoration)-(?:brand|accent|neutral|semantic|text|bg|border|ring)-/g,
+    /--color-(?:bg|text-(?!disabled\b)|border|brand|neutral(?!-tint\b)|semantic|fill|accent|ring(?!-new\b)|chart)-|--color-(?:leap|bookub|payub|founderub)-\d|--color-(?:success|error|warning|info|primary|danger)-\d|\b(?:bg|text|border|ring|fill|stroke|from|to|via|outline|divide|placeholder|caret|accent|decoration)-(?:brand|accent|neutral|semantic|text|bg|border|ring)-/g,
   // Shape tokens (rounded-shape-*), rounded-full or rounded-none only.
   'legacy-radius': /\brounded(?:-[trblse]{1,2})?(?:-(?:xs|sm|md|lg|xl|2xl|3xl))?(?![\w\-[])/g,
-  // Elevation tokens only.
-  'legacy-shadow': /\bshadow-(?:xs|sm|md|lg|xl|2xl|card|plans|glow|lift|focus|inner|inner-highlight)\b/g,
+  // Elevation tokens only (13.1: shadow-card is --elevation-card, the card lift).
+  'legacy-shadow': /\bshadow-(?:xs|sm|md|lg|xl|2xl|plans|glow|lift|focus|inner|inner-highlight)\b/g,
   // The global :focus-visible outline is the one focus ring.
   'focus-ring-override': /\bfocus(?:-visible)?:(?:ring-(?!0\b)|ring-offset|outline-(?!none\b))/g,
   // Disabled is a colour state, never opacity.

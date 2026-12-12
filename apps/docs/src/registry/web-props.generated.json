@@ -3896,6 +3896,73 @@
         }
       ]
     },
+    "DetailPanel": {
+      "file": "components/DetailPanel/DetailPanel.tsx",
+      "props": [
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "required": true,
+          "description": "The list (children)."
+        },
+        {
+          "name": "closeLabel",
+          "type": "string",
+          "required": false,
+          "default": "the localised 'Close'",
+          "description": "Accessible name of the close button."
+        },
+        {
+          "name": "headingLevel",
+          "type": "2 | 3 | 4",
+          "required": false,
+          "default": "2",
+          "description": "Heading level of the title."
+        },
+        {
+          "name": "onClose",
+          "type": "() => void",
+          "required": true,
+          "description": "Called by the close button and Escape. Clear the selection here."
+        },
+        {
+          "name": "onModeChange",
+          "type": "((mode: 'split' | 'page') => void)",
+          "required": false,
+          "description": "Called when the layout switches between `split` and `page` (see useDetailPanelMode)."
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": true,
+          "description": "Whether the panel is open (a row is selected)."
+        },
+        {
+          "name": "panel",
+          "type": "React.ReactNode",
+          "required": true,
+          "description": "The panel's content (the detail of the selected row)."
+        },
+        {
+          "name": "panelClassName",
+          "type": "string",
+          "required": false,
+          "description": "Extra classes for the panel."
+        },
+        {
+          "name": "panelKey",
+          "type": "React.Key",
+          "required": false,
+          "description": "Identifies what the panel shows (e.g. the selected row's id). When it changes while open, focus moves to the heading again and returns to the new row on close."
+        },
+        {
+          "name": "title",
+          "type": "React.ReactNode",
+          "required": true,
+          "description": "The panel's heading, e.g. the selected order's number."
+        }
+      ]
+    },
     "DialogRoot": {
       "file": "components/Dialog/Dialog.tsx",
       "props": [
@@ -8793,7 +8860,21 @@
     },
     "SegmentedControlItem": {
       "file": "components/SegmentedControl/SegmentedControl.tsx",
-      "props": [],
+      "props": [
+        {
+          "name": "count",
+          "type": "number",
+          "required": false,
+          "description": "13.1: a number after the label, e.g. how many rows the segment holds. Tabular and muted."
+        },
+        {
+          "name": "tone",
+          "type": "'default' | 'attention'",
+          "required": false,
+          "default": "'default'",
+          "description": "13.1: `attention` shows `count` as a CountBadge (e.g. items that need action). At 0 it hides."
+        }
+      ],
       "inherited": [
         "asChild",
         "value"
@@ -9018,6 +9099,13 @@
           "type": "React.ReactNode",
           "required": false,
           "description": ""
+        },
+        {
+          "name": "level",
+          "type": "'sub' | 'top'",
+          "required": false,
+          "default": "'top'",
+          "description": "13.1: `sub` is a second-level item under a top item: indented, smaller, and active as a primary-container tint (a top item is active as a card)."
         }
       ]
     },
@@ -9488,6 +9576,12 @@
           "type": "((point: ChartPoint<number>) => void)",
           "required": false,
           "description": "Click, tap, or Enter/Space on a point. Turns `interactive` on unless it is set to false."
+        },
+        {
+          "name": "tone",
+          "type": "'neutral' | 'warning' | 'danger' | 'good'",
+          "required": false,
+          "description": "13.1: a semantic tone for the line (`good`, `warning`, `danger`, `neutral`). Wins over `color`."
         },
         {
           "name": "values",

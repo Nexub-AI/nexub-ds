@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { peopleColors, STATUS_COLORS } from './generate.mjs';
+import { peopleColors, STATUS_COLORS, statusTints } from './generate.mjs';
 import { LEVELS, P3_ROLES, PRODUCTS, ROLES, SPRINGS, chartCategorical, categoryColors, palettes, applyRem, remValues, rolesCss, signaturePalettes, spring, tertiary, tonesAt } from './generate.mjs';
 
 const lum = (hex) => {
@@ -40,6 +40,10 @@ const PAIRS = [
   // Field borders: 3:1 wherever a field sits (WCAG 1.4.11).
   ...FIELD_SURFACES.map((s) => ['outline', s, 3]),
   ['inverse-on-surface', 'inverse-surface', 4.5],
+  // 13.1: text on the page and cards by name, and the status text-on-tint pairs.
+  ...['on-surface', 'on-surface-variant', 'on-surface-muted', 'primary-text'].flatMap((t) => ['ground', 'card', 'pane'].map((s) => [t, s, 4.5])),
+  ...['ground', 'card', 'pane'].map((s) => ['outline', s, 3]),
+  ...['info', 'neutral'].map((k) => [`on-${k}-tint`, `${k}-tint`, 4.5]),
   ['inverse-primary', 'inverse-surface', 3],
 ];
 
@@ -347,4 +351,14 @@ test('surfaces: the Calm Depth ramp stays in order in both schemes', () => {
   assert.deepEqual([...dk].sort((a, b) => a - b), dk, 'dark: each step lighter');
   assert.ok(ROLES.surface[1] < ROLES['surface-container-low'][1], 'light: cards are lighter than the page');
   assert.ok(ROLES.surface[2] < ROLES['surface-container-low'][2], 'dark: cards are lighter than the page');
+});
+
+test('13.1 status tints: ink on tint >= 4.5:1, high contrast at least as strong, light and dark', () => {
+  for (const [k, t] of Object.entries(statusTints()))
+    for (const i of [0, 1]) {
+      const std = ratio(t.ink[i], t.tint[i]);
+      assert.ok(std >= 4.5, `${k} ${i ? 'dark' : 'light'} ${std.toFixed(2)}`);
+      const hi = ratio(t.inkHigh[i], t.tint[i]);
+      assert.ok(hi >= std && hi >= 7, `${k} high ${i ? 'dark' : 'light'} ${hi.toFixed(2)}`);
+    }
 });

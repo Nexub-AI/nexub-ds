@@ -110,7 +110,8 @@ export const StatCard = React.forwardRef<HTMLDivElement, StatCardProps>(
         data-size={size === 'sm' ? 'sm' : undefined}
         aria-busy={loading || undefined}
         className={cn(
-          'rounded-shape-container border border-[color-mix(in_srgb,var(--color-outline-variant)_60%,transparent)] bg-[var(--color-surface-elevated)] flex flex-col',
+          // 13.1: an in-flow card on the ground (card colour, card edge, the card lift).
+          'rounded-shape-container border border-[var(--color-card-edge)] bg-[var(--color-card)] shadow-[var(--elevation-card)] flex flex-col',
           size === 'sm' ? 'p-4 gap-2' : 'p-6 gap-3',
           className,
         )}

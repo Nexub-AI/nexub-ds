@@ -11,7 +11,12 @@ export interface SegmentedControlProps extends Omit<RadixToggleGroup.ToggleGroup
   size?: Size;
 }
 
-export interface SegmentedControlItemProps extends RadixToggleGroup.ToggleGroupItemProps {}
+export interface SegmentedControlItemProps extends RadixToggleGroup.ToggleGroupItemProps {
+  /** 13.1: a number after the label, e.g. how many rows the segment holds. Tabular and muted. */
+  count?: number;
+  /** 13.1: `attention` shows `count` as a CountBadge (e.g. items that need action). At 0 it hides. @default 'default' */
+  tone?: 'default' | 'attention';
+}
 
 // The track is a control-ladder height; items fill it inside a 2px inset.
 const sizeMap = {
@@ -57,7 +62,7 @@ const Root = React.forwardRef<HTMLDivElement, SegmentedControlProps>(
 Root.displayName = 'SegmentedControl.Root';
 
 const Item = React.forwardRef<HTMLButtonElement, SegmentedControlItemProps>(
-  ({ className, ...props }, ref) => {
+  ({ className, count, tone = 'default', children, ...props }, ref) => {
     const { size } = React.useContext(SegmentedControlContext);
     return (
       <RadixToggleGroup.Item
@@ -72,7 +77,28 @@ const Item = React.forwardRef<HTMLButtonElement, SegmentedControlItemProps>(
           className,
         )}
         {...props}
-      />
+      >
+        {children}
+        {/* A space for the accessible name ("Open 12"); flex layout drops it visually. */}
+        {count != null && ' '}
+        {count != null &&
+          (tone === 'attention' ? (
+            // The CountBadge pill (same classes), read as part of the label ("Review 3"), not "3 unread".
+            // Inline rather than <CountBadge>, which would pull the provider messages into this entry.
+            count > 0 && (
+              <span
+                data-nx="count-badge"
+                className="inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-[var(--color-primary)] px-1.5 text-[0.6875rem] font-bold leading-none tabular-nums text-[var(--color-on-primary)]"
+              >
+                {count > 99 ? '99+' : count}
+              </span>
+            )
+          ) : (
+            <span data-nx="segment-count" className="tabular-nums text-[var(--color-on-surface-muted)]">
+              {count}
+            </span>
+          ))}
+      </RadixToggleGroup.Item>
     );
   },
 );

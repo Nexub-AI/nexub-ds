@@ -46,8 +46,8 @@ const Root = React.forwardRef<HTMLElement, SidebarRootProps>(
       data-collapsed={collapsed}
       data-collapse-below={auto}
       className={cn(
-        // Chrome recedes: a tonal panel, no divider.
-        'group/sidebar relative flex flex-col gap-1 bg-[var(--color-surface-container-low)] transition-[width] duration-spatial-default ease-spatial-default motion-reduce:transition-none',
+        // 13.1: the sidebar sits on the page ground; the active item is a card on it.
+        'group/sidebar relative flex flex-col gap-1 bg-[var(--color-ground)] transition-[width] duration-spatial-default ease-spatial-default motion-reduce:transition-none',
         // The media query is false on the server: CSS sets the rail width at the breakpoint, so
         // nothing jumps after hydration (labels follow once the query is read).
         'data-[collapse-below=sm]:max-sm:w-[var(--size-nav-sidebar-collapsed,56px)] data-[collapse-below=md]:max-md:w-[var(--size-nav-sidebar-collapsed,56px)] data-[collapse-below=lg]:max-lg:w-[var(--size-nav-sidebar-collapsed,56px)]',
@@ -182,12 +182,16 @@ Group.displayName = 'Sidebar.Group';
 export interface SidebarItemProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
   icon?: React.ReactNode;
   active?: boolean;
+  /** 13.1: `sub` is a second-level item under a top item: indented, smaller, and
+   *  active as a primary-container tint (a top item is active as a card). @default 'top' */
+  level?: 'top' | 'sub';
   /** Render the child element (e.g. a router `<Link>`) instead of an `<a>`. */
   asChild?: boolean;
 }
 
 const Item = React.forwardRef<HTMLAnchorElement, SidebarItemProps>(
-  ({ className, icon, active, asChild, children, ...props }, ref) => {
+  ({ className, icon, active, level = 'top', asChild, children, ...props }, ref) => {
+    const sub = level === 'sub';
     const child = asChild && React.isValidElement<{ children?: React.ReactNode }>(children) ? children : null;
     const label = child ? child.props.children : children;
     const { dir } = useLocale();
@@ -203,12 +207,19 @@ const Item = React.forwardRef<HTMLAnchorElement, SidebarItemProps>(
       ref,
       'aria-current': active ? ('page' as const) : undefined,
       'data-nx': 'nav-item',
+      'data-level': sub ? 'sub' : undefined,
       title,
       className: cn(
-        // Active = the secondary-container pill (M3 nav indicator), not a solid brand fill.
-        'nx-state-layer relative flex h-control-md items-center gap-3 rounded-shape-control px-3 text-label-lg',
+        'nx-state-layer relative flex items-center rounded-shape-control',
+        sub
+          ? // Sub items: indented under the top item's label, a size smaller. The rail hides them.
+            'h-control-sm gap-2 ps-11 pe-3 text-label-md group-data-[collapsed=true]/sidebar:hidden'
+          : 'h-control-md gap-3 px-3 text-label-lg',
         active
-          ? 'bg-[var(--nav-active-bg,var(--color-secondary-container))] text-[var(--nav-active-fg,var(--color-on-secondary-container))]'
+          ? sub
+            ? 'bg-[var(--color-primary-container)] font-semibold text-[var(--color-on-primary-container)]'
+            : // 13.1: the active top item is a card on the ground (card colour, the card lift, semibold).
+              'bg-[var(--nav-active-bg,var(--color-card))] font-semibold text-[var(--nav-active-fg,var(--color-on-surface))] shadow-[var(--elevation-card)]'
           : 'text-[var(--color-on-surface-variant)]',
         className,
       ),
@@ -252,7 +263,7 @@ const Footer = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElem
     <div
       ref={ref}
       className={cn(
-        'sticky bottom-0 mt-auto shrink-0 border-t border-[var(--color-outline-variant)] bg-[var(--color-surface-container-low)] p-4',
+        'sticky bottom-0 mt-auto shrink-0 border-t border-[var(--color-outline-variant)] bg-[var(--color-ground)] p-4',
         className,
       )}
       {...props}
