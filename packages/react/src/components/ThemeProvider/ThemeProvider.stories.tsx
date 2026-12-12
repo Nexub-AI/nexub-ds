@@ -73,7 +73,7 @@ function SeedDemo({ target }: { target: 'primary' | 'tertiary' }) {
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <Card variant="surface" className="p-5 flex flex-col gap-3">
-                <p className="text-title-md text-[var(--color-primary)]">Workspace plan</p>
+                <p className="text-title-md text-[var(--color-primary-text)]">Workspace plan</p>
                 <p className="text-body-sm text-[var(--color-on-surface-muted)]">Accent text, controls and progress follow the seed.</p>
                 <Progress value={64} aria-label="Usage" />
                 <div className="flex items-center gap-4">

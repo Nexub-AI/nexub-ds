@@ -12,7 +12,7 @@ const entry: ComponentEntry = {
     related: ['chip'],
   },
   props: [
-    { name: 'variant', type: "'solid' | 'soft' | 'outline'", default: "'solid'", required: false, description: 'Visual fill style.' },
+    { name: 'variant', type: "'solid' | 'soft' | 'outline'", default: "'solid'", required: false, description: 'Visual fill style. 13.1: `soft` is text on a status tint (`--color-{neutral,info,success,warning,error}-tint` with `--color-on-…-tint`); use it for status pills.' },
     { name: 'tone', type: "'success' | 'danger' | 'warning' | 'info' | 'neutral'", default: "'neutral'", required: false, description: 'Semantic color tone.' },
     { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", required: false, description: 'Badge size.' },
     { name: 'leadingIcon', type: 'React.ReactNode', required: false, description: 'Icon or dot rendered before the label.' },

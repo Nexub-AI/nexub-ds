@@ -31,7 +31,8 @@ All three are generated from the docs registry (`apps/docs/src/registry`) and to
 
 The product look (13.0, "Calm Depth, warmed"). The components follow these rules; follow them in your own layouts too.
 
-- In-flow cards are `surface-container-low` on the `surface` page. No border in light; dark adds a 1px `--color-edge` border and a top highlight (`inset 0 1px 0 oklch(1 0 0 / .06)`). Light cards may carry `--elevation-0-5`. `Card` does all of this; `surface="glass"` is only for cards over media.
+- The page is `--color-ground` (`bg-ground`). In-flow cards are `--color-card` on it (`bg-card`) with the faint card lift, `--elevation-card` (`shadow-card`), and `--color-card-edge` (`border-card-edge`). In light the edge is transparent and the lift is a soft 1px shadow; in dark the edge is white 7% and the lift is a top highlight (`inset 0 1px 0`, white 6%). This replaces 13.0's rule of no shadow on in-flow cards (13.1). `Card` does all of this; `surface="glass"` is only for cards over media.
+- Status pills and soft badges are text on a tint: `--color-{success,warning,error,info,neutral}-tint` with `--color-on-…-tint` (`Badge variant="soft"`).
 - Form fields keep a 1px outline border at rest (`Input`, `Textarea`, `Select` default to `variant="outlined"`). The filled pill (`variant="filled"`) is only for search boxes and composers (`SearchInput` and `PromptInput` use it).
 - Focus stays the system focus ring (`shadow-focus`).
 - One filled primary button per view; secondary actions are tonal (`primary-container`).

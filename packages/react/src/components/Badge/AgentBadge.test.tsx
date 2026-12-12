@@ -9,7 +9,7 @@ describe('AgentBadge (12.2)', () => {
     const badge = container.firstElementChild!;
     expect(badge).toHaveTextContent('AI on your own key');
     // soft neutral = container / on-container pair
-    expect(badge.className).toContain('bg-[var(--color-surface-container-high)]');
+    expect(badge.className).toContain('bg-[var(--color-neutral-tint)]');
     const svg = badge.querySelector('svg')!;
     expect(svg).toHaveAttribute('aria-hidden', 'true');
     expect(svg).toHaveAttribute('width', '14');
@@ -27,7 +27,7 @@ describe('AgentBadge (12.2)', () => {
       </AgentBadge>,
     );
     const badge = container.firstElementChild!;
-    expect(badge.className).toContain('bg-[var(--color-info-container)]');
+    expect(badge.className).toContain('bg-[var(--color-info-tint)]');
     expect(badge.querySelector('svg')).toHaveAttribute('width', '12');
   });
 

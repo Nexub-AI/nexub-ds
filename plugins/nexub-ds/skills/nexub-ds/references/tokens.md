@@ -1,6 +1,6 @@
 # Tokens
 
-Nexub DS v12.10.2. Every token is a CSS custom property from `@nexub/tokens/css` (loaded by `@nexub/themes/base`).
+Nexub DS v13.0.0. Every token is a CSS custom property from `@nexub/tokens/css` (loaded by `@nexub/themes/base`).
 The Tailwind preset (`@nexub/tokens/tailwind`) maps them to utilities. Never hardcode a hex, px spacing or shadow that a token covers.
 
 ## Color roles
@@ -69,6 +69,13 @@ Roles are `light-dark()` values: they follow `data-theme` and `data-contrast` au
 | `inverse-on-surface` | `bg-inverse-on-surface` / `text-inverse-on-surface` / `border-inverse-on-surface` | `--color-inverse-on-surface` |  |
 | `inverse-primary` | `bg-inverse-primary` / `text-inverse-primary` / `border-inverse-primary` | `--color-inverse-primary` |  |
 | `scrim` | `bg-scrim` / `text-scrim` / `border-scrim` | `--color-scrim` |  |
+| `ground` | `bg-ground` / `text-ground` / `border-ground` | `--color-ground` |  |
+| `card` | `bg-card` / `text-card` / `border-card` | `--color-card` |  |
+| `pane` | `bg-pane` / `text-pane` / `border-pane` | `--color-pane` |  |
+| `info-tint` | `bg-info-tint` / `text-info-tint` / `border-info-tint` | `--color-info-tint` |  |
+| `on-info-tint` | `bg-on-info-tint` / `text-on-info-tint` / `border-on-info-tint` | `--color-on-info-tint` |  |
+| `neutral-tint` | `bg-neutral-tint` / `text-neutral-tint` / `border-neutral-tint` | `--color-neutral-tint` |  |
+| `on-neutral-tint` | `bg-on-neutral-tint` / `text-on-neutral-tint` / `border-on-neutral-tint` | `--color-on-neutral-tint` |  |
 | `tertiary` | `bg-tertiary` / `text-tertiary` / `border-tertiary` | `--color-tertiary` | Product brand accent (remapped by data-product) |
 | `on-tertiary` | `bg-on-tertiary` / `text-on-tertiary` / `border-on-tertiary` | `--color-on-tertiary` |  |
 | `tertiary-container` | `bg-tertiary-container` / `text-tertiary-container` / `border-tertiary-container` | `--color-tertiary-container` |  |
@@ -196,6 +203,7 @@ Raw radii (`rounded-sm` … `rounded-3xl`, `--radius-*`) exist; prefer the shape
 | `--elevation-2` | `shadow-elevation-2` | 0 0 0 1px light-dark(rgb(26 28 30 / 0.06), rgb(255 255 255 / 0.08)), 0 2px 4px light-dark(rgb(26 28 30 / 0.06), rgb(0 0 0 / 0.4)), 0 8px 20px light-dark(rgb(26 28 30 / 0.08), rgb(0 0 0 / 0.45)) |
 | `--elevation-3` | `shadow-elevation-3` | 0 0 0 1px light-dark(rgb(26 28 30 / 0.06), rgb(255 255 255 / 0.08)), 0 4px 8px light-dark(rgb(26 28 30 / 0.08), rgb(0 0 0 / 0.45)), 0 20px 48px light-dark(rgb(26 28 30 / 0.16), rgb(0 0 0 / 0.55)) |
 | `--elevation-0-5` |  | 0 1px 2px light-dark(rgb(40 44 56 / 0.05), transparent) |
+| `--elevation-card` |  | 0 1px 2px light-dark(rgb(41 46 56 / 0.05), transparent), inset 0 1px 0 light-dark(transparent, rgb(255 255 255 / 0.06)) |
 
 Shadows are only for things that float. In-flow cards use tone (`surface-container-*`) and a hairline, not a shadow.
 

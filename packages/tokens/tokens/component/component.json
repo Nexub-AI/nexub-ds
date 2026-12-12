@@ -23,7 +23,7 @@
     "$extensions": { "dev.nexub": { "docs": ["card"] } },
     "bg":     { "$type": "color",     "$value": "{color.surface-elevated}", "$extensions": { "dev.nexub": { "css": "var(--color-surface-elevated)" } } },
     "fg":     { "$type": "color",     "$value": "{color.on-surface}",       "$extensions": { "dev.nexub": { "css": "var(--color-on-surface)" } } },
-    "border": { "$type": "color",     "$value": "{color.edge}",  "$description": "13.0 Calm Depth: --color-edge, transparent in light (cards separate by tone) and a faint white line in dark.", "$extensions": { "dev.nexub": { "css": "var(--color-edge)" } } },
+    "border": { "$type": "color",     "$value": "{color.card-edge}",  "$description": "13.1: --color-card-edge, transparent in light (cards separate by tone and the card lift) and white 7% in dark.", "$extensions": { "dev.nexub": { "css": "var(--color-card-edge)" } } },
     "radius": { "$type": "dimension", "$value": "{shape.container}",        "$extensions": { "dev.nexub": { "css": "var(--shape-container)" } } }
   },
   "badge": {
@@ -108,7 +108,7 @@
   "nav": {
     "$extensions": { "dev.nexub": { "docs": ["sidebar", "navigation-rail"] } },
     "$description": "The active item of Sidebar and NavigationRail.",
-    "active-bg": { "$type": "color", "$value": "{color.secondary-container}", "$extensions": { "dev.nexub": { "css": "var(--color-secondary-container)" } } },
-    "active-fg": { "$type": "color", "$value": "{color.on-secondary-container}", "$extensions": { "dev.nexub": { "css": "var(--color-on-secondary-container)" } } }
+    "active-bg": { "$type": "color", "$value": "{color.card}", "$description": "13.1: the active top Sidebar item is a card on the ground (with --elevation-card).", "$extensions": { "dev.nexub": { "css": "var(--color-card)" } } },
+    "active-fg": { "$type": "color", "$value": "{color.on-surface}", "$extensions": { "dev.nexub": { "css": "var(--color-on-surface)" } } }
   }
 }

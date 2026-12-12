@@ -38,3 +38,12 @@ export const WithIcons = () => (
     <SegmentedControl.Item value="team"><Users size={14} />Team</SegmentedControl.Item>
   </SegmentedControl.Root>
 );
+
+/** 13.1: `count` after the label; `tone="attention"` shows it as a CountBadge. */
+export const Counts = () => (
+  <SegmentedControl.Root defaultValue="open" aria-label="Orders" size="sm">
+    <SegmentedControl.Item value="open" count={24}>Open</SegmentedControl.Item>
+    <SegmentedControl.Item value="review" count={3} tone="attention">Review</SegmentedControl.Item>
+    <SegmentedControl.Item value="closed" count={318}>Closed</SegmentedControl.Item>
+  </SegmentedControl.Root>
+);

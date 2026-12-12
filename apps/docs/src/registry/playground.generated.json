@@ -2594,6 +2594,30 @@
       }
     ]
   },
+  "detail-panel": {
+    "tag": "DetailPanel",
+    "children": "nodes",
+    "fixed": [
+      "open={order != null}",
+      "onClose={() => setSelected(null)}",
+      "panelKey={selected ?? undefined}",
+      "title={order ? `Order #${order.id}` : null}",
+      "panel={…}"
+    ],
+    "controls": [
+      {
+        "kind": "select",
+        "name": "headingLevel",
+        "options": [
+          2,
+          3,
+          4
+        ],
+        "default": 2
+      }
+    ],
+    "states": []
+  },
   "diagram-canvas": {
     "tag": "DiagramCanvas",
     "children": "none",
@@ -6858,6 +6882,16 @@
     "controls": [
       {
         "kind": "select",
+        "name": "tone",
+        "options": [
+          "neutral",
+          "warning",
+          "danger",
+          "good"
+        ]
+      },
+      {
+        "kind": "select",
         "name": "color",
         "options": [
           "neutral",
@@ -6904,6 +6938,22 @@
       {
         "prop": "loading",
         "value": true
+      },
+      {
+        "prop": "tone",
+        "value": "neutral"
+      },
+      {
+        "prop": "tone",
+        "value": "warning"
+      },
+      {
+        "prop": "tone",
+        "value": "danger"
+      },
+      {
+        "prop": "tone",
+        "value": "good"
       }
     ]
   },

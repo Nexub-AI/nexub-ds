@@ -28,7 +28,8 @@ export const badgeVariants = cva(
   },
 );
 
-// Role pairs: solid = role / on-role, soft = container / on-container,
+// Role pairs: solid = role / on-role, soft = the 13.1 status tints (text on a tint:
+// --color-{neutral,info,success,warning,error}-tint; products keep container / on-container),
 // outline = role-coloured text and a half-strength role border. All pairs
 // are WCAG AA by construction (see @nexub/tokens generate.test.mjs).
 const toneClasses: Record<
@@ -37,27 +38,27 @@ const toneClasses: Record<
 > = {
   neutral: {
     solid: 'bg-[var(--color-inverse-surface)] text-[var(--color-inverse-on-surface)]',
-    soft: 'bg-[var(--color-surface-container-high)] text-[var(--color-on-surface-variant)]',
+    soft: 'bg-[var(--color-neutral-tint)] text-[var(--color-on-neutral-tint)]',
     outline: 'border-[var(--color-outline-variant)] text-[var(--color-on-surface-variant)]',
   },
   info: {
     solid: 'bg-[var(--color-info)] text-[var(--color-on-info)]',
-    soft: 'bg-[var(--color-info-container)] text-[var(--color-on-info-container)]',
+    soft: 'bg-[var(--color-info-tint)] text-[var(--color-on-info-tint)]',
     outline: 'border-[color-mix(in_srgb,var(--color-info)_50%,transparent)] text-[var(--color-info)]',
   },
   success: {
     solid: 'bg-[var(--color-success)] text-[var(--color-on-success)]',
-    soft: 'bg-[var(--color-success-container)] text-[var(--color-on-success-container)]',
+    soft: 'bg-[var(--color-success-tint)] text-[var(--color-on-success-tint)]',
     outline: 'border-[color-mix(in_srgb,var(--color-success)_50%,transparent)] text-[var(--color-success)]',
   },
   warning: {
     solid: 'bg-[var(--color-warning)] text-[var(--color-on-warning)]',
-    soft: 'bg-[var(--color-warning-container)] text-[var(--color-on-warning-container)]',
+    soft: 'bg-[var(--color-warning-tint)] text-[var(--color-on-warning-tint)]',
     outline: 'border-[color-mix(in_srgb,var(--color-warning)_50%,transparent)] text-[var(--color-warning)]',
   },
   danger: {
     solid: 'bg-[var(--color-error)] text-[var(--color-on-error)]',
-    soft: 'bg-[var(--color-error-container)] text-[var(--color-on-error-container)]',
+    soft: 'bg-[var(--color-error-tint)] text-[var(--color-on-error-tint)]',
     outline: 'border-[color-mix(in_srgb,var(--color-error)_50%,transparent)] text-[var(--color-error)]',
   },
   leap: {

@@ -1,6 +1,6 @@
 # Component index
 
-Nexub DS v12.10.2. Open `components/<slug>.md` for props, examples and accessibility notes.
+Nexub DS v13.0.0. Open `components/<slug>.md` for props, examples and accessibility notes.
 Never use a component marked deprecated.
 
 ## Components — Actions
@@ -168,6 +168,7 @@ Never use a component marked deprecated.
 - [Box](components/box.md) `@nexub/react`: Generic container primitive with style token props.
 - [Card](components/card.md) `@nexub/react`: Surface container for grouping related content. Supports flat, surface, and interactive variants.
 - [Container](components/container.md) `@nexub/react`: Centres content at a maximum width with responsive side padding.
+- [Detail Panel](components/detail-panel.md) `@nexub/react`: A list with a side panel for the selected row: sticky, 24–26rem wide at 1024px and up; below that the app shows the detail as its own page.
 - [Flex](components/flex.md) `@nexub/react`: Flexbox layout primitive.
 - [Grid](components/grid.md) `@nexub/react`: CSS Grid layout primitive.
 - [Media Card](components/media-card.md) `@nexub/react`: An image card with a glass caption over a soft scrim. With `href`, the whole card is one link.

@@ -14,7 +14,7 @@ describe('Sidebar', () => {
     );
     const footer = screen.getByText('v1.2.0');
     expect(screen.getByRole('navigation')).toContainElement(footer);
-    expect(footer).toHaveClass('sticky', 'bottom-0', 'bg-[var(--color-surface-container-low)]', 'border-t');
+    expect(footer).toHaveClass('sticky', 'bottom-0', 'bg-[var(--color-ground)]', 'border-t');
   });
 
   it('renders a labelled navigation landmark', () => {
@@ -281,6 +281,43 @@ describe('Sidebar 10.3', () => {
       );
       const { violations } = await axe.run(container, { rules: { 'color-contrast': { enabled: false }, region: { enabled: false } } });
       expect(violations).toEqual([]);
+    });
+  });
+
+  describe('13.1', () => {
+    it('sits on the ground; the active top item is a card (card colour, card lift, semibold)', () => {
+      render(
+        <Sidebar.Root>
+          <Sidebar.Item href="/a" active>
+            Orders
+          </Sidebar.Item>
+        </Sidebar.Root>,
+      );
+      expect(screen.getByRole('navigation')).toHaveClass('bg-[var(--color-ground)]');
+      expect(screen.getByRole('link', { name: 'Orders' })).toHaveClass(
+        'bg-[var(--nav-active-bg,var(--color-card))]',
+        'shadow-[var(--elevation-card)]',
+        'font-semibold',
+      );
+    });
+
+    it('level="sub": indented, smaller, active as a primary-container tint', () => {
+      render(
+        <Sidebar.Root>
+          <Sidebar.Item href="/o" level="sub" active>
+            Open
+          </Sidebar.Item>
+          <Sidebar.Item href="/c" level="sub">
+            Closed
+          </Sidebar.Item>
+        </Sidebar.Root>,
+      );
+      const active = screen.getByRole('link', { name: 'Open' });
+      expect(active).toHaveAttribute('data-level', 'sub');
+      expect(active).toHaveAttribute('aria-current', 'page');
+      expect(active).toHaveClass('ps-11', 'h-control-sm', 'text-label-md', 'bg-[var(--color-primary-container)]', 'text-[var(--color-on-primary-container)]');
+      expect(active).not.toHaveClass('shadow-[var(--elevation-card)]');
+      expect(screen.getByRole('link', { name: 'Closed' })).not.toHaveClass('bg-[var(--color-primary-container)]');
     });
   });
 });

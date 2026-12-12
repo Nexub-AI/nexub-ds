@@ -98,21 +98,21 @@ describe('Card effects and links', () => {
   });
 });
 
-describe('Card 13.0 Calm Depth', () => {
-  it('in-flow card: surface-container-low, --color-edge border, elevation-0-5 and the dark top highlight', () => {
+describe('Card 13.1 card on ground', () => {
+  it('in-flow card: --color-card, --color-card-edge border and --elevation-card (no gradient)', () => {
     render(<Card>Card</Card>);
     const el = screen.getByText('Card');
     expect(el).toHaveClass(
-      'bg-[var(--card-bg,var(--color-surface-container-low))]',
+      'bg-[var(--card-bg,var(--color-card))]',
       'border',
-      'border-[color:var(--card-border,var(--color-edge))]',
-      'shadow-[var(--elevation-0-5)]',
+      'border-[color:var(--card-border,var(--color-card-edge))]',
+      'shadow-[var(--elevation-card)]',
     );
-    expect(el.className).toContain('light-dark(transparent,oklch(1_0_0/0.06))');
+    expect(el.className).not.toContain('gradient');
   });
 
-  it('glass keeps its own material, without the solid highlight', () => {
+  it('glass keeps its own material', () => {
     render(<Card surface="glass">Glass</Card>);
-    expect(screen.getByText('Glass').className).not.toContain('oklch(1_0_0/0.06)');
+    expect(screen.getByText('Glass').className).toContain('var(--glass-bg)');
   });
 });
