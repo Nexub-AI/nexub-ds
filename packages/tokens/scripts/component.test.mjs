@@ -27,7 +27,7 @@ const source = readdirSync(reactSrc, { recursive: true })
 
 test('every component token aliases a real semantic token', () => {
   // 13.0: edge is a status colour (roles.css), not a tonal role.
-  const roles = new Set([...Object.keys(ROLES), ...Object.keys(tertiary('primary')), 'edge']);
+  const roles = new Set([...Object.keys(ROLES), ...Object.keys(tertiary('primary')), 'edge', 'card-edge']);
   for (const [name, token] of entries) {
     // A default with no semantic token behind it is a literal (table-head-bg, avatar-radius).
     if (/^(transparent|\d+px)$/.test(token.$value)) continue;

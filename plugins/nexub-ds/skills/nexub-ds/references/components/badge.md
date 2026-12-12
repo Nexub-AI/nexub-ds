@@ -24,7 +24,7 @@ Small status indicator or label. Communicates state, category, or count.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant` | `'solid' \| 'soft' \| 'outline'` | `'solid'` | Visual fill style. |
+| `variant` | `'solid' \| 'soft' \| 'outline'` | `'solid'` | Visual fill style. 13.1: `soft` is text on a status tint (`--color-{neutral,info,success,warning,error}-tint` with `--color-on-…-tint`); use it for status pills. |
 | `tone` | `'success' \| 'danger' \| 'warning' \| 'info' \| 'neutral'` | `'neutral'` | Semantic color tone. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Badge size. |
 | `leadingIcon` | `React.ReactNode` |  | Icon or dot rendered before the label. |

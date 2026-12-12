@@ -206,3 +206,24 @@ export const CollapsibleGroups: Story = {
     );
   },
 };
+
+/** 13.1: on the ground; the active top item is a card, `level="sub"` items sit under it. */
+export const SubItems: Story = {
+  render: () => (
+    <div style={{ height: '420px', display: 'flex' }}>
+      <Sidebar.Root>
+        <Sidebar.Group label="Sell" collapsible>
+          <Sidebar.Item href="#" icon={<DashboardIcon />}>Home</Sidebar.Item>
+          <Sidebar.Item href="#" active icon={<BarChartIcon />}>Orders</Sidebar.Item>
+          <Sidebar.Item href="#" level="sub" active>Open</Sidebar.Item>
+          <Sidebar.Item href="#" level="sub">Returns</Sidebar.Item>
+          <Sidebar.Item href="#" level="sub">Drafts</Sidebar.Item>
+        </Sidebar.Group>
+        <Sidebar.Group label="Admin" collapsible defaultOpen={false}>
+          <Sidebar.Item href="#" icon={<UsersIcon />}>Team</Sidebar.Item>
+          <Sidebar.Item href="#" icon={<SettingsIcon />}>Settings</Sidebar.Item>
+        </Sidebar.Group>
+      </Sidebar.Root>
+    </div>
+  ),
+};

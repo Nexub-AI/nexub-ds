@@ -13,6 +13,7 @@ A tiny trend line with no axes, for stat cards and table cells.
 | `values` (required) | `number[]` |  | The points, oldest first. |
 | `label` | `string` |  | Accessible summary, such as "Revenue, last 12 weeks, up 8%". Without it the sparkline is decorative. |
 | `color` | `ChartColor` | `1` | Palette colour, 1–8. |
+| `tone` | `'good' \| 'warning' \| 'danger' \| 'neutral'` |  | 13.1: a semantic tone for the line. Wins over `color`. |
 | `area` | `boolean` | `false` | Fill the area under the line. |
 
 ## Example: In a stat
@@ -32,6 +33,8 @@ export default function Example() {
   );
 }
 ```
+
+More examples (Tones): https://nexub-ds-docs.pages.dev/components/sparkline
 
 ## Accessibility
 

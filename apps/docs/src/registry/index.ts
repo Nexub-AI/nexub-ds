@@ -177,6 +177,7 @@ import gaugeEntry from './components/gauge';
 import worldMapEntry from './components/world-map';
 import listRowEntry from './components/list-row';
 import countBadgeEntry from './components/count-badge';
+import detailPanelEntry from './components/detail-panel';
 import bentoGridEntry from './patterns/bento-grid';
 
 // ─── 1.7.0 ────────────────────────────────────────────────────────────────────
@@ -401,6 +402,7 @@ export const componentEntries: ComponentEntry[] = [
   listRowEntry,
   countBadgeEntry,
   cardEntry,
+  detailPanelEntry,
   mediaCardEntry,
   // Dividers
   separatorEntry,

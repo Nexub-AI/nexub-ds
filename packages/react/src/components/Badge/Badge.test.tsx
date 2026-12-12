@@ -72,4 +72,16 @@ describe('Badge category (10.3)', () => {
     render(<Badge category="cyan" variant="outline">Ops</Badge>);
     expect(screen.getByText('Ops').closest('[data-category]')!.className).toContain('text-[var(--nx-cat)]');
   });
+
+  it('13.1 soft is text on the status tint', () => {
+    const pairs = { neutral: 'neutral', info: 'info', success: 'success', warning: 'warning', danger: 'error' } as const;
+    for (const [tone, role] of Object.entries(pairs)) {
+      const { unmount } = render(<Badge variant="soft" tone={tone as keyof typeof pairs}>{tone}</Badge>);
+      expect(screen.getByText(tone).closest('span[class*="inline-flex"]')).toHaveClass(
+        `bg-[var(--color-${role}-tint)]`,
+        `text-[var(--color-on-${role}-tint)]`,
+      );
+      unmount();
+    }
+  });
 });
