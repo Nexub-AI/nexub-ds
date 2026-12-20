@@ -21,8 +21,10 @@ import { scanSource, cssPlan, renderCss, pruneCss } from '../packages/tokens/bin
  * status colours, the field/card/avatar rules and the new tones add about 1 kB gzip.
  * 13.1 raised it to the measured page again (22,870 → 23,058 B): the ground, card, pane and
  * status-tint roles and the card lift, which every page loads (PR "Budget raises").
+ * 13.2 raised it by the measured growth (22,948 → 23,349 B, +401 B): the Calm polish defaults
+ * (pill buttons with tonal and text hover fills, table and tabs rules, the badge dot).
  */
-export const BUDGET = 23100;
+export const BUDGET = 23500;
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const pkgs = join(root, 'packages');

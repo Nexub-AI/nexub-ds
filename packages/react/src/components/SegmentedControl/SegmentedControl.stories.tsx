@@ -1,6 +1,6 @@
 import * as React from 'react';
 import type { Meta } from '@storybook/react';
-import { Apps, Calendar, Users } from '@nexub/icons';
+import { Apps, Calendar, Menu, Users } from '@nexub/icons';
 import { SegmentedControl } from './SegmentedControl.js';
 
 const meta: Meta = {
@@ -45,5 +45,14 @@ export const Counts = () => (
     <SegmentedControl.Item value="open" count={24}>Open</SegmentedControl.Item>
     <SegmentedControl.Item value="review" count={3} tone="attention">Review</SegmentedControl.Item>
     <SegmentedControl.Item value="closed" count={318}>Closed</SegmentedControl.Item>
+  </SegmentedControl.Root>
+);
+
+/** 13.2: `icon` with no label makes an icon-only item (32px wide); name it with `aria-label`. */
+export const IconOnly = () => (
+  <SegmentedControl.Root defaultValue="board" aria-label="Layout">
+    <SegmentedControl.Item value="list" icon={<Menu size={16} />} aria-label="List" />
+    <SegmentedControl.Item value="board" icon={<Apps size={16} />} aria-label="Board" />
+    <SegmentedControl.Item value="calendar" icon={<Calendar size={16} />} aria-label="Calendar" />
   </SegmentedControl.Root>
 );

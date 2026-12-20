@@ -196,7 +196,9 @@
       "src",
       "status"
     ],
-    "webOnly": [],
+    "webOnly": [
+      "tone"
+    ],
     "onPurpose": [],
     "nativeOnly": []
   },
@@ -650,7 +652,9 @@
       "stickyHeader",
       "striped"
     ],
-    "webOnly": [],
+    "webOnly": [
+      "bleed"
+    ],
     "onPurpose": [],
     "nativeOnly": [
       "columns",

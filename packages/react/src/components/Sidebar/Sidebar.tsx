@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { Slot } from '@radix-ui/react-slot';
-import { ChevronDown } from '@nexub/icons';
+import { ChevronDown, Search as SearchIcon } from '@nexub/icons';
 import { accentAttrs } from '@nexub/core';
 import type { DivisionKey, ProductKey } from '@nexub/core';
 import { cn } from '../../utils/cn.js';
@@ -10,6 +10,8 @@ import { useMergedRefs } from '../../hooks/useMergedRefs.js';
 import { useSlidingIndicator } from '../../hooks/useSlidingIndicator.js';
 import { useMediaQuery } from '../../hooks/useMediaQuery.js';
 import { useLocale, useNexubMessages } from '../NexubProvider/NexubProvider.js';
+import { fieldFocusWithin } from '../../utils/control.js';
+import { Kbd } from '../Kbd/Kbd.js';
 // Loaded only once a sidebar is collapsed, so expanded sidebars don't pull Radix Tooltip in.
 const LazyTooltip = React.lazy(() => import('../Tooltip/Tooltip.js').then((m) => ({ default: m.Tooltip })));
 
@@ -46,13 +48,15 @@ const Root = React.forwardRef<HTMLElement, SidebarRootProps>(
       data-collapsed={collapsed}
       data-collapse-below={auto}
       className={cn(
-        // 13.1: the sidebar sits on the page ground; the active item is a card on it.
-        'group/sidebar relative flex flex-col gap-1 bg-[var(--color-ground)] transition-[width] duration-spatial-default ease-spatial-default motion-reduce:transition-none',
+        // 13.1: the sidebar sits on the page ground. 13.2: no gap between parts; each part
+        // carries its own spacing, and the Footer pins itself to the bottom (mt-auto).
+        'group/sidebar relative flex flex-col bg-[var(--color-ground)] transition-[width] duration-spatial-default ease-spatial-default motion-reduce:transition-none',
         // The media query is false on the server: CSS sets the rail width at the breakpoint, so
         // nothing jumps after hydration (labels follow once the query is read).
-        'data-[collapse-below=sm]:max-sm:w-[var(--size-nav-sidebar-collapsed,56px)] data-[collapse-below=md]:max-md:w-[var(--size-nav-sidebar-collapsed,56px)] data-[collapse-below=lg]:max-lg:w-[var(--size-nav-sidebar-collapsed,56px)]',
+        // 13.2: the icon rail is 72px (4.5rem), room for a centred 40px icon button.
+        'data-[collapse-below=sm]:max-sm:w-[4.5rem] data-[collapse-below=md]:max-md:w-[4.5rem] data-[collapse-below=lg]:max-lg:w-[4.5rem]',
         collapsed
-          ? 'w-[var(--size-nav-sidebar-collapsed,56px)]'
+          ? 'w-[4.5rem]'
           : 'w-[var(--size-nav-sidebar,240px)]',
         'h-full overflow-y-auto overflow-x-hidden',
         className,
@@ -102,6 +106,78 @@ const Header = React.forwardRef<HTMLDivElement, SidebarHeaderProps>(
 );
 Header.displayName = 'Sidebar.Header';
 
+export type SidebarTopProps = React.HTMLAttributes<HTMLDivElement>;
+
+/**
+ * 13.2: the top slot, for the sidebar's main action (e.g. a "Create" button). 12px above and
+ * below; when a `Sidebar.Search` follows, the search's own 10px is the space between them.
+ */
+const Top = React.forwardRef<HTMLDivElement, SidebarTopProps>(({ className, ...props }, ref) => (
+  <div
+    ref={ref}
+    data-nx-part="top"
+    className={cn(
+      'flex shrink-0 flex-col px-3 py-3 [&:has(+[data-nx-part=search])]:pb-0',
+      'group-data-[collapsed=true]/sidebar:items-center',
+      className,
+    )}
+    {...props}
+  />
+));
+Top.displayName = 'Sidebar.Top';
+
+export interface SidebarSearchProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size'> {
+  /** 13.2: the shortcut hint at the inline end, shown as a `<kbd>`. `null` hides it.
+   *  Display only: wire the key itself up in the app (e.g. to open a CommandPalette). @default '⌘K' */
+  shortcut?: React.ReactNode;
+  /** Class names for the outer slot (the spacing around the field). */
+  slotClassName?: string;
+  /** Class names for the field box around the input. */
+  wrapperClassName?: string;
+}
+
+/**
+ * 13.2: a 36px search field between the top slot and the groups (10px above, 14px below).
+ * Takes every input prop (`value`, `onChange`, `onFocus`, `onClick`, `readOnly` to use it as a
+ * command-palette trigger …). Its accessible name is `aria-label`, else the placeholder.
+ * Hidden in the icon rail. A plain input in the filled field style (not `Input`), so the
+ * Sidebar entry stays small.
+ */
+const Search = React.forwardRef<HTMLInputElement, SidebarSearchProps>(
+  ({ shortcut = '⌘K', placeholder = 'Search', slotClassName, wrapperClassName, className, ...props }, ref) => (
+    <div
+      data-nx-part="search"
+      className={cn('shrink-0 px-3 pb-3.5 pt-2.5 group-data-[collapsed=true]/sidebar:hidden', slotClassName)}
+    >
+      <div
+        className={cn(
+          'flex h-9 items-center gap-2 rounded-[0.625rem] border border-transparent px-3',
+          'bg-[var(--field-filled-bg,var(--color-surface-container))] text-[var(--color-on-surface-variant)]',
+          'transition-[border-color,box-shadow] duration-effects-fast ease-effects-fast',
+          fieldFocusWithin,
+          wrapperClassName,
+        )}
+      >
+        <SearchIcon aria-hidden="true" className="size-[1.125rem] shrink-0" />
+        <input
+          ref={ref}
+          type="search"
+          placeholder={placeholder}
+          aria-label={props['aria-labelledby'] ? undefined : placeholder}
+          className={cn(
+            'h-full min-w-0 flex-1 bg-transparent text-body-sm text-[var(--color-on-surface)] outline-none',
+            'placeholder:text-[var(--color-on-surface-variant)] [&::-webkit-search-cancel-button]:hidden',
+            className,
+          )}
+          {...props}
+        />
+        {shortcut != null && shortcut !== false ? <Kbd aria-hidden="true">{shortcut}</Kbd> : null}
+      </div>
+    </div>
+  ),
+);
+Search.displayName = 'Sidebar.Search';
+
 export interface SidebarGroupProps extends React.HTMLAttributes<HTMLDivElement> {
   label?: string;
   /** 12.2: the label becomes a button that folds the group's items away. Needs `label`.
@@ -124,17 +200,19 @@ const Group = React.forwardRef<HTMLDivElement, SidebarGroupProps>(
     // Clip only while closed or sliding, so the items' focus rings aren't cut off once open.
     const [settled, setSettled] = React.useState(true);
     const contentId = `${React.useId()}-items`;
-    const labelClass = 'px-2 py-1 text-label-sm font-semibold uppercase tracking-wider text-[var(--color-on-surface-muted)]';
+    // 13.2: 12px/600 muted, sentence case, lined up with the items' icons.
+    const labelClass = 'px-3 py-1 text-label-sm font-semibold text-[var(--color-on-surface-muted)]';
+    const groupClass = 'flex flex-col gap-0.5 px-3 py-1';
     if (!collapsible || !label) {
       return (
-        <div ref={ref} className={cn('flex flex-col gap-0.5 p-2', className)} {...props}>
+        <div ref={ref} className={cn(groupClass, className)} {...props}>
           {label && <p className={labelClass}>{label}</p>}
           {children}
         </div>
       );
     }
     return (
-      <div ref={ref} data-state={open ? 'open' : 'closed'} className={cn('flex flex-col gap-0.5 p-2', className)} {...props}>
+      <div ref={ref} data-state={open ? 'open' : 'closed'} className={cn(groupClass, className)} {...props}>
         <button
           type="button"
           aria-expanded={open}
@@ -145,7 +223,7 @@ const Group = React.forwardRef<HTMLDivElement, SidebarGroupProps>(
             onOpenChange?.(!open);
           }}
           className={cn(
-            'nx-state-layer flex w-full items-center gap-2 rounded-shape-control text-start group-data-[collapsed=true]/sidebar:hidden',
+            'nx-state-layer flex min-h-8 w-full items-center gap-2 rounded-[0.625rem] text-start group-data-[collapsed=true]/sidebar:hidden',
             labelClass,
           )}
         >
@@ -182,8 +260,8 @@ Group.displayName = 'Sidebar.Group';
 export interface SidebarItemProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
   icon?: React.ReactNode;
   active?: boolean;
-  /** 13.1: `sub` is a second-level item under a top item: indented, smaller, and
-   *  active as a primary-container tint (a top item is active as a card). @default 'top' */
+  /** 13.1: `sub` is a second-level item under a top item: 32px, 13px, indented so its text
+   *  lines up with the top item's label. Hidden in the icon rail. @default 'top' */
   level?: 'top' | 'sub';
   /** Render the child element (e.g. a router `<Link>`) instead of an `<a>`. */
   asChild?: boolean;
@@ -198,7 +276,12 @@ const Item = React.forwardRef<HTMLAnchorElement, SidebarItemProps>(
     const tip = React.useContext(CollapsedContext) && typeof label === 'string' ? label : undefined;
     const content = (
       <>
-        {icon && <span className="shrink-0" aria-hidden="true">{icon}</span>}
+        {/* 13.2: icons are 18px. */}
+        {icon && (
+          <span className="flex size-[1.125rem] shrink-0 items-center justify-center [&>svg]:size-full" aria-hidden="true">
+            {icon}
+          </span>
+        )}
         {/* Visually hidden (still announced) when the sidebar is collapsed. */}
         <span className="flex-1 truncate group-data-[collapsed=true]/sidebar:sr-only">{label}</span>
       </>
@@ -210,16 +293,15 @@ const Item = React.forwardRef<HTMLAnchorElement, SidebarItemProps>(
       'data-level': sub ? 'sub' : undefined,
       title,
       className: cn(
-        'nx-state-layer relative flex items-center rounded-shape-control',
+        'nx-state-layer relative flex items-center rounded-[0.625rem]',
         sub
-          ? // Sub items: indented under the top item's label, a size smaller. The rail hides them.
-            'h-control-sm gap-2 ps-11 pe-3 text-label-md group-data-[collapsed=true]/sidebar:hidden'
-          : 'h-control-md gap-3 px-3 text-label-lg',
+          ? // Sub items: the text starts under the top item's label (12px pad + 18px icon + 12px gap). The rail hides them.
+            'h-control-sm gap-2 ps-[2.625rem] pe-3 text-label-md group-data-[collapsed=true]/sidebar:hidden'
+          : // 13.2: 36px. In the icon rail: a centred 40px icon button.
+            'h-9 gap-3 px-3 text-label-lg group-data-[collapsed=true]/sidebar:size-10 group-data-[collapsed=true]/sidebar:self-center group-data-[collapsed=true]/sidebar:justify-center group-data-[collapsed=true]/sidebar:gap-0 group-data-[collapsed=true]/sidebar:px-0',
         active
-          ? sub
-            ? 'bg-[var(--color-primary-container)] font-semibold text-[var(--color-on-primary-container)]'
-            : // 13.1: the active top item is a card on the ground (card colour, the card lift, semibold).
-              'bg-[var(--nav-active-bg,var(--color-card))] font-semibold text-[var(--nav-active-fg,var(--color-on-surface))] shadow-[var(--elevation-card)]'
+          ? // 13.2: a quiet selected fill, on-surface text, semibold (vivid tints it via --nav-active-*).
+            'bg-[var(--nav-active-bg,var(--color-selected))] font-semibold text-[var(--nav-active-fg,var(--color-on-surface))]'
           : 'text-[var(--color-on-surface-variant)]',
         className,
       ),
@@ -257,13 +339,17 @@ const Separator = React.forwardRef<HTMLHRElement, React.HTMLAttributes<HTMLHREle
 );
 Separator.displayName = 'Sidebar.Separator';
 
-/** Bottom of the sidebar, e.g. a version line. Stays pinned while the items scroll above it. */
+/**
+ * Bottom of the sidebar: items such as Trash and Settings, or a version line. Pinned to the
+ * bottom (mt-auto) and stays there while the items scroll above it.
+ */
 const Footer = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (
     <div
       ref={ref}
       className={cn(
-        'sticky bottom-0 mt-auto shrink-0 border-t border-[var(--color-outline-variant)] bg-[var(--color-ground)] p-4',
+        // 13.2: lays items out like a Group (same 12px inset), so footer items line up with the rest.
+        'sticky bottom-0 mt-auto flex shrink-0 flex-col gap-0.5 border-t border-[var(--color-outline-variant)] bg-[var(--color-ground)] px-3 py-2',
         className,
       )}
       {...props}
@@ -272,4 +358,4 @@ const Footer = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElem
 );
 Footer.displayName = 'Sidebar.Footer';
 
-export const Sidebar = { Root, Header, Group, Item, Separator, Footer };
+export const Sidebar = { Root, Header, Top, Search, Group, Item, Separator, Footer };

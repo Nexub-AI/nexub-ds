@@ -25,9 +25,16 @@ describe('Card', () => {
     expect(screen.getByText('Card')).toHaveClass('cursor-pointer');
   });
 
-  it('applies surface variant', () => {
+  it('applies surface variant (13.2 calm: card bg, 20px radius, card-edge border, no shadow)', () => {
     render(<Card variant="surface">Card</Card>);
-    expect(screen.getByText('Card')).toHaveClass('shadow-elevation-1');
+    const el = screen.getByText('Card');
+    expect(el).toHaveClass(
+      'rounded-[var(--card-radius,1.25rem)]',
+      'bg-[var(--card-bg,var(--color-card))]',
+      'border',
+      'border-[color:var(--card-border,var(--color-card-edge))]',
+    );
+    expect(el.className).not.toMatch(/shadow|surface-elevated|var\(--shape-container\)/);
   });
 
   it('renders as child element with asChild', () => {
@@ -109,6 +116,13 @@ describe('Card 13.1 card on ground', () => {
       'shadow-[var(--elevation-card)]',
     );
     expect(el.className).not.toContain('gradient');
+  });
+
+  it('surface + glass keeps the glass material', () => {
+    render(<Card variant="surface" surface="glass">Glass</Card>);
+    const el = screen.getByText('Glass');
+    expect(el).toHaveClass('bg-[var(--glass-bg)]', 'border-[var(--glass-border)]');
+    expect(el).toHaveAttribute('data-material', 'glass');
   });
 
   it('glass keeps its own material', () => {

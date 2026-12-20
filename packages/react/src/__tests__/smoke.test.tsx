@@ -354,6 +354,8 @@ const cases: Record<string, () => React.ReactElement> = {
       <N.AppShell.Body><N.AppShell.Sidebar>Nav</N.AppShell.Sidebar><N.AppShell.Main>Main</N.AppShell.Main></N.AppShell.Body>
     </N.AppShell.Root>
   ),
+  AppShellContent: () => <N.AppShellContent header={<N.PageHeader title="Docs" />} toolbar="Filters">Body</N.AppShellContent>,
+  AppShellBleed: () => <N.AppShellBleed>Full width</N.AppShellBleed>,
   PageHeader: () => <N.PageHeader title="Dashboard" description="Overview" />,
   Breadcrumb: () => <N.Breadcrumb.Trail items={[{ label: 'Home', href: '/' }, { label: 'Page' }]} />,
   Pagination: () => <N.Pagination page={2} totalItems={50} onPageChange={noop} />,

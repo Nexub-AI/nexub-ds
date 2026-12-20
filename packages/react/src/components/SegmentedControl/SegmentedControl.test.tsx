@@ -81,4 +81,34 @@ describe('SegmentedControl', () => {
     const item = screen.getByRole('radio', { name: 'Review 3' });
     expect(item.querySelector('[data-nx="count-badge"]')).toBeInTheDocument();
   });
+
+  it('13.2: a pill track with a 3px inset; 28px pill items', () => {
+    render(
+      <SegmentedControl.Root defaultValue="list" aria-label="View mode">
+        <SegmentedControl.Item value="list">List</SegmentedControl.Item>
+      </SegmentedControl.Root>,
+    );
+    expect(screen.getByRole('radiogroup')).toHaveClass('rounded-full', 'bg-[var(--color-surface-container)]', 'p-[0.1875rem]', 'gap-0.5');
+    expect(screen.getByRole('radio')).toHaveClass('h-7', 'rounded-full', 'nx-hit');
+  });
+
+  it('13.2 icon: icon-only items are 32px wide and named by aria-label', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    render(
+      <SegmentedControl.Root defaultValue="list" aria-label="Layout">
+        <SegmentedControl.Item value="list" icon={<svg data-testid="i-list" />} aria-label="List view" />
+        <SegmentedControl.Item value="grid" icon={<svg data-testid="i-grid" />}>
+          Grid
+        </SegmentedControl.Item>
+      </SegmentedControl.Root>,
+    );
+    const iconOnly = screen.getByRole('radio', { name: 'List view' });
+    expect(iconOnly).toHaveClass('w-8', 'h-7');
+    expect(iconOnly).toContainElement(screen.getByTestId('i-list'));
+    const withLabel = screen.getByRole('radio', { name: 'Grid' });
+    expect(withLabel).not.toHaveClass('w-8');
+    expect(withLabel.firstElementChild).toContainElement(screen.getByTestId('i-grid'));
+    expect(warn).not.toHaveBeenCalled();
+    warn.mockRestore();
+  });
 });

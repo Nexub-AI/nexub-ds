@@ -3,6 +3,11 @@ import * as React from 'react';
 import { AppShell } from './AppShell.js';
 import { Sidebar } from '../Sidebar/Sidebar.js';
 import { TopNav } from '../TopNav/TopNav.js';
+import { PageHeader } from '../PageHeader/PageHeader.js';
+import { Button } from '../Button/Button.js';
+import { Input } from '../Input/Input.js';
+import { FilterChip } from '../FilterChip/FilterChip.js';
+import { Table } from '../Table/Table.js';
 
 const meta: Meta = {
   title: 'Navigation/AppShell',
@@ -149,6 +154,86 @@ export const MobileDrawer: Story = {
           <p className="mt-2 text-body-md text-[var(--color-on-surface-variant)]">
             Below 768px the sidebar moves into a drawer, opened from the menu button in the header.
           </p>
+        </AppShell.Main>
+      </AppShell.Body>
+    </AppShell.Root>
+  ),
+};
+
+const ORDERS = [
+  { id: 'ORD-1042', customer: 'Ada Lovelace', status: 'Paid', total: '€1,240.00' },
+  { id: 'ORD-1041', customer: 'Grace Hopper', status: 'Pending', total: '€310.50' },
+  { id: 'ORD-1040', customer: 'Alan Turing', status: 'Refunded', total: '€89.00' },
+];
+
+/**
+ * 13.2: `AppShell.Content`, the page panel. One `--color-card` panel on the `--color-ground` holds the
+ * whole page: the header slot (a PageHeader with actions and a toolbar), then sections.
+ * `AppShell.Bleed` cancels the panel's 32px side padding, so the table reaches its edges.
+ */
+export const WithContentPanel: Story = {
+  render: () => (
+    <AppShell.Root className="bg-[var(--color-ground)]">
+      <AppShell.Header>
+        <TopNav.Root>
+          <TopNav.Logo>
+            <span className="text-title-md font-semibold">Nexub</span>
+          </TopNav.Logo>
+        </TopNav.Root>
+      </AppShell.Header>
+
+      <AppShell.Body>
+        <AppShell.Sidebar>
+          <Sidebar.Root style={{ height: '100%' }}>
+            <Sidebar.Group>
+              <Sidebar.Item href="#" icon={<HomeIcon />}>Dashboard</Sidebar.Item>
+              <Sidebar.Item href="#" active icon={<BarChartIcon />}>Orders</Sidebar.Item>
+              <Sidebar.Item href="#" icon={<SettingsIcon />}>Settings</Sidebar.Item>
+            </Sidebar.Group>
+          </Sidebar.Root>
+        </AppShell.Sidebar>
+
+        <AppShell.Main className="min-w-0">
+          <AppShell.Content
+            header={
+              <PageHeader
+                title="Orders"
+                description="Every order from the last 30 days."
+                actions={<Button>New order</Button>}
+                toolbar={
+                  <>
+                    <Input aria-label="Search orders" placeholder="Search orders" className="w-64" />
+                    <FilterChip selected>Paid</FilterChip>
+                    <FilterChip>Pending</FilterChip>
+                    <FilterChip>Refunded</FilterChip>
+                  </>
+                }
+              />
+            }
+          >
+            <AppShell.Bleed>
+              <Table.Root bleed>
+                <Table.Header>
+                  <Table.Row>
+                    <Table.Head>Order</Table.Head>
+                    <Table.Head>Customer</Table.Head>
+                    <Table.Head>Status</Table.Head>
+                    <Table.Head className="text-end">Total</Table.Head>
+                  </Table.Row>
+                </Table.Header>
+                <Table.Body>
+                  {ORDERS.map((o) => (
+                    <Table.Row key={o.id}>
+                      <Table.Cell>{o.id}</Table.Cell>
+                      <Table.Cell>{o.customer}</Table.Cell>
+                      <Table.Cell>{o.status}</Table.Cell>
+                      <Table.Cell className="text-end tabular-nums">{o.total}</Table.Cell>
+                    </Table.Row>
+                  ))}
+                </Table.Body>
+              </Table.Root>
+            </AppShell.Bleed>
+          </AppShell.Content>
         </AppShell.Main>
       </AppShell.Body>
     </AppShell.Root>

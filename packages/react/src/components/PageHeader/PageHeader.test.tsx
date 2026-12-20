@@ -80,7 +80,35 @@ describe('PageHeader container query (10.6)', () => {
     const { container } = render(<PageHeader title="Home" actions={<button type="button">New</button>} />);
     const root = container.firstElementChild!;
     expect(root).toHaveClass('@container');
-    expect(root.lastElementChild).toHaveClass('flex-col', '@xl:flex-row');
+    // 13.2: the title row (title + actions) is its own row; description and toolbar go below it.
+    const row = root.querySelector('[data-nx="page-header-title-row"]')!;
+    expect(row).toHaveClass('flex-col', '@xl:flex-row', '@xl:items-center');
+    expect(row).toContainElement(screen.getByRole('button', { name: 'New' }));
     expect(root.innerHTML).not.toContain('sm:flex-row');
+  });
+});
+
+describe('PageHeader 13.2 calm', () => {
+  it('title is 24/32 at weight 650, tracking -0.015em; description on-surface-variant', () => {
+    render(<PageHeader title="Orders" description="All orders this month" />);
+    const h = screen.getByRole('heading', { level: 1, name: 'Orders' });
+    expect(h).toHaveClass('text-[1.5rem]', 'leading-8', '![font-weight:var(--page-title-weight,650)]', '![letter-spacing:var(--page-title-tracking,-0.015em)]');
+    expect(screen.getByText('All orders this month')).toHaveClass('text-body-sm', 'text-[var(--color-on-surface-variant)]');
+  });
+
+  it('renders the toolbar slot under the description: one wrapping row, 12px gaps', () => {
+    const { container } = render(
+      <PageHeader title="Orders" description="Desc" toolbar={<input aria-label="Search" />} />,
+    );
+    const bar = container.querySelector('[data-nx="page-header-toolbar"]')!;
+    expect(bar).toHaveClass('flex', 'flex-wrap', 'gap-3');
+    expect(bar).toContainElement(screen.getByRole('textbox', { name: 'Search' }));
+    // After the description in document order.
+    expect(screen.getByText('Desc').compareDocumentPosition(bar) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it('renders no toolbar row without the prop', () => {
+    const { container } = render(<PageHeader title="Orders" />);
+    expect(container.querySelector('[data-nx="page-header-toolbar"]')).toBeNull();
   });
 });

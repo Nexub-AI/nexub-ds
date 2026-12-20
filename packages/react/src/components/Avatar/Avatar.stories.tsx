@@ -96,3 +96,16 @@ export const StoryRings: Story = {
     </div>
   ),
 };
+
+/** 13.2: `tone="neutral"`, bold initials in on-surface-variant on surface-container-high, for dense
+ *  lists and tables. Person colours stay the default. */
+export const Neutral: Story = {
+  render: () => (
+    <div className="flex items-center gap-3">
+      <Avatar name="Ada Lovelace" tone="neutral" size="xs" />
+      <Avatar name="Grace Hopper" tone="neutral" size="sm" />
+      <Avatar name="Alan Turing" tone="neutral" />
+      <Avatar name="Ada Lovelace" person="ada@example.com" />
+    </div>
+  ),
+};

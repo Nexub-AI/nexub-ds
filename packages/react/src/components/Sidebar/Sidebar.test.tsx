@@ -284,24 +284,34 @@ describe('Sidebar 10.3', () => {
     });
   });
 
-  describe('13.1', () => {
-    it('sits on the ground; the active top item is a card (card colour, card lift, semibold)', () => {
+  describe('13.1 / 13.2', () => {
+    it('sits on the ground; the active top item is a 36px selected fill, on-surface, semibold (13.2)', () => {
       render(
         <Sidebar.Root>
-          <Sidebar.Item href="/a" active>
+          <Sidebar.Item href="/a" active icon={<svg />}>
             Orders
           </Sidebar.Item>
+          <Sidebar.Item href="/b">Returns</Sidebar.Item>
         </Sidebar.Root>,
       );
       expect(screen.getByRole('navigation')).toHaveClass('bg-[var(--color-ground)]');
-      expect(screen.getByRole('link', { name: 'Orders' })).toHaveClass(
-        'bg-[var(--nav-active-bg,var(--color-card))]',
-        'shadow-[var(--elevation-card)]',
+      const active = screen.getByRole('link', { name: 'Orders' });
+      expect(active).toHaveClass(
+        'h-9',
+        'text-label-lg',
+        'rounded-[0.625rem]',
+        'bg-[var(--nav-active-bg,var(--color-selected))]',
+        'text-[var(--nav-active-fg,var(--color-on-surface))]',
         'font-semibold',
       );
+      // 13.2: no card lift any more.
+      expect(active).not.toHaveClass('shadow-[var(--elevation-card)]');
+      // The icon box is 18px.
+      expect(active.querySelector('svg')!.parentElement).toHaveClass('size-[1.125rem]');
+      expect(screen.getByRole('link', { name: 'Returns' })).toHaveClass('text-[var(--color-on-surface-variant)]');
     });
 
-    it('level="sub": indented, smaller, active as a primary-container tint', () => {
+    it('level="sub": 32px, 13px, text lined up with the top label, active like a top item', () => {
       render(
         <Sidebar.Root>
           <Sidebar.Item href="/o" level="sub" active>
@@ -315,9 +325,140 @@ describe('Sidebar 10.3', () => {
       const active = screen.getByRole('link', { name: 'Open' });
       expect(active).toHaveAttribute('data-level', 'sub');
       expect(active).toHaveAttribute('aria-current', 'page');
-      expect(active).toHaveClass('ps-11', 'h-control-sm', 'text-label-md', 'bg-[var(--color-primary-container)]', 'text-[var(--color-on-primary-container)]');
-      expect(active).not.toHaveClass('shadow-[var(--elevation-card)]');
-      expect(screen.getByRole('link', { name: 'Closed' })).not.toHaveClass('bg-[var(--color-primary-container)]');
+      // 12px pad + 18px icon + 12px gap = 2.625rem.
+      expect(active).toHaveClass('ps-[2.625rem]', 'h-control-sm', 'text-label-md', 'bg-[var(--nav-active-bg,var(--color-selected))]', 'font-semibold');
+      expect(screen.getByRole('link', { name: 'Closed' })).not.toHaveClass('bg-[var(--nav-active-bg,var(--color-selected))]');
     });
+  });
+});
+
+describe('Sidebar 13.2', () => {
+  it('Search renders a 36px search input named by its placeholder, with a ⌘K hint', () => {
+    render(
+      <Sidebar.Root>
+        <Sidebar.Search />
+      </Sidebar.Root>,
+    );
+    const input = screen.getByRole('searchbox', { name: 'Search' });
+    expect(input).toHaveAttribute('placeholder', 'Search');
+    const field = input.parentElement!;
+    expect(field).toHaveClass('h-9', 'rounded-[0.625rem]');
+    const kbd = field.querySelector('kbd')!;
+    expect(kbd).toHaveTextContent('⌘K');
+    expect(kbd).toHaveAttribute('aria-hidden', 'true');
+    expect(field.parentElement).toHaveClass('pt-2.5', 'pb-3.5', 'group-data-[collapsed=true]/sidebar:hidden');
+  });
+
+  it('Search passes input props through; shortcut and aria-label are configurable', async () => {
+    const user = userEvent.setup();
+    const onFocus = vi.fn();
+    const onClick = vi.fn();
+    const ref = React.createRef<HTMLInputElement>();
+    render(
+      <Sidebar.Root>
+        <Sidebar.Search ref={ref} aria-label="Search mail" placeholder="Find" shortcut="/" readOnly onFocus={onFocus} onClick={onClick} />
+        <Sidebar.Search placeholder="Other" shortcut={null} />
+      </Sidebar.Root>,
+    );
+    const input = screen.getByRole('searchbox', { name: 'Search mail' });
+    expect(ref.current).toBe(input);
+    expect(input).toHaveAttribute('readonly');
+    expect(input.parentElement!.querySelector('kbd')).toHaveTextContent('/');
+    await user.click(input);
+    expect(onFocus).toHaveBeenCalled();
+    expect(onClick).toHaveBeenCalled();
+    expect(screen.getByRole('searchbox', { name: 'Other' }).parentElement!.querySelector('kbd')).toBeNull();
+  });
+
+  it('Top slot has 12px around it and drops its bottom space when Search follows', () => {
+    render(
+      <Sidebar.Root>
+        <Sidebar.Top>
+          <button type="button">Create</button>
+        </Sidebar.Top>
+      </Sidebar.Root>,
+    );
+    const top = screen.getByRole('button', { name: 'Create' }).parentElement!;
+    expect(top).toHaveAttribute('data-nx-part', 'top');
+    expect(top).toHaveClass('py-3', '[&:has(+[data-nx-part=search])]:pb-0');
+  });
+
+  it('collapsible group: 12px/600 muted label button toggles aria-expanded and hides its items', async () => {
+    const user = userEvent.setup();
+    render(
+      <Sidebar.Root>
+        <Sidebar.Group label="Workspace" collapsible>
+          <Sidebar.Item href="#">Inbox</Sidebar.Item>
+        </Sidebar.Group>
+      </Sidebar.Root>,
+    );
+    const toggle = screen.getByRole('button', { name: 'Workspace' });
+    expect(toggle).toHaveClass('text-label-sm', 'font-semibold', 'text-[var(--color-on-surface-muted)]', 'min-h-8');
+    const chevron = toggle.querySelector('svg')!;
+    expect(chevron).not.toHaveClass('-rotate-90');
+    expect(screen.getByRole('link', { name: 'Inbox' })).toBeInTheDocument();
+    await user.click(toggle);
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    expect(chevron).toHaveClass('-rotate-90');
+    // inert: the items leave the a11y tree.
+    expect(document.getElementById(toggle.getAttribute('aria-controls')!)).toHaveAttribute('inert');
+    await user.click(toggle);
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  });
+
+  it('Footer renders its items and pins them to the bottom', () => {
+    render(
+      <Sidebar.Root>
+        <Sidebar.Group label="Main">
+          <Sidebar.Item href="#">Home</Sidebar.Item>
+        </Sidebar.Group>
+        <Sidebar.Footer data-testid="footer">
+          <Sidebar.Item href="#">Trash</Sidebar.Item>
+          <Sidebar.Item href="#">Settings</Sidebar.Item>
+        </Sidebar.Footer>
+      </Sidebar.Root>,
+    );
+    const footer = screen.getByTestId('footer');
+    expect(footer).toContainElement(screen.getByRole('link', { name: 'Trash' }));
+    expect(footer).toContainElement(screen.getByRole('link', { name: 'Settings' }));
+    expect(footer).toHaveClass('mt-auto', 'flex-col', 'px-3');
+    // No gap between the groups: the root carries no gap.
+    expect(screen.getByRole('navigation').className).not.toMatch(/\bgap-/);
+  });
+
+  it('collapsed rail: 72px, items are 40px icon buttons with an accessible name and a tooltip', async () => {
+    render(
+      <Sidebar.Root collapsed>
+        <Sidebar.Footer>
+          <Sidebar.Item href="#" icon={<svg />}>Trash</Sidebar.Item>
+        </Sidebar.Footer>
+      </Sidebar.Root>,
+    );
+    expect(screen.getByRole('navigation')).toHaveClass('w-[4.5rem]');
+    const trash = screen.getByRole('link', { name: 'Trash' });
+    expect(trash).toHaveClass('group-data-[collapsed=true]/sidebar:size-10', 'group-data-[collapsed=true]/sidebar:justify-center');
+    await waitFor(() => expect(screen.getByRole('link', { name: 'Trash' })).not.toHaveAttribute('title'));
+    act(() => screen.getByRole('link', { name: 'Trash' }).focus());
+    expect(await screen.findByRole('tooltip')).toHaveTextContent('Trash');
+  });
+
+  it('the new look has no axe violations', async () => {
+    const { container } = render(
+      <Sidebar.Root>
+        <Sidebar.Top>
+          <button type="button">Create</button>
+        </Sidebar.Top>
+        <Sidebar.Search />
+        <Sidebar.Group label="Workspace" collapsible>
+          <Sidebar.Item href="#" active icon={<svg />}>Inbox</Sidebar.Item>
+          <Sidebar.Item href="#" level="sub">Unread</Sidebar.Item>
+        </Sidebar.Group>
+        <Sidebar.Footer>
+          <Sidebar.Item href="#">Trash</Sidebar.Item>
+        </Sidebar.Footer>
+      </Sidebar.Root>,
+    );
+    const { violations } = await axe.run(container, { rules: { 'color-contrast': { enabled: false }, region: { enabled: false } } });
+    expect(violations).toEqual([]);
   });
 });

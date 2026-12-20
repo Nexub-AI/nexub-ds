@@ -20,7 +20,8 @@ export const cardVariants = cva(
       variant: {
         // The card lift: light a faint shadow, dark a 1px top highlight (13.1).
         flat: 'shadow-[var(--elevation-card)]',
-        surface: 'bg-[var(--card-bg,var(--color-surface-elevated))] shadow-elevation-1',
+        // 13.2 (calm): a --color-card panel, 20px corners, the 1px --color-card-edge border, no shadow.
+        surface: 'rounded-[var(--card-radius,1.25rem)]',
         // Lift on hover (spring, elevation 1 → 2), sink on press, state layer
         // tint; see .nx-lift in themes/base.css.
         interactive:

@@ -1,6 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import * as React from 'react';
 import { PageHeader } from './PageHeader.js';
+import { Button } from '../Button/Button.js';
+import { Input } from '../Input/Input.js';
+import { FilterChip } from '../FilterChip/FilterChip.js';
 
 const meta: Meta<typeof PageHeader> = {
   title: 'Components/PageHeader',
@@ -41,6 +44,24 @@ export const WithBreadcrumb: Story = {
       <button type="button" style={{ padding: '0.5rem 1rem', borderRadius: '0.375rem' }}>
         Save
       </button>
+    ),
+  },
+};
+
+/** 13.2: `toolbar` is a row under the description (12px gaps, wraps) for search, filters and sort.
+ *  Actions sit on the title row, centred on it. */
+export const WithToolbar: Story = {
+  args: {
+    title: 'Orders',
+    description: 'Every order from the last 30 days.',
+    actions: <Button>New order</Button>,
+    toolbar: (
+      <>
+        <Input aria-label="Search orders" placeholder="Search orders" className="w-64" />
+        <FilterChip selected>Paid</FilterChip>
+        <FilterChip>Pending</FilterChip>
+        <FilterChip>Refunded</FilterChip>
+      </>
     ),
   },
 };

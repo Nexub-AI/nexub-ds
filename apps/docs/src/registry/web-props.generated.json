@@ -429,6 +429,23 @@
         }
       ]
     },
+    "AppShellContent": {
+      "file": "components/AppShell/AppShell.tsx",
+      "props": [
+        {
+          "name": "header",
+          "type": "React.ReactNode",
+          "required": false,
+          "description": "The page header, usually a `PageHeader`. Rendered first."
+        },
+        {
+          "name": "toolbar",
+          "type": "React.ReactNode",
+          "required": false,
+          "description": "A row under the header for search, filter chips, sort or a view switch. Wraps."
+        }
+      ]
+    },
     "AppShellNavTrigger": {
       "file": "components/AppShell/AppShellNav.tsx",
       "props": [
@@ -467,7 +484,8 @@
           "name": "size",
           "type": "'sm' | 'md' | 'xs' | 'lg' | 'xl'",
           "required": false,
-          "description": ""
+          "default": "'md'",
+          "description": "`xs` 24px, `sm` 32px, `md` 36px, `lg` 40px, `xl` 48px. Always round."
         },
         {
           "name": "tooltip",
@@ -479,7 +497,8 @@
           "name": "variant",
           "type": "'solid' | 'subtle' | 'ghost' | 'outline'",
           "required": false,
-          "description": ""
+          "default": "'ghost'",
+          "description": "`ghost` (no fill until hover), `solid`, `outline`, `subtle` (a quiet surface-container fill)."
         }
       ]
     },
@@ -727,6 +746,13 @@
           "type": "'online' | 'away' | 'busy' | 'offline'",
           "required": false,
           "description": "Presence dot, added to the accessible name (\"Ada Lovelace, Away\"). Replaces `badge` when both are set."
+        },
+        {
+          "name": "tone",
+          "type": "'neutral' | 'person'",
+          "required": false,
+          "default": "'person'",
+          "description": "13.2: colour of the initials. `neutral`: `--color-on-surface-variant` on `--color-surface-container-high`, bold, for dense lists and tables where person colours are noise. Wins over `person` and `category`. Images are not affected."
         }
       ]
     },
@@ -780,7 +806,8 @@
           "name": "dot",
           "type": "boolean",
           "required": false,
-          "description": "A status dot. Before the label when there is one; on its own (no children or count) it is just the dot: give it an `aria-label`, or it's decorative."
+          "default": "false",
+          "description": "A status dot. Before the label when there is one (13.2: a 6px circle in the label colour, aria-hidden); on its own (no children or count) it is just the dot in the tone's colour: give it an `aria-label`, or it's decorative."
         },
         {
           "name": "leadingIcon",
@@ -814,7 +841,7 @@
           "type": "'solid' | 'outline' | 'soft'",
           "required": false,
           "default": "'solid'",
-          "description": ""
+          "description": "`soft`: text on the status tint (neutral, info, success, warning, danger) or the product container."
         }
       ]
     },
@@ -1069,7 +1096,7 @@
           "type": "'sm' | 'md' | 'xs' | 'lg' | 'xl'",
           "required": false,
           "default": "'md'",
-          "description": ""
+          "description": "`xs` 24px, `sm` 32px, `md` 36px, `lg` 40px (primary actions such as Create), `xl` 48px."
         },
         {
           "name": "status",
@@ -1101,7 +1128,7 @@
           "type": "'glass' | 'text' | 'filled' | 'tonal' | 'outlined' | 'hero' | 'subtle' | 'destructive' | 'accent' | 'link'",
           "required": false,
           "default": "'filled'",
-          "description": "Visual style."
+          "description": "Visual style. `tonal` is a quiet surface-container fill, `text` has no fill until hover."
         }
       ]
     },
@@ -5223,14 +5250,14 @@
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": ""
+          "description": "Selected: primary-container fill, semibold."
         },
         {
           "name": "size",
           "type": "'sm' | 'md' | 'lg'",
           "required": false,
           "default": "'md'",
-          "description": "`sm` 24px, `md` 32px (default), `lg` 40px."
+          "description": "`sm` 24px, `md` 32px, `lg` 40px."
         }
       ]
     },
@@ -5632,9 +5659,10 @@
         },
         {
           "name": "size",
-          "type": "'display' | 'h2' | 'h3' | 'h1' | 'h4' | 'h5' | 'h6'",
+          "type": "'display' | 'page' | 'h2' | 'h3' | 'h1' | 'h4' | 'h5' | 'h6' | 'section'",
           "required": false,
-          "description": ""
+          "default": "the size of `level` (h1 … h6)",
+          "description": "Visual size, independent of `level`. 13.2: `page` = 24/32 at 650, -0.015em (the page title); `section` = 15/22 at 650, -0.005em (a section or card title)."
         },
         {
           "name": "tone",
@@ -5778,7 +5806,7 @@
           "type": "'sm' | 'md' | 'xs' | 'lg' | 'xl'",
           "required": false,
           "default": "'md'",
-          "description": ""
+          "description": "`xs` 24px, `sm` 32px, `md` 36px, `lg` 40px, `xl` 48px. Always round."
         },
         {
           "name": "tooltip",
@@ -5791,7 +5819,7 @@
           "type": "'solid' | 'subtle' | 'ghost' | 'outline'",
           "required": false,
           "default": "'ghost'",
-          "description": ""
+          "description": "`ghost` (no fill until hover), `solid`, `outline`, `subtle` (a quiet surface-container fill)."
         }
       ]
     },
@@ -7858,6 +7886,12 @@
           "description": ""
         },
         {
+          "name": "toolbar",
+          "type": "React.ReactNode",
+          "required": false,
+          "description": "13.2: a row under the description for search, filter chips, sort or a view switch. One row, 12px gaps, wraps on narrow screens."
+        },
+        {
           "name": "wash",
           "type": "boolean",
           "required": false,
@@ -8868,6 +8902,13 @@
           "description": "13.1: a number after the label, e.g. how many rows the segment holds. Tabular and muted."
         },
         {
+          "name": "icon",
+          "type": "React.ReactNode",
+          "required": false,
+          "default": "undefined",
+          "description": "13.2: an icon before the label. With no children the item is icon-only (a square-ish 32px pill at `md`); give it an `aria-label`."
+        },
+        {
           "name": "tone",
           "type": "'default' | 'attention'",
           "required": false,
@@ -9105,7 +9146,7 @@
           "type": "'sub' | 'top'",
           "required": false,
           "default": "'top'",
-          "description": "13.1: `sub` is a second-level item under a top item: indented, smaller, and active as a primary-container tint (a top item is active as a card)."
+          "description": "13.1: `sub` is a second-level item under a top item: 32px, 13px, indented so its text lines up with the top item's label. Hidden in the icon rail."
         }
       ]
     },
@@ -9131,6 +9172,34 @@
           "description": "Icon rail. Controlled: when passed it always wins over `collapseBelow`."
         }
       ]
+    },
+    "SidebarSearch": {
+      "file": "components/Sidebar/Sidebar.tsx",
+      "props": [
+        {
+          "name": "shortcut",
+          "type": "React.ReactNode",
+          "required": false,
+          "default": "'⌘K'",
+          "description": "13.2: the shortcut hint at the inline end, shown as a `<kbd>`. `null` hides it. Display only: wire the key itself up in the app (e.g. to open a CommandPalette)."
+        },
+        {
+          "name": "slotClassName",
+          "type": "string",
+          "required": false,
+          "description": "Class names for the outer slot (the spacing around the field)."
+        },
+        {
+          "name": "wrapperClassName",
+          "type": "string",
+          "required": false,
+          "description": "Class names for the field box around the input."
+        }
+      ]
+    },
+    "SidebarTop": {
+      "file": "components/Sidebar/Sidebar.tsx",
+      "props": []
     },
     "Skeleton": {
       "file": "components/Skeleton/Skeleton.tsx",
@@ -9681,7 +9750,8 @@
           "name": "size",
           "type": "'sm' | 'md' | 'xs' | 'lg' | 'xl'",
           "required": false,
-          "description": ""
+          "default": "'md'",
+          "description": "`xs` 24px, `sm` 32px, `md` 36px, `lg` 40px (primary actions such as Create), `xl` 48px."
         },
         {
           "name": "status",
@@ -9707,7 +9777,7 @@
           "type": "'glass' | 'text' | 'filled' | 'tonal' | 'outlined' | 'hero' | 'subtle' | 'destructive' | 'accent' | 'link'",
           "required": false,
           "default": "'filled'",
-          "description": "Visual style."
+          "description": "Visual style. `tonal` is a quiet surface-container fill, `text` has no fill until hover."
         }
       ]
     },
@@ -10056,6 +10126,13 @@
       "file": "components/Table/Table.tsx",
       "props": [
         {
+          "name": "bleed",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "13.2: edge to edge. The first and last columns get 32px of outer padding (header, body and footer), so the table can sit flush in a card or panel whose content is padded 32px."
+        },
+        {
           "name": "density",
           "type": "'comfortable' | 'compact'",
           "required": false,
@@ -10108,6 +10185,22 @@
       "inherited": [
         "asChild",
         "loop"
+      ]
+    },
+    "TabsTrigger": {
+      "file": "components/Tabs/Tabs.tsx",
+      "props": [
+        {
+          "name": "count",
+          "type": "React.ReactNode",
+          "required": false,
+          "default": "undefined",
+          "description": "13.2: a number after the label (\"Board 6\"), 12px and muted. Read as part of the tab's name."
+        }
+      ],
+      "inherited": [
+        "asChild",
+        "value"
       ]
     },
     "Text": {

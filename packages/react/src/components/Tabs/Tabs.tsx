@@ -18,10 +18,17 @@ Root.displayName = 'Tabs.Root';
 const VariantContext = React.createContext<'line' | 'pill'>('line');
 const SizeContext = React.createContext<Size>('md');
 
+// Pill triggers sit on the shared control scale.
 const triggerSize: Record<Size, string> = {
   sm: 'h-control-sm px-3 text-label-md',
   md: 'h-control-md px-4 text-label-lg',
   lg: 'h-control-lg px-5 text-label-lg',
+};
+// 13.2 (Calm polish): line triggers are taller and tighter; md is 44px with 10px sides.
+const lineTriggerSize: Record<Size, string> = {
+  sm: 'h-control-sm px-2 text-label-md',
+  md: 'h-11 px-2.5 text-label-lg',
+  lg: 'h-control-lg px-3 text-label-lg',
 };
 
 export interface TabsListProps extends RadixTabs.TabsListProps {
@@ -51,7 +58,13 @@ const List = React.forwardRef<HTMLDivElement, TabsListProps>(
             'data-[orientation=vertical]:overflow-x-visible data-[orientation=vertical]:overflow-y-auto',
             pill
               ? 'w-fit max-w-full rounded-[var(--shape-pill,var(--shape-control))] bg-[var(--color-surface-container-high)] p-0.5'
-              : 'border-b border-[var(--color-outline-variant)] data-[orientation=vertical]:border-b-0 data-[orientation=vertical]:border-e',
+              : cn(
+                  // 13.2: the 1px rule is an inset shadow, so the active underline (in the list's
+                  // padding box, which overflow clips to) paints over it. Forced colours drop
+                  // shadows, so there it is a real border again.
+                  'shadow-[inset_0_-1px_0_var(--color-outline-variant)] forced-colors:border-b',
+                  'data-[orientation=vertical]:shadow-none data-[orientation=vertical]:forced-colors:border-b-0 data-[orientation=vertical]:border-e data-[orientation=vertical]:border-[var(--color-outline-variant)]',
+                ),
             className,
           )}
           {...props}
@@ -69,11 +82,11 @@ const List = React.forwardRef<HTMLDivElement, TabsListProps>(
               )}
             />
           ) : (
-            /* The indicator: a 3px primary bar that slides under (or beside) the active tab. */
+            /* The indicator: a 2px on-surface bar that slides under (or beside) the active tab, over the rule. */
             <span
               aria-hidden="true"
               className={cn(
-                'pointer-events-none absolute bottom-0 left-0 h-[0.1875rem] rounded-t-full bg-[var(--tabs-indicator,var(--color-primary))]',
+                'pointer-events-none absolute bottom-0 left-0 h-0.5 bg-[var(--tabs-indicator,var(--color-on-surface))]',
                 'w-[var(--nx-ind-w,0px)] translate-x-[var(--nx-ind-x,0px)] opacity-[var(--nx-ind-o,0)]',
                 'group-data-[orientation=vertical]/tabs:top-0 group-data-[orientation=vertical]/tabs:bottom-auto group-data-[orientation=vertical]/tabs:left-auto group-data-[orientation=vertical]/tabs:end-0',
                 'group-data-[orientation=vertical]/tabs:h-[var(--nx-ind-h,0px)] group-data-[orientation=vertical]/tabs:w-[0.1875rem] group-data-[orientation=vertical]/tabs:rounded-none group-data-[orientation=vertical]/tabs:rounded-s-full',
@@ -134,30 +147,62 @@ function useOverflow(ref: React.RefObject<HTMLElement | null>) {
   }, [ref]);
 }
 
-const Trigger = React.forwardRef<HTMLButtonElement, RadixTabs.TabsTriggerProps>(
-  ({ className, ...props }, ref) => {
+export interface TabsTriggerProps extends RadixTabs.TabsTriggerProps {
+  /**
+   * 13.2: a number after the label ("Board 6"), 12px and muted. Read as part of the tab's name.
+   * @default undefined
+   */
+  count?: React.ReactNode;
+}
+
+const Trigger = React.forwardRef<HTMLButtonElement, TabsTriggerProps>(
+  ({ className, count, children, asChild, ...props }, ref) => {
     const pill = React.useContext(VariantContext) === 'pill';
     const size = React.useContext(SizeContext);
+    const hasCount = count != null && count !== false && !asChild;
+    // Line tabs go 650 when active; a plain-text label reserves its bold width (an invisible
+    // bold copy in ::after) so the row does not shift.
+    const label =
+      !pill && !asChild && typeof children === 'string' ? (
+        <span
+          data-nx-label={children}
+          className="inline-flex flex-col after:invisible after:h-0 after:overflow-hidden after:font-[650] after:content-[attr(data-nx-label)] after:select-none"
+        >
+          {children}
+        </span>
+      ) : (
+        children
+      );
     return (
       <RadixTabs.Trigger
         ref={ref}
         className={cn(
           // State layer for hover/press; focus = the global ring.
           'nx-state-layer relative inline-flex items-center justify-center gap-1.5 whitespace-nowrap select-none',
-          triggerSize[size],
+          pill ? triggerSize[size] : lineTriggerSize[size],
           'group-data-[orientation=vertical]/tabs:justify-start',
           'text-[var(--tabs-fg,var(--color-on-surface-variant))] transition-colors duration-effects-fast ease-effects-fast',
           pill
             ? 'z-10 rounded-[var(--shape-pill,var(--shape-control))] hover:text-[var(--color-on-surface)] data-[state=active]:text-[var(--color-on-surface)]'
             : cn(
-                'rounded-t-[var(--shape-field)] data-[state=active]:text-[var(--tabs-active-fg,var(--color-primary-text))]',
+                'rounded-t-[var(--shape-field)] font-medium data-[state=active]:font-[650] data-[state=active]:text-[var(--tabs-active-fg,var(--color-on-surface))]',
                 'group-data-[orientation=vertical]/tabs:rounded-none group-data-[orientation=vertical]/tabs:rounded-s-[var(--shape-field)]',
               ),
           'disabled:pointer-events-none disabled:text-[var(--color-text-disabled)]',
           className,
         )}
+        asChild={asChild}
         {...props}
-      />
+      >
+        {label}
+        {/* A space for the accessible name ("Board 6"); flex layout drops it visually. */}
+        {hasCount && ' '}
+        {hasCount && (
+          <span data-nx="tab-count" className="text-label-sm font-medium tabular-nums text-[var(--color-on-surface-muted)]">
+            {count}
+          </span>
+        )}
+      </RadixTabs.Trigger>
     );
   },
 );

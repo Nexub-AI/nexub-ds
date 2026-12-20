@@ -4,29 +4,32 @@ import * as React from 'react';
 import { Slot } from '@radix-ui/react-slot';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '../../utils/cn.js';
-import { disabledContainer, disabledText, pressable } from '../../utils/control.js';
+import { disabledContainer, disabledText } from '../../utils/control.js';
 import { spinnerVariants } from '../Spinner/Spinner.js';
 // Loaded only when a `tooltip` is used, so plain IconButtons (most of them, e.g.
 // inside Input) don't pull Radix Tooltip into the bundle.
 const LazyTooltip = React.lazy(() => import('../Tooltip/Tooltip.js').then((m) => ({ default: m.Tooltip })));
 
 export const iconButtonVariants = cva(
-  [pressable, 'relative inline-flex items-center justify-center flex-shrink-0'],
+  // `pressable` (state layer + press spring), always round (13.2).
+  ['nx-state-layer nx-press select-none rounded-full', 'relative inline-flex items-center justify-center flex-shrink-0'],
   {
     variants: {
       variant: {
-        ghost: `bg-transparent text-[var(--color-on-surface-variant)] ${disabledText}`,
+        // 13.2: ghost and subtle match Button's text and tonal (hover fills, state layer kept).
+        ghost: `bg-transparent hover:bg-[var(--color-surface-container)] text-[var(--color-on-surface-variant)] ${disabledText}`,
         solid: `bg-[var(--color-primary)] text-[var(--color-on-primary)] ${disabledContainer}`,
         outline: `bg-transparent border border-[var(--color-outline-variant)] text-[var(--color-on-surface-variant)] ${disabledContainer}`,
-        subtle: `bg-[var(--color-surface-container-high)] text-[var(--color-on-surface)] ${disabledContainer}`,
+        subtle: `bg-[var(--color-surface-container)] hover:bg-[var(--color-surface-container-high)] text-[var(--color-on-surface)] ${disabledContainer}`,
       },
-      // Square on the control ladder; the capsule shape makes it a circle.
+      // Square, round. 13.2: md 36px (a step under the 40px control, so it
+      // tracks density), lg 40px, xl 48px, matching Button.
       size: {
         xs: 'h-control-xs w-control-xs text-label-sm',
         sm: 'h-control-sm w-control-sm text-label-md',
-        md: 'h-control-md w-control-md text-label-lg',
-        lg: 'h-control-lg w-control-lg text-title-md',
-        xl: 'h-control-xl w-control-xl text-title-md',
+        md: 'h-[calc(var(--size-control-md)-0.25rem)] w-[calc(var(--size-control-md)-0.25rem)] text-label-lg',
+        lg: 'h-control-md w-control-md text-label-lg',
+        xl: 'h-control-lg w-control-lg text-title-md',
       },
     },
     defaultVariants: {
@@ -40,6 +43,10 @@ export interface IconButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement>,
     VariantProps<typeof iconButtonVariants> {
   label: string;
+  /** `ghost` (no fill until hover), `solid`, `outline`, `subtle` (a quiet surface-container fill). @default 'ghost' */
+  variant?: VariantProps<typeof iconButtonVariants>['variant'];
+  /** `xs` 24px, `sm` 32px, `md` 36px, `lg` 40px, `xl` 48px. Always round. @default 'md' */
+  size?: VariantProps<typeof iconButtonVariants>['size'];
   asChild?: boolean;
   /** Spinner replaces the icon (size kept); clicks are blocked, focus stays. */
   loading?: boolean;
