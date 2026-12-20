@@ -6,15 +6,18 @@ import type { ToneValue } from '../Button/Button.js';
 
 export const badgeVariants = cva(
   [
-    'inline-flex max-w-full items-center gap-1 rounded-[var(--badge-radius,var(--shape-control))] whitespace-nowrap select-none',
+    // 13.2: a pill (--badge-radius still overrides), 6px between dot/icon and label.
+    'inline-flex max-w-full items-center gap-1.5 rounded-[var(--badge-radius,9999px)] whitespace-nowrap select-none',
   ],
   {
     variants: {
       size: {
-        sm: 'h-[var(--badge-h-sm,1.25rem)] px-2 text-label-sm',
+        // 13.2: the status pill, 24px, 12px semibold.
+        sm: 'h-[var(--badge-h-sm,1.5rem)] px-[0.5625rem] text-label-sm font-semibold',
         md: 'h-[var(--badge-h-md,1.5rem)] px-2.5 text-label-md',
         lg: 'h-[var(--badge-h-lg,1.75rem)] px-3 text-label-lg',
       },
+      /** `soft`: text on the status tint (neutral, info, success, warning, danger) or the product container. */
       variant: {
         solid: '',
         soft: '',
@@ -102,6 +105,8 @@ const categoryClasses = {
   outline: 'border-[color-mix(in_srgb,var(--nx-cat)_50%,transparent)] text-[var(--nx-cat)]',
 } as const;
 const dotSizes = { sm: 'size-1.5', md: 'size-2', lg: 'size-2.5' } as const;
+// 13.2: the dot before a label is 6px in the label colour (currentColor) at every size.
+const inlineDot = 'size-1.5 shrink-0 rounded-full bg-current';
 
 export interface BadgeProps
   extends React.HTMLAttributes<HTMLSpanElement>,
@@ -112,8 +117,10 @@ export interface BadgeProps
   category?: CategoryColor;
   leadingIcon?: React.ReactNode;
   /**
-   * A status dot. Before the label when there is one; on its own (no children
-   * or count) it is just the dot: give it an `aria-label`, or it's decorative.
+   * A status dot. Before the label when there is one (13.2: a 6px circle in the
+   * label colour, aria-hidden); on its own (no children or count) it is just the
+   * dot in the tone's colour: give it an `aria-label`, or it's decorative.
+   * @default false
    */
   dot?: boolean;
   /** A number to show. Above `max` it reads "99+"; screen readers get the full number. */
@@ -151,10 +158,7 @@ export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
         {...props}
       >
         {dot && (
-          <span
-            aria-hidden="true"
-            className={cn('shrink-0 rounded-full', dotSize, resolvedVariant === 'solid' ? 'bg-current' : dotClasses[tone])}
-          />
+          <span aria-hidden="true" data-badge-dot="" className={inlineDot} />
         )}
         {leadingIcon && (
           <span className="shrink-0 inline-flex items-center">{leadingIcon}</span>

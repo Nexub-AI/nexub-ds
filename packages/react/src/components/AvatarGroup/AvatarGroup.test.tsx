@@ -60,4 +60,16 @@ describe('AvatarGroup', () => {
     );
     expect(ref.current).toBeInstanceOf(HTMLDivElement);
   });
+
+  it('13.2: draws a 2px --color-card ring around each avatar and the overflow count', () => {
+    const { container } = render(
+      <AvatarGroup max={1}>
+        <Avatar name="Ada Lovelace" />
+        <Avatar name="Grace Hopper" />
+      </AvatarGroup>,
+    );
+    const rings = container.querySelectorAll('[role="group"] > span');
+    expect(rings).toHaveLength(2);
+    rings.forEach((r) => expect(r).toHaveClass('ring-2', 'ring-[var(--color-card)]', 'rounded-full'));
+  });
 });

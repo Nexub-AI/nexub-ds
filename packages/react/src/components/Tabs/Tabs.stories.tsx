@@ -150,3 +150,23 @@ export const ConsistentControls: Story = {
     </div>
   ),
 };
+
+/** 13.2: `count` after the label, 12px and muted ("Board 6"). */
+export const WithCounts: Story = {
+  render: () => (
+    <div style={{ width: '480px', maxWidth: '100%' }}>
+      <Tabs.Root defaultValue="board">
+        <Tabs.List aria-label="Work">
+          <Tabs.Trigger value="board" count={6}>Board</Tabs.Trigger>
+          <Tabs.Trigger value="backlog" count={24}>Backlog</Tabs.Trigger>
+          <Tabs.Trigger value="done" count={128}>Done</Tabs.Trigger>
+          <Tabs.Trigger value="settings">Settings</Tabs.Trigger>
+        </Tabs.List>
+        <Tabs.Content value="board">Board view</Tabs.Content>
+        <Tabs.Content value="backlog">Backlog view</Tabs.Content>
+        <Tabs.Content value="done">Done view</Tabs.Content>
+        <Tabs.Content value="settings">Settings view</Tabs.Content>
+      </Tabs.Root>
+    </div>
+  ),
+};

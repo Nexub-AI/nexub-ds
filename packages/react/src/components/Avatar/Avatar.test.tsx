@@ -176,4 +176,27 @@ describe('Avatar 13.0', () => {
     rerender(<Avatar name="Ada" size="xl" />);
     expect(screen.getByRole('img')).toHaveClass('h-[3.625rem]');
   });
+
+  it('13.2: tone="neutral" puts bold initials in on-surface-variant on surface-container-high', () => {
+    render(<Avatar name="Ada Lovelace" tone="neutral" />);
+    const el = screen.getByRole('img');
+    expect(el).toHaveAttribute('data-tone', 'neutral');
+    expect(el).toHaveClass('bg-[var(--color-surface-container-high)]', 'text-[var(--color-on-surface-variant)]', 'font-bold');
+    expect(el).not.toHaveClass('font-medium');
+  });
+
+  it('13.2: tone="neutral" wins over person and category', () => {
+    render(<Avatar name="Ada Lovelace" person="ada@example.com" category="auto" tone="neutral" />);
+    const el = screen.getByRole('img');
+    expect(el).not.toHaveAttribute('data-person');
+    expect(el).not.toHaveAttribute('data-category');
+    expect(el.className).not.toContain('person-');
+  });
+
+  it('13.2: person colours stay the default', () => {
+    render(<Avatar name="Ada Lovelace" person="ada@example.com" />);
+    const el = screen.getByRole('img');
+    expect(el).toHaveAttribute('data-person');
+    expect(el).not.toHaveAttribute('data-tone');
+  });
 });

@@ -91,3 +91,32 @@ export const TonalTones: Story = {
     </div>
   ),
 };
+
+/** 13.2 calm: pill buttons. `lg` (40px) for the primary action, `md` (36px) for the rest; tonal and text are quiet. */
+export const CalmVariants: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: 16 }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center' }}>
+        <Button size="lg">Create</Button>
+        <Button>Save</Button>
+        <Button variant="tonal">Export</Button>
+        <Button variant="outlined">Share</Button>
+        <Button variant="text">Cancel</Button>
+      </div>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center' }}>
+        {(['filled', 'tonal', 'text'] as const).map((v) => (
+          <Button key={v} variant={v} leadingIcon={<span aria-hidden="true">+</span>}>
+            New {v}
+          </Button>
+        ))}
+      </div>
+      <div data-density="compact" style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center' }}>
+        {sizes.map((s) => (
+          <Button key={s} size={s} variant="tonal">
+            Compact {s}
+          </Button>
+        ))}
+      </div>
+    </div>
+  ),
+};

@@ -192,3 +192,57 @@ describe('Button tonal tones (10.3)', () => {
     expect(screen.getByRole('button').className).toContain('bg-[var(--color-success)]');
   });
 });
+
+describe('Button 13.2 calm', () => {
+  it('is a pill at every variant, with a 6px icon gap', () => {
+    for (const variant of ['filled', 'tonal', 'outlined', 'text', 'glass'] as const) {
+      const { unmount } = render(<Button variant={variant}>Go</Button>);
+      expect(screen.getByRole('button')).toHaveClass('rounded-full', 'gap-1.5');
+      expect(screen.getByRole('button').className).not.toContain('rounded-shape-control');
+      unmount();
+    }
+  });
+
+  it('md is 36px, 0 14px, 13.5px semibold; lg is the 40px control', () => {
+    const { rerender } = render(<Button>Go</Button>);
+    expect(screen.getByRole('button')).toHaveClass(
+      'h-[calc(var(--size-control-md)-0.25rem)]',
+      'px-3.5',
+      'text-[0.84375rem]',
+      'font-semibold',
+    );
+    rerender(<Button size="lg">Go</Button>);
+    expect(screen.getByRole('button')).toHaveClass('h-control-md', 'px-4', 'text-label-lg', 'font-semibold');
+    rerender(<Button size="sm">Go</Button>);
+    expect(screen.getByRole('button')).toHaveClass('h-control-sm', 'px-3', 'text-label-md');
+  });
+
+  it('tonal is surface-container on on-surface, hovering to surface-container-high (override vars first)', () => {
+    render(<Button variant="tonal">Go</Button>);
+    expect(screen.getByRole('button')).toHaveClass(
+      'bg-[var(--button-tonal-bg,var(--color-surface-container))]',
+      'text-[var(--button-tonal-fg,var(--color-on-surface))]',
+      'hover:bg-[var(--button-tonal-hover-bg,var(--button-tonal-bg,var(--color-surface-container-high)))]',
+    );
+  });
+
+  it('text has no fill, on-surface-variant, and a surface-container hover fill', () => {
+    render(<Button variant="text">Go</Button>);
+    expect(screen.getByRole('button')).toHaveClass(
+      'bg-transparent',
+      'text-[var(--button-text-fg,var(--color-on-surface-variant))]',
+      'hover:bg-[var(--button-text-hover-bg,var(--color-surface-container))]',
+    );
+  });
+
+  it('a tone wins over the tonal/text hover fill', () => {
+    const { rerender } = render(<Button variant="tonal" tone="danger">Delete</Button>);
+    let cls = screen.getByRole('button').className;
+    expect(cls).toContain('hover:bg-[var(--color-error-container)]');
+    expect(cls).not.toContain('--button-tonal-hover-bg');
+    rerender(<Button variant="text" tone="info">Info</Button>);
+    cls = screen.getByRole('button').className;
+    expect(cls).toContain('hover:bg-[var(--color-info)]');
+    expect(cls).not.toContain('--button-text-hover-bg');
+  });
+});

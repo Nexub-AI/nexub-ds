@@ -13,10 +13,13 @@ export interface PageHeaderProps extends Omit<React.HTMLAttributes<HTMLDivElemen
   /** 10.3: sit the header on a padded, rounded panel. Under `data-expression="vivid"` the panel
    *  carries a soft wash of the accent; otherwise it is a plain tonal surface. One per page. */
   wash?: boolean;
+  /** 13.2: a row under the description for search, filter chips, sort or a view switch.
+   *  One row, 12px gaps, wraps on narrow screens. */
+  toolbar?: React.ReactNode;
 }
 
 export const PageHeader = React.forwardRef<HTMLDivElement, PageHeaderProps>(
-  ({ className, title, description, actions, breadcrumb, eyebrow, level = 1, wash = false, ...props }, ref) => {
+  ({ className, title, description, actions, breadcrumb, eyebrow, toolbar, level = 1, wash = false, ...props }, ref) => {
     const Heading = `h${level}` as const;
     return (
       <div
@@ -33,17 +36,20 @@ export const PageHeader = React.forwardRef<HTMLDivElement, PageHeaderProps>(
         {...props}
       >
         {breadcrumb && <div>{breadcrumb}</div>}
-        <div className="flex flex-col gap-2 @xl:flex-row @xl:items-start @xl:justify-between">
-          <div className="min-w-0 flex-1">
-            {eyebrow && <div className="mb-2 flex flex-wrap items-center gap-2">{eyebrow}</div>}
-            <Heading className="text-headline-sm leading-8 ![font-weight:var(--page-title-weight,600)] ![letter-spacing:var(--page-title-tracking,-0.025em)] text-[var(--color-on-surface)] truncate">
+        <div className="flex flex-col gap-2">
+          {eyebrow && <div className="flex flex-wrap items-center gap-2">{eyebrow}</div>}
+          {/* 13.2: actions sit on the title row, centred on it; the description goes below. */}
+          <div data-nx="page-header-title-row" className="flex flex-col gap-2 @xl:flex-row @xl:items-center @xl:justify-between">
+            {/* 13.2 (calm): 24/32 at 650, -0.015em. The vivid layer still sets its own weight and tracking. */}
+            <Heading className="min-w-0 flex-1 text-[1.5rem] leading-8 ![font-weight:var(--page-title-weight,650)] ![letter-spacing:var(--page-title-tracking,-0.015em)] text-[var(--color-on-surface)] truncate">
               {title}
             </Heading>
-            {description && (
-              <p className="mt-1 text-body-sm text-[var(--color-on-surface-muted)]">{description}</p>
-            )}
+            {actions && <div className="flex shrink-0 items-center gap-2">{actions}</div>}
           </div>
-          {actions && <div className="flex shrink-0 items-center gap-2">{actions}</div>}
+          {description && (
+            <p className="-mt-1 text-body-sm text-[var(--color-on-surface-variant)]">{description}</p>
+          )}
+          {toolbar && <div data-nx="page-header-toolbar" className="mt-2 flex flex-wrap items-center gap-3">{toolbar}</div>}
         </div>
       </div>
     );
