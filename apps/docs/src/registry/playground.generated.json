@@ -402,6 +402,15 @@
     "controls": [
       {
         "kind": "select",
+        "name": "tone",
+        "options": [
+          "neutral",
+          "person"
+        ],
+        "default": "person"
+      },
+      {
+        "kind": "select",
         "name": "size",
         "options": [
           "sm",
@@ -482,6 +491,14 @@
       {
         "prop": "size",
         "value": "xl"
+      },
+      {
+        "prop": "tone",
+        "value": "neutral"
+      },
+      {
+        "prop": "tone",
+        "value": "person"
       }
     ]
   },
@@ -544,7 +561,8 @@
       },
       {
         "kind": "switch",
-        "name": "dot"
+        "name": "dot",
+        "default": false
       },
       {
         "kind": "number",
@@ -3692,12 +3710,14 @@
         "name": "size",
         "options": [
           "display",
+          "page",
           "h2",
           "h3",
           "h1",
           "h4",
           "h5",
-          "h6"
+          "h6",
+          "section"
         ]
       },
       {
@@ -3741,6 +3761,10 @@
       },
       {
         "prop": "size",
+        "value": "page"
+      },
+      {
+        "prop": "size",
         "value": "h2"
       },
       {
@@ -3762,6 +3786,10 @@
       {
         "prop": "size",
         "value": "h6"
+      },
+      {
+        "prop": "size",
+        "value": "section"
       },
       {
         "prop": "tone",
@@ -7103,7 +7131,8 @@
           "xs",
           "lg",
           "xl"
-        ]
+        ],
+        "default": "md"
       },
       {
         "kind": "select",
@@ -7529,6 +7558,11 @@
           "comfortable",
           "compact"
         ]
+      },
+      {
+        "kind": "switch",
+        "name": "bleed",
+        "default": false
       },
       {
         "kind": "switch",

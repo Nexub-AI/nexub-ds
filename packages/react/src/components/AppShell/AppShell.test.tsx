@@ -120,3 +120,69 @@ describe('AppShell', () => {
     });
   });
 });
+
+describe('AppShell.Content (13.2 page panel)', () => {
+  it('is a card panel: card bg, card-edge border, 20px radius, 32px sides, 28px top', () => {
+    render(<AppShell.Content data-testid="panel">Body</AppShell.Content>);
+    const panel = screen.getByTestId('panel');
+    expect(panel).toHaveAttribute('data-nx', 'app-shell-content');
+    expect(panel).toHaveClass(
+      'bg-[var(--color-card)]',
+      'border',
+      'border-[color:var(--color-card-edge)]',
+      'rounded-[1.25rem]',
+      'px-8',
+      'pt-7',
+      'pb-8',
+      'max-sm:px-4',
+      'min-h-0',
+      'flex-1',
+      'overflow-y-auto',
+    );
+    expect(panel.className).not.toMatch(/shadow/);
+  });
+
+  it('renders header, then toolbar (a wrapping 12px-gap row), then children', () => {
+    render(
+      <AppShell.Content header={<h1>Orders</h1>} toolbar={<input aria-label="Search" />}>
+        <p>Rows</p>
+      </AppShell.Content>,
+    );
+    const heading = screen.getByRole('heading', { name: 'Orders' });
+    const search = screen.getByRole('textbox', { name: 'Search' });
+    const rows = screen.getByText('Rows');
+    expect(search.parentElement).toHaveClass('flex', 'flex-wrap', 'gap-3');
+    expect(heading.compareDocumentPosition(search) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(search.compareDocumentPosition(rows) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it('omits the toolbar row without the prop', () => {
+    render(<AppShell.Content data-testid="panel"><p>Rows</p></AppShell.Content>);
+    expect(screen.getByTestId('panel').children).toHaveLength(1);
+  });
+
+  it('Bleed marks a full-width section; the panel cancels its side padding for it', () => {
+    render(
+      <AppShell.Content data-testid="panel">
+        <AppShell.Bleed data-testid="bleed">Table</AppShell.Bleed>
+      </AppShell.Content>,
+    );
+    expect(screen.getByTestId('bleed')).toHaveAttribute('data-bleed');
+    expect(screen.getByTestId('panel')).toHaveClass('[&>[data-bleed]]:-mx-8', 'max-sm:[&>[data-bleed]]:-mx-4');
+  });
+
+  it('Main frames a Content panel by 16px', () => {
+    render(
+      <AppShell.Main>
+        <AppShell.Content>Body</AppShell.Content>
+      </AppShell.Main>,
+    );
+    expect(screen.getByRole('main')).toHaveClass('has-[>[data-nx=app-shell-content]]:p-4');
+  });
+
+  it('is also exported as AppShellContent and AppShellBleed', async () => {
+    const mod = await import('./index.js');
+    expect(mod.AppShellContent).toBe(AppShell.Content);
+    expect(mod.AppShellBleed).toBe(AppShell.Bleed);
+  });
+});

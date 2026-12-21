@@ -15,6 +15,10 @@ export const headingVariants = cva('', {
       h4: 'text-headline-sm font-semibold tracking-normal leading-snug',
       h5: 'text-title-lg font-semibold tracking-normal leading-snug',
       h6: 'text-body-md font-semibold leading-normal',
+      // 13.2 (calm): weight 650 without a token change. `page` is the page title (24/32, as
+      // PageHeader), `section` a section or card title (15/22).
+      page: 'text-[1.5rem] leading-8 font-[650] tracking-[-0.015em]',
+      section: 'text-[0.9375rem] leading-[1.375rem] font-[650] tracking-[-0.005em]',
     },
     weight: {
       regular: 'font-normal',
@@ -26,7 +30,7 @@ export const headingVariants = cva('', {
   },
 });
 
-type HeadingSize = 'display' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
+type HeadingSize = 'display' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'page' | 'section';
 type HeadingWeight = 'regular' | 'medium' | 'semibold' | 'bold' | 'extrabold';
 
 const levelSizeMap: Record<1 | 2 | 3 | 4 | 5 | 6, HeadingSize> = {
@@ -40,6 +44,11 @@ const levelSizeMap: Record<1 | 2 | 3 | 4 | 5 | 6, HeadingSize> = {
 
 export interface HeadingProps extends React.HTMLAttributes<HTMLHeadingElement> {
   level?: 1 | 2 | 3 | 4 | 5 | 6;
+  /**
+   * Visual size, independent of `level`. 13.2: `page` = 24/32 at 650, -0.015em (the page title);
+   * `section` = 15/22 at 650, -0.005em (a section or card title).
+   * @default the size of `level` (h1 … h6)
+   */
   size?: HeadingSize;
   tone?: ToneValue | 'default';
   weight?: HeadingWeight;

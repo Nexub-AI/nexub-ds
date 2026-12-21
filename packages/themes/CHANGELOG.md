@@ -1,5 +1,12 @@
 # @nexub/themes
 
+## 13.1.0
+
+### Patch Changes
+
+- Updated dependencies [4af5b91]
+  - @nexub/tokens@13.1.0
+
 ## 13.0.0
 
 ### Major Changes

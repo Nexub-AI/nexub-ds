@@ -59,3 +59,20 @@ export const StatusTints: Story = {
     </div>
   ),
 };
+
+/** 13.2 calm: `size="sm"` status pills (24px, 12px semibold), soft tones, with and without a `dot`. */
+export const SoftStatus: Story = {
+  render: () => (
+    <div className="flex flex-col gap-3">
+      {[false, true].map((dot) => (
+        <div key={String(dot)} className="flex flex-wrap items-center gap-2">
+          <Badge size="sm" variant="soft" tone="success" dot={dot}>Paid</Badge>
+          <Badge size="sm" variant="soft" tone="warning" dot={dot}>Pending</Badge>
+          <Badge size="sm" variant="soft" tone="info" dot={dot}>New</Badge>
+          <Badge size="sm" variant="soft" tone="danger" dot={dot}>Failed</Badge>
+          <Badge size="sm" variant="soft" tone="neutral" dot={dot}>Draft</Badge>
+        </div>
+      ))}
+    </div>
+  ),
+};

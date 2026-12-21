@@ -349,7 +349,7 @@ export type { SegmentedControlProps, SegmentedControlItemProps } from './compone
 
 // Components — Disclosure & Layout (Radix)
 export { Tabs } from './components/Tabs/index.js';
-export type { TabsListProps } from './components/Tabs/index.js';
+export type { TabsListProps, TabsTriggerProps } from './components/Tabs/index.js';
 export { Accordion } from './components/Accordion/index.js';
 export { Collapsible } from './components/Collapsible/index.js';
 export type { CollapsibleTriggerProps } from './components/Collapsible/index.js';
@@ -368,9 +368,9 @@ export type { ToastItem, ToasterProps, ToasterPosition, UndoableToastOptions } f
 export { TopNav } from './components/TopNav/index.js';
 export type { TopNavItemProps, TopNavRootProps } from './components/TopNav/index.js';
 export { Sidebar } from './components/Sidebar/index.js';
-export type { SidebarRootProps, SidebarHeaderProps, SidebarGroupProps, SidebarItemProps } from './components/Sidebar/index.js';
-export { AppShell } from './components/AppShell/index.js';
-export type { AppShellRootProps, AppShellSidebarProps, AppShellNavTriggerProps } from './components/AppShell/index.js';
+export type { SidebarRootProps, SidebarHeaderProps, SidebarGroupProps, SidebarItemProps, SidebarTopProps, SidebarSearchProps } from './components/Sidebar/index.js';
+export { AppShell, AppShellContent, AppShellBleed } from './components/AppShell/index.js';
+export type { AppShellRootProps, AppShellSidebarProps, AppShellNavTriggerProps, AppShellContentProps } from './components/AppShell/index.js';
 export { PageHeader } from './components/PageHeader/index.js';
 export type { PageHeaderProps } from './components/PageHeader/index.js';
 export { Breadcrumb } from './components/Breadcrumb/index.js';

@@ -226,9 +226,61 @@ describe('Table.Root 10.7: stickyHeader, density, striped', () => {
   it('density scopes the table variables; striped tints even body rows below hover and selected', () => {
     render(<Table.Root density="compact" striped>{rows}</Table.Root>);
     const table = screen.getByRole('table');
-    expect(table.className).toContain('[--table-head-h:2rem] [--table-cell-p:0.5rem]');
+    expect(table.className).toContain('[--table-cell-p:0.5rem] [--table-cell-py:0.5rem] [--table-cell-px:0.5rem]');
     expect(table).toHaveAttribute('data-striped');
     // :where() keeps the stripe weaker than Row's hover and selected classes.
     expect(table.className).toContain('[&_:where(tbody>tr:nth-child(even))]:bg-');
+  });
+});
+
+describe('Table 13.2: calm defaults and bleed', () => {
+  const rows = (
+    <>
+      <Table.Header>
+        <Table.Row>
+          <Table.Head>Name</Table.Head>
+          <Table.Head>Role</Table.Head>
+        </Table.Row>
+      </Table.Header>
+      <Table.Body>
+        <Table.Row>
+          <Table.Cell>Alice</Table.Cell>
+          <Table.Cell>Admin</Table.Cell>
+        </Table.Row>
+      </Table.Body>
+    </>
+  );
+
+  it('cells are 10px by 12px, headers 12px/600 muted with 6px vertical padding, body rows hover', () => {
+    render(<Table.Root>{rows}</Table.Root>);
+    expect(screen.getByRole('cell', { name: 'Alice' })).toHaveClass(
+      'py-[var(--table-cell-py,var(--table-cell-p,0.625rem))]',
+      'px-[var(--table-cell-px,var(--table-cell-p,0.75rem))]',
+    );
+    expect(screen.getByRole('columnheader', { name: 'Name' })).toHaveClass(
+      'py-1.5',
+      'text-label-sm',
+      'font-semibold',
+      'text-[var(--table-head-fg,var(--color-on-surface-muted))]',
+    );
+    expect(screen.getByRole('cell', { name: 'Alice' }).parentElement).toHaveClass(
+      'hover:bg-[var(--row-hover,var(--color-surface-container-low))]',
+    );
+    expect(screen.getByRole('table').querySelector('thead')).toHaveClass('[&_tr:hover]:bg-transparent');
+  });
+
+  it('bleed pads the first and last cell of every row by 32px', () => {
+    const { rerender } = render(<Table.Root>{rows}</Table.Root>);
+    const table = screen.getByRole('table');
+    expect(table).not.toHaveAttribute('data-bleed');
+    expect(table.className).not.toContain('ps-8');
+    rerender(<Table.Root bleed>{rows}</Table.Root>);
+    expect(table).toHaveAttribute('data-bleed');
+    expect(table).toHaveClass('[&_tr>:first-child]:ps-8', '[&_tr>:last-child]:pe-8');
+    // The selectors land on the first and last cell of header and body rows.
+    for (const tr of table.querySelectorAll('tr')) {
+      expect(tr.firstElementChild!.matches('tr>:first-child')).toBe(true);
+      expect(tr.lastElementChild!.matches('tr>:last-child')).toBe(true);
+    }
   });
 });

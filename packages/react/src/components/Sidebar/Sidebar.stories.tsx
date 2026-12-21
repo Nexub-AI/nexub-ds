@@ -3,6 +3,9 @@ import * as React from 'react';
 import { Sidebar } from './Sidebar.js';
 import { Badge } from '../Badge/Badge.js';
 import { Logo } from '../Logo/Logo.js';
+import { Button } from '../Button/Button.js';
+import { IconButton } from '../IconButton/IconButton.js';
+import { Home, Inbox, Plus, Settings, Trash2 } from '@nexub/icons';
 
 const meta: Meta = {
   title: 'Navigation/Sidebar',
@@ -44,7 +47,73 @@ const UsersIcon = () => (
   </svg>
 );
 
+/**
+ * 13.2 Calm polish: a Create action in the top slot, `Sidebar.Search`, a collapsible group with
+ * 36px items (the active one a quiet `selected` fill) and sub-items whose text lines up with
+ * their parent's label, and Trash / Settings pinned to the bottom in the Footer.
+ */
 export const Default: Story = {
+  render: () => (
+    <div style={{ height: '640px', display: 'flex' }}>
+      <Sidebar.Root>
+        <Sidebar.Top>
+          <Button size="lg" leadingIcon={<Plus aria-hidden="true" />}>
+            Create
+          </Button>
+        </Sidebar.Top>
+        <Sidebar.Search />
+        <Sidebar.Group label="Workspace" collapsible>
+          <Sidebar.Item href="#" icon={<Home />}>Home</Sidebar.Item>
+          <Sidebar.Item href="#" active icon={<Inbox />}>Inbox</Sidebar.Item>
+          <Sidebar.Item href="#" level="sub">Unread</Sidebar.Item>
+          <Sidebar.Item href="#" level="sub">Flagged</Sidebar.Item>
+          <Sidebar.Item href="#" icon={<BarChartIcon />}>Analytics</Sidebar.Item>
+        </Sidebar.Group>
+        <Sidebar.Group label="Team" collapsible>
+          <Sidebar.Item href="#" icon={<UsersIcon />}>Members</Sidebar.Item>
+          <Sidebar.Item href="#" icon={<DashboardIcon />}>Projects</Sidebar.Item>
+        </Sidebar.Group>
+        <Sidebar.Footer>
+          <Sidebar.Item href="#" icon={<Trash2 />}>Trash</Sidebar.Item>
+          <Sidebar.Item href="#" icon={<Settings />}>Settings</Sidebar.Item>
+        </Sidebar.Footer>
+      </Sidebar.Root>
+    </div>
+  ),
+};
+
+/**
+ * 13.2: the collapsed icon rail. 72px wide, each item a centred 40px icon button with its label
+ * in a tooltip (hover or focus). Search and group labels hide; sub-items hide.
+ */
+export const CollapsedRail: Story = {
+  render: () => (
+    <div style={{ height: '520px', display: 'flex' }}>
+      <Sidebar.Root collapsed>
+        <Sidebar.Top>
+          <IconButton variant="solid" size="lg" label="Create" tooltip>
+            <Plus aria-hidden="true" />
+          </IconButton>
+        </Sidebar.Top>
+        <Sidebar.Search />
+        <Sidebar.Group label="Workspace" collapsible>
+          <Sidebar.Item href="#" icon={<Home />}>Home</Sidebar.Item>
+          <Sidebar.Item href="#" active icon={<Inbox />}>Inbox</Sidebar.Item>
+          <Sidebar.Item href="#" level="sub">Unread</Sidebar.Item>
+          <Sidebar.Item href="#" icon={<BarChartIcon />}>Analytics</Sidebar.Item>
+          <Sidebar.Item href="#" icon={<UsersIcon />}>Members</Sidebar.Item>
+        </Sidebar.Group>
+        <Sidebar.Footer>
+          <Sidebar.Item href="#" icon={<Trash2 />}>Trash</Sidebar.Item>
+          <Sidebar.Item href="#" icon={<Settings />}>Settings</Sidebar.Item>
+        </Sidebar.Footer>
+      </Sidebar.Root>
+    </div>
+  ),
+};
+
+/** Separated plain (non-collapsible) groups and a version line in the Footer. */
+export const PlainGroups: Story = {
   render: () => (
     <div style={{ height: '480px', display: 'flex' }}>
       <Sidebar.Root>
@@ -69,9 +138,7 @@ export const Default: Story = {
         </Sidebar.Group>
 
         <Sidebar.Footer>
-          <span style={{ fontSize: '12px', color: 'var(--color-on-surface-muted)' }}>
-            Nexub DS v1.0
-          </span>
+          <span className="text-label-sm text-[var(--color-on-surface-muted)]">Nexub DS v1.0</span>
         </Sidebar.Footer>
       </Sidebar.Root>
     </div>
@@ -90,7 +157,7 @@ export const StickyFooter: Story = {
             </Sidebar.Item>
           ))}
         </Sidebar.Group>
-        <Sidebar.Footer className="text-xs text-[var(--color-on-surface-muted)]">v1.2.0 · Updated 21 Oct 2026</Sidebar.Footer>
+        <Sidebar.Footer className="text-label-sm text-[var(--color-on-surface-muted)]">v1.2.0 · Updated 21 Oct 2026</Sidebar.Footer>
       </Sidebar.Root>
     </div>
   ),
@@ -207,7 +274,7 @@ export const CollapsibleGroups: Story = {
   },
 };
 
-/** 13.1: on the ground; the active top item is a card, `level="sub"` items sit under it. */
+/** 13.1: `level="sub"` items sit under a top item; 13.2 lines their text up with its label. */
 export const SubItems: Story = {
   render: () => (
     <div style={{ height: '420px', display: 'flex' }}>
