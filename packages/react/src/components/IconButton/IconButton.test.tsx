@@ -58,3 +58,23 @@ describe('IconButton', () => {
     expect(await screen.findByRole('tooltip')).toHaveTextContent('Delete');
   });
 });
+
+describe('IconButton 13.2 calm', () => {
+  it('is round; md is 36px and sm 32px', () => {
+    const { rerender } = render(<IconButton label="More" />);
+    expect(screen.getByRole('button')).toHaveClass(
+      'rounded-full',
+      'h-[calc(var(--size-control-md)-0.25rem)]',
+      'w-[calc(var(--size-control-md)-0.25rem)]',
+    );
+    rerender(<IconButton label="More" size="sm" />);
+    expect(screen.getByRole('button')).toHaveClass('rounded-full', 'h-control-sm', 'w-control-sm');
+  });
+
+  it('ghost and subtle match Button text and tonal', () => {
+    const { rerender } = render(<IconButton label="More" />);
+    expect(screen.getByRole('button')).toHaveClass('hover:bg-[var(--color-surface-container)]', 'text-[var(--color-on-surface-variant)]');
+    rerender(<IconButton label="More" variant="subtle" />);
+    expect(screen.getByRole('button')).toHaveClass('bg-[var(--color-surface-container)]', 'hover:bg-[var(--color-surface-container-high)]');
+  });
+});

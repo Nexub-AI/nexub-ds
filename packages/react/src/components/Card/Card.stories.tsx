@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import * as React from 'react';
 import { Card, CardLink } from './Card.js';
+import { Heading } from '../Heading/Heading.js';
 
 const GRADIENT = 'linear-gradient(135deg, #6366f1 0%, #ec4899 50%, #f59e0b 100%)';
 
@@ -20,6 +21,23 @@ export const Default: Story = {
     children: 'Card content goes here',
     className: 'p-4',
   },
+};
+
+/** 13.2 calm surface: --color-card, 20px corners, a 1px --color-card-edge border, no shadow.
+ *  The title uses the section style (`Heading size="section"`, 15/22/650). */
+export const Surface: Story = {
+  render: () => (
+    <div className="bg-[var(--color-ground)] p-8">
+      <Card variant="surface" className="p-6" style={{ maxWidth: 360 }}>
+        <Heading level={3} size="section">
+          Billing
+        </Heading>
+        <p className="mt-1 text-body-sm text-[var(--color-on-surface-variant)]">
+          Your plan renews on 1 February.
+        </p>
+      </Card>
+    </div>
+  ),
 };
 
 export const Glass: Story = {

@@ -110,6 +110,13 @@ export interface AvatarProps
    * Any CSS colour. @default 'var(--color-surface-container-low)'
    */
   ringColor?: string;
+  /**
+   * 13.2: colour of the initials. `neutral`: `--color-on-surface-variant` on
+   * `--color-surface-container-high`, bold, for dense lists and tables where person colours are noise.
+   * Wins over `person` and `category`. Images are not affected.
+   * @default 'person'
+   */
+  tone?: 'person' | 'neutral';
 }
 
 export const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>(
@@ -127,6 +134,7 @@ export const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>(
       person,
       ring = 'none',
       ringColor,
+      tone = 'person',
       ...props
     },
     forwardedRef,
@@ -156,8 +164,9 @@ export const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>(
       },
       [],
     );
-    const hue = person !== undefined ? personHue(person) : undefined;
-    const category = hue ? undefined : categoryProp === 'auto' ? autoCategory(name) : categoryProp;
+    const neutral = tone === 'neutral';
+    const hue = !neutral && person !== undefined ? personHue(person) : undefined;
+    const category = neutral || hue ? undefined : categoryProp === 'auto' ? autoCategory(name) : categoryProp;
     const messages = useNexubMessages();
     const statusLabel = status ? messages.presence[status] : undefined;
     const label = [name, statusLabel].filter(Boolean).join(', ') || undefined;
@@ -181,11 +190,13 @@ export const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>(
         data-category={category}
         data-person={hue}
         data-ring={ring === 'none' ? undefined : ring}
+        data-tone={neutral ? 'neutral' : undefined}
         className={cn(
           avatarVariants({ size }),
           category && 'bg-[var(--nx-cat-container)] text-[var(--nx-on-cat-container)]',
           hue && PERSON[hue],
           ring !== 'none' && STORY_RING[ring],
+          neutral && 'bg-[var(--color-surface-container-high)] text-[var(--color-on-surface-variant)] font-bold',
           className,
         )}
         aria-label={label}

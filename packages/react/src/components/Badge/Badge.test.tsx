@@ -85,3 +85,32 @@ describe('Badge category (10.3)', () => {
     }
   });
 });
+
+describe('Badge 13.2 calm', () => {
+  it('sm is a 24px pill, 12px semibold, 9px padding', () => {
+    render(<Badge size="sm">Paid</Badge>);
+    expect(screen.getByText('Paid').parentElement).toHaveClass(
+      'h-[var(--badge-h-sm,1.5rem)]',
+      'px-[0.5625rem]',
+      'text-label-sm',
+      'font-semibold',
+      'rounded-[var(--badge-radius,9999px)]',
+      'gap-1.5',
+    );
+  });
+
+  it('dot with a label is a 6px aria-hidden circle in currentColor, before the label', () => {
+    render(<Badge dot variant="soft" tone="success" size="sm">Paid</Badge>);
+    const badge = screen.getByText('Paid').parentElement!;
+    const dot = badge.firstElementChild!;
+    expect(dot).toHaveAttribute('aria-hidden', 'true');
+    expect(dot).toHaveClass('size-1.5', 'rounded-full', 'bg-current');
+  });
+
+  it('variant="soft" applies the tone pair; neutral too', () => {
+    const { rerender } = render(<Badge variant="soft" tone="warning">Pending</Badge>);
+    expect(screen.getByText('Pending').parentElement).toHaveClass('bg-[var(--color-warning-tint)]');
+    rerender(<Badge variant="soft" tone="neutral">Pending</Badge>);
+    expect(screen.getByText('Pending').parentElement).toHaveClass('bg-[var(--color-neutral-tint)]');
+  });
+});

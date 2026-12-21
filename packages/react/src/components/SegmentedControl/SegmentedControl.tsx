@@ -16,13 +16,30 @@ export interface SegmentedControlItemProps extends RadixToggleGroup.ToggleGroupI
   count?: number;
   /** 13.1: `attention` shows `count` as a CountBadge (e.g. items that need action). At 0 it hides. @default 'default' */
   tone?: 'default' | 'attention';
+  /**
+   * 13.2: an icon before the label. With no children the item is icon-only (a square-ish
+   * 32px pill at `md`); give it an `aria-label`.
+   * @default undefined
+   */
+  icon?: React.ReactNode;
 }
 
-// The track is a control-ladder height; items fill it inside a 2px inset.
-const sizeMap = {
-  sm: 'h-control-sm text-label-md',
-  md: 'h-control-md text-label-lg',
-  lg: 'h-control-lg text-label-lg',
+// 13.2 (Calm polish): a pill track with a 3px inset and 2px gaps; the items set the height
+// (28px at md, so the track is 34px).
+const trackSize = {
+  sm: 'text-label-md',
+  md: 'text-label-lg',
+  lg: 'text-label-lg',
+};
+const itemSize = {
+  sm: 'h-6 px-2.5',
+  md: 'h-7 px-3',
+  lg: 'h-8 px-4',
+};
+const iconOnlySize = {
+  sm: 'h-6 w-7',
+  md: 'h-7 w-8',
+  lg: 'h-8 w-9',
 };
 
 const SegmentedControlContext = React.createContext<{ size: Size }>({ size: 'md' });
@@ -37,8 +54,8 @@ const Root = React.forwardRef<HTMLDivElement, SegmentedControlProps>(
           ref={useMergedRefs(ref, forwardedRef)}
           type="single"
           className={cn(
-            'relative inline-flex items-stretch rounded-[var(--shape-pill,var(--shape-control))] bg-[var(--color-surface-container-high)] p-0.5',
-            sizeMap[size],
+            'relative inline-flex items-center gap-0.5 rounded-full bg-[var(--color-surface-container)] p-[0.1875rem]',
+            trackSize[size],
             className,
           )}
           {...props}
@@ -47,8 +64,8 @@ const Root = React.forwardRef<HTMLDivElement, SegmentedControlProps>(
           <span
             aria-hidden="true"
             className={cn(
-              'pointer-events-none absolute inset-y-0.5 left-0 rounded-[var(--shape-pill,var(--shape-control))]',
-              'bg-[var(--color-surface-container-lowest)] shadow-elevation-1',
+              'pointer-events-none absolute inset-y-[0.1875rem] left-0 rounded-full',
+              'bg-[var(--color-card)] shadow-elevation-1',
               'w-[var(--nx-ind-w,0px)] translate-x-[var(--nx-ind-x,0px)] opacity-[var(--nx-ind-o,0)]',
               '[[data-nx-indicator=ready]>&]:transition-[transform,width] [[data-nx-indicator=ready]>&]:duration-spatial-default [[data-nx-indicator=ready]>&]:ease-spatial-default',
             )}
@@ -62,15 +79,20 @@ const Root = React.forwardRef<HTMLDivElement, SegmentedControlProps>(
 Root.displayName = 'SegmentedControl.Root';
 
 const Item = React.forwardRef<HTMLButtonElement, SegmentedControlItemProps>(
-  ({ className, count, tone = 'default', children, ...props }, ref) => {
+  ({ className, count, tone = 'default', icon, children, ...props }, ref) => {
     const { size } = React.useContext(SegmentedControlContext);
+    const iconOnly = icon != null && (children == null || children === false) && count == null;
+    if (typeof process !== 'undefined' && process.env.NODE_ENV !== 'production' && iconOnly && !props['aria-label'] && !props['aria-labelledby']) {
+      console.warn('SegmentedControl.Item: an icon-only item needs an aria-label.');
+    }
     return (
       <RadixToggleGroup.Item
         ref={ref}
         className={cn(
           // gap: an icon next to the label needs no className.
-          'relative z-10 inline-flex items-center justify-center gap-1.5 rounded-[var(--shape-pill,var(--shape-control))] select-none',
-          size === 'sm' ? 'px-3' : size === 'lg' ? 'px-5' : 'px-4',
+          // nx-hit: a 44px hit area on coarse pointers (the item is 28px tall at md).
+          'nx-hit relative z-10 inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full select-none',
+          iconOnly ? iconOnlySize[size] : itemSize[size],
           'text-[var(--color-on-surface-variant)] transition-colors duration-effects-fast ease-effects-fast',
           'hover:text-[var(--color-on-surface)] data-[state=on]:text-[var(--color-on-surface)]',
           'disabled:pointer-events-none disabled:text-[var(--color-text-disabled)]',
@@ -78,6 +100,11 @@ const Item = React.forwardRef<HTMLButtonElement, SegmentedControlItemProps>(
         )}
         {...props}
       >
+        {icon != null && (
+          <span aria-hidden="true" className="inline-flex shrink-0">
+            {icon}
+          </span>
+        )}
         {children}
         {/* A space for the accessible name ("Open 12"); flex layout drops it visually. */}
         {count != null && ' '}

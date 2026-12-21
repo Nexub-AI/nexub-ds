@@ -47,9 +47,9 @@ describe('FilterChip 10.4 consistent controls', () => {
   it('sizes: md is the default, sm and lg change the height', () => {
     const { rerender } = render(<FilterChip count={3}>Category</FilterChip>);
     const shell = () => screen.getByRole('button', { name: /category/i }).parentElement;
-    expect(shell()).toHaveClass('h-8', 'px-3', 'text-label-lg');
+    expect(shell()).toHaveClass('h-8', 'px-3', 'text-label-md');
     rerender(<FilterChip count={3} size="sm">Category</FilterChip>);
-    expect(shell()).toHaveClass('h-6', 'px-2', 'text-label-md');
+    expect(shell()).toHaveClass('h-6', 'px-2', 'text-label-sm');
     rerender(<FilterChip count={3} size="lg">Category</FilterChip>);
     expect(shell()).toHaveClass('h-10', 'px-4', 'text-label-lg');
     expect(screen.getByText('3')).toHaveClass('tabular-nums');
@@ -63,5 +63,22 @@ describe('FilterChip 13.0', () => {
     expect(shell()).toHaveClass('bg-[var(--color-primary-container)]', 'text-[var(--color-on-primary-container)]', 'border-transparent');
     rerender(<FilterChip>Open</FilterChip>);
     expect(shell()).toHaveClass('border', 'border-[var(--color-outline-variant)]');
+  });
+});
+
+describe('FilterChip 13.2 calm', () => {
+  it('unselected is an outlined pill with no fill; selected is filled and semibold with a transparent border', () => {
+    const { rerender } = render(<FilterChip>Open</FilterChip>);
+    const shell = () => screen.getByRole('button').parentElement!;
+    expect(shell()).toHaveClass('rounded-full', 'bg-transparent', 'text-[var(--color-on-surface-variant)]', 'font-medium');
+    rerender(<FilterChip selected>Open</FilterChip>);
+    expect(shell()).toHaveClass('border', 'border-transparent', 'font-semibold');
+  });
+
+  it('the toggle fills the chip so the whole 32px chip is the hit target', () => {
+    const { rerender } = render(<FilterChip>Open</FilterChip>);
+    expect(screen.getByRole('button')).toHaveClass('self-stretch', '-ms-3', 'ps-3', '-me-3', 'pe-3');
+    rerender(<FilterChip onRemove={() => {}}>Open</FilterChip>);
+    expect(screen.getByRole('button', { name: 'Open' })).not.toHaveClass('-me-3');
   });
 });

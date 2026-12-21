@@ -20,6 +20,10 @@ export const avatarGroupVariants = cva('flex items-center', {
   },
 });
 
+// 13.2: a 2px ring in --color-card around each avatar (was --color-surface), so overlaps read on cards
+// and the AppShell.Content page panel.
+const AVATAR_RING = 'ring-2 ring-[var(--color-card)] rounded-full inline-flex';
+
 export interface AvatarGroupProps
   extends React.HTMLAttributes<HTMLDivElement>,
     VariantProps<typeof avatarGroupVariants> {
@@ -53,14 +57,14 @@ export const AvatarGroup = React.forwardRef<HTMLDivElement, AvatarGroupProps>(
           return (
             <span
               key={child.key ?? index}
-              className="ring-2 ring-[var(--color-surface)] rounded-full inline-flex"
+              className={AVATAR_RING}
             >
               {childWithSize}
             </span>
           );
         })}
         {overflowCount > 0 && (
-          <span className="ring-2 ring-[var(--color-surface)] rounded-full inline-flex">
+          <span className={AVATAR_RING}>
             <span
               className={cn(avatarVariants({ size }), 'font-medium tabular-nums')}
               role="img"

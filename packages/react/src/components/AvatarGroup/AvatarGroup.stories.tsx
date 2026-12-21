@@ -28,3 +28,23 @@ export const Default: Story = {
     spacing: 'md',
   },
 };
+
+/** 13.2: each avatar gets a 2px --color-card ring, so the overlaps read on a card or the page panel. */
+export const OnCard: Story = {
+  render: () => (
+    <div className="flex flex-col gap-4 rounded-[1.25rem] border border-[color:var(--color-card-edge)] bg-[var(--color-card)] p-6">
+      <AvatarGroup max={4}>
+        <Avatar name="Alice Smith" person="alice" />
+        <Avatar name="Bob Jones" person="bob" />
+        <Avatar name="Carol White" person="carol" />
+        <Avatar name="Dave Brown" person="dave" />
+        <Avatar name="Eve Davis" person="eve" />
+      </AvatarGroup>
+      <AvatarGroup size="sm">
+        <Avatar name="Alice Smith" tone="neutral" />
+        <Avatar name="Bob Jones" tone="neutral" />
+        <Avatar name="Carol White" tone="neutral" />
+      </AvatarGroup>
+    </div>
+  ),
+};

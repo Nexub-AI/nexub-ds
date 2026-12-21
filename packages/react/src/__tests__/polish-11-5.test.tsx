@@ -31,7 +31,8 @@ describe('layout polish (11.5)', () => {
   it('PageHeader eyebrow is a row above the title', () => {
     render(<PageHeader title="Invoice 1042" eyebrow={<><span>Overdue</span><span>Sent</span></>} />);
     const heading = screen.getByRole('heading', { name: 'Invoice 1042' });
-    expect(screen.getByText('Overdue').parentElement!.nextElementSibling).toBe(heading);
+    // 13.2: the row above is the title row (title + actions).
+    expect(screen.getByText('Overdue').parentElement!.nextElementSibling).toContainElement(heading);
   });
 
   it('Dialog.Content maxHeight sets the scroll height through CSSOM', () => {

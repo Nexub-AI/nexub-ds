@@ -20,13 +20,24 @@ export interface TableRootProps extends React.HTMLAttributes<HTMLTableElement> {
   density?: 'comfortable' | 'compact';
   /** Tints every other body row. Hover and selected rows still stand out. */
   striped?: boolean;
+  /**
+   * 13.2: edge to edge. The first and last columns get 32px of outer padding (header, body and
+   * footer), so the table can sit flush in a card or panel whose content is padded 32px.
+   * @default false
+   */
+  bleed?: boolean;
 }
 
-// The values the global compact density sets (themes core.css), scoped to one table.
+// 13.2 (Calm polish): cells are 10px tall-side, 12px wide-side (--table-cell-py / -px), and
+// the header is padded 6px top and bottom. The global compact density (themes core.css) sets
+// --table-cell-p, which still wins over the comfortable default for both axes.
 const densities = {
-  comfortable: '[--table-head-h:2.5rem] [--table-cell-p:1rem]',
-  compact: '[--table-head-h:2rem] [--table-cell-p:0.5rem]',
+  comfortable: '[--table-cell-py:0.625rem] [--table-cell-px:0.75rem]',
+  compact: '[--table-cell-p:0.5rem] [--table-cell-py:0.5rem] [--table-cell-px:0.5rem]',
 };
+// Root-level so it reaches every section without the cells knowing their column index;
+// one class + element + pseudo outweighs the cell's own padding class.
+const bleedPadding = '[&_tr>:first-child]:ps-8 [&_tr>:last-child]:pe-8 [&>caption]:px-8';
 // Opaque (rows scroll under it), from the same hook Head reads; the inset line stands in for
 // the row border, which a sticky cell loses under border-collapse.
 const sticky =
@@ -41,7 +52,7 @@ const stripes =
 const CaptionIdContext = React.createContext<string | undefined>(undefined);
 
 const Root = React.forwardRef<HTMLTableElement, TableRootProps>(
-  ({ className, scrollLabel, stickyHeader, maxHeight, density, striped, ...props }, ref) => {
+  ({ className, scrollLabel, stickyHeader, maxHeight, density, striped, bleed, ...props }, ref) => {
     const wrapperRef = React.useRef<HTMLDivElement>(null);
     const tableRef = React.useRef<HTMLTableElement | null>(null);
     const captionId = React.useId();
@@ -109,11 +120,13 @@ const Root = React.forwardRef<HTMLTableElement, TableRootProps>(
             ref={setRefs}
             data-sticky-header={stickyHeader || undefined}
             data-striped={striped || undefined}
+            data-bleed={bleed || undefined}
             className={cn(
               'w-full caption-bottom text-body-sm tabular-nums',
               density && densities[density],
               stickyHeader && sticky,
               striped && stripes,
+              bleed && bleedPadding,
               className,
             )}
             {...props}
@@ -129,7 +142,8 @@ const Header = React.forwardRef<
   HTMLTableSectionElement,
   React.HTMLAttributes<HTMLTableSectionElement>
 >(({ className, ...props }, ref) => (
-  <thead ref={ref} className={cn('[&_tr]:border-b', className)} {...props} />
+  // Hover is for body rows only.
+  <thead ref={ref} className={cn('[&_tr]:border-b [&_tr:hover]:bg-transparent', className)} {...props} />
 ));
 Header.displayName = 'Table.Header';
 
@@ -204,7 +218,8 @@ const Row = React.forwardRef<HTMLTableRowElement, React.HTMLAttributes<HTMLTable
     <tr
       ref={ref}
       className={cn(
-        'border-b border-[var(--table-border,var(--color-outline-variant))] transition-colors hover:bg-[var(--row-hover,color-mix(in_srgb,var(--color-surface-container-low)_50%,transparent))] data-[state=selected]:bg-[var(--color-surface-container-low)]',
+        // 13.2: hover is surface-container-low, so selected steps up to surface-container.
+        'border-b border-[var(--table-border,var(--color-outline-variant))] transition-colors hover:bg-[var(--row-hover,var(--color-surface-container-low))] data-[state=selected]:bg-[var(--color-surface-container)]',
         className,
       )}
       {...props}
@@ -218,7 +233,7 @@ const Head = React.forwardRef<HTMLTableCellElement, React.ThHTMLAttributes<HTMLT
     <th
       ref={ref}
       className={cn(
-        'h-[var(--table-head-h,2.5rem)] px-[var(--table-cell-p,1rem)] bg-[var(--table-head-bg,transparent)] text-start align-middle font-medium text-[var(--table-head-fg,var(--color-on-surface-muted))] [&:has([role=checkbox])]:pe-0 [&>[role=checkbox]]:translate-y-0-5',
+        'py-1.5 px-[var(--table-cell-px,var(--table-cell-p,0.75rem))] bg-[var(--table-head-bg,transparent)] text-start align-middle text-label-sm font-semibold text-[var(--table-head-fg,var(--color-on-surface-muted))] [&:has([role=checkbox])]:pe-0 [&>[role=checkbox]]:translate-y-0-5',
         className,
       )}
       {...props}
@@ -232,7 +247,7 @@ const Cell = React.forwardRef<HTMLTableCellElement, React.TdHTMLAttributes<HTMLT
     <td
       ref={ref}
       className={cn(
-        'p-[var(--table-cell-p,1rem)] align-middle [&:has([role=checkbox])]:pe-0 [&>[role=checkbox]]:translate-y-0-5',
+        'py-[var(--table-cell-py,var(--table-cell-p,0.625rem))] px-[var(--table-cell-px,var(--table-cell-p,0.75rem))] align-middle [&:has([role=checkbox])]:pe-0 [&>[role=checkbox]]:translate-y-0-5',
         className,
       )}
       {...props}

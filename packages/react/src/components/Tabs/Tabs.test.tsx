@@ -121,24 +121,59 @@ describe('Tabs.Content display', () => {
     expect(scrollBy).toHaveBeenCalledWith(expect.objectContaining({ left: 80, top: 0 }));
   });
 
-  it('size sets the trigger height; md is the default', () => {
+  it('size sets the trigger height; md is the default (13.2: line md is 44px, 10px sides)', () => {
     const { rerender } = render(
       <Tabs.Root defaultValue="a">
         <Tabs.List><Tabs.Trigger value="a">A</Tabs.Trigger></Tabs.List>
       </Tabs.Root>,
     );
-    expect(screen.getByRole('tab')).toHaveClass('h-control-md', 'px-4', 'text-label-lg');
+    expect(screen.getByRole('tab')).toHaveClass('h-11', 'px-2.5', 'text-label-lg');
     rerender(
       <Tabs.Root defaultValue="a">
         <Tabs.List size="sm"><Tabs.Trigger value="a">A</Tabs.Trigger></Tabs.List>
       </Tabs.Root>,
     );
-    expect(screen.getByRole('tab')).toHaveClass('h-control-sm', 'px-3', 'text-label-md');
+    expect(screen.getByRole('tab')).toHaveClass('h-control-sm', 'px-2', 'text-label-md');
     rerender(
       <Tabs.Root defaultValue="a">
         <Tabs.List size="lg"><Tabs.Trigger value="a">A</Tabs.Trigger></Tabs.List>
       </Tabs.Root>,
     );
-    expect(screen.getByRole('tab')).toHaveClass('h-control-lg', 'px-5', 'text-label-lg');
+    expect(screen.getByRole('tab')).toHaveClass('h-control-lg', 'px-3', 'text-label-lg');
+    // Pill triggers keep the control scale.
+    rerender(
+      <Tabs.Root defaultValue="a">
+        <Tabs.List variant="pill"><Tabs.Trigger value="a">A</Tabs.Trigger></Tabs.List>
+      </Tabs.Root>,
+    );
+    expect(screen.getByRole('tab')).toHaveClass('h-control-md', 'px-4', 'text-label-lg');
+  });
+});
+
+describe('Tabs 13.2: calm line variant', () => {
+  it('active line tab is on-surface at 650 over a 2px on-surface underline', () => {
+    render(<TestTabs />);
+    const tab = screen.getByRole('tab', { name: 'Tab One' });
+    expect(tab).toHaveClass('data-[state=active]:font-[650]', 'data-[state=active]:text-[var(--tabs-active-fg,var(--color-on-surface))]');
+    const indicator = screen.getByRole('tablist').querySelector('span[aria-hidden="true"]:last-child');
+    expect(indicator).toHaveClass('h-0.5', 'bg-[var(--tabs-indicator,var(--color-on-surface))]');
+  });
+
+  it('count renders after the label and is part of the name', () => {
+    render(
+      <Tabs.Root defaultValue="board">
+        <Tabs.List>
+          <Tabs.Trigger value="board" count={6}>Board</Tabs.Trigger>
+          <Tabs.Trigger value="list">List</Tabs.Trigger>
+        </Tabs.List>
+      </Tabs.Root>,
+    );
+    const tab = screen.getByRole('tab', { name: 'Board 6' });
+    const count = tab.querySelector('[data-nx="tab-count"]')!;
+    expect(count).toHaveTextContent('6');
+    expect(count).toHaveClass('text-label-sm', 'text-[var(--color-on-surface-muted)]');
+    expect(tab.lastElementChild).toBe(count);
+    expect(tab.textContent!.indexOf('Board')).toBeLessThan(tab.textContent!.indexOf('6'));
+    expect(screen.getByRole('tab', { name: 'List' }).querySelector('[data-nx="tab-count"]')).toBeNull();
   });
 });
