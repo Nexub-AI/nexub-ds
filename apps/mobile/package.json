@@ -14,10 +14,10 @@
     "screenshots": "node scripts/screenshots.mjs"
   },
   "dependencies": {
-    "@expo/metro-runtime": "~58.0.18",
+    "@expo/metro-runtime": "~58.0.19",
     "@nexub/icons": "workspace:*",
     "@nexub/react-native": "workspace:*",
-    "@react-native-community/datetimepicker": "9.3.0",
+    "@react-native-community/datetimepicker": "9.3.1",
     "expo": "~58.1.1",
     "expo-constants": "~58.0.16",
     "expo-font": "~58.0.12",
@@ -30,18 +30,18 @@
     "expo-system-ui": "~58.0.7",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "react-native": "0.88.1",
-    "react-native-gesture-handler": "~3.5.0",
-    "react-native-reanimated": "4.7.2",
+    "react-native": "0.89.0",
+    "react-native-gesture-handler": "~3.5.1",
+    "react-native-reanimated": "4.8.1",
     "react-native-safe-area-context": "~5.11.1",
-    "react-native-screens": "~4.30.0",
-    "react-native-svg": "15.16.1",
+    "react-native-screens": "~4.31.0",
+    "react-native-svg": "15.16.2",
     "react-native-web": "~0.21.4",
-    "react-native-worklets": "0.13.1"
+    "react-native-worklets": "0.14.1"
   },
   "devDependencies": {
     "@types/react": "~19.3.3",
-    "sharp": "^0.35.5",
+    "sharp": "^0.35.6",
     "typescript": "~6.0.3"
   }
 }
