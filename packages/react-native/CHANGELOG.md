@@ -1,5 +1,14 @@
 # @nexub/react-native
 
+## 13.2.0
+
+### Patch Changes
+
+- Updated dependencies [6961429]
+  - @nexub/tokens@13.2.0
+  - @nexub/icons@13.2.0
+  - @nexub/core@13.2.0
+
 ## 13.1.0
 
 ### Patch Changes
