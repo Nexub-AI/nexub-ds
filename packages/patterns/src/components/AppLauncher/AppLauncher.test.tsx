@@ -56,6 +56,22 @@ describe('AppLauncher', () => {
     expect(pay).toHaveFocus();
   });
 
+  it('takes four apps to a row, and a footer the arrow keys leave alone', async () => {
+    render(
+      <AppLauncher
+        apps={[...apps, { id: 'crm', name: 'CRM', href: '/crm' }]}
+        columns={4}
+        footer={<a href="/access">Your access</a>}
+      />,
+    );
+    const user = await open();
+    await user.keyboard('{ArrowDown}');
+    expect(screen.getByRole('link', { name: 'CRM' })).toHaveFocus(); // the second row starts at the fifth app
+    await user.keyboard('{End}');
+    expect(screen.getByRole('link', { name: 'CRM' })).toHaveFocus();
+    expect(screen.getByRole('link', { name: 'Your access' })).toBeInTheDocument();
+  });
+
   it('calls onNavigate instead of following the link, then closes', async () => {
     const onNavigate = vi.fn();
     render(<AppLauncher apps={apps} onNavigate={onNavigate} />);

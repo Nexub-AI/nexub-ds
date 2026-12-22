@@ -29,12 +29,16 @@ export interface AppLauncherProps {
   /** 10.6: on phones the panel opens as a bottom sheet (`true`, or `'auto'` to let the component decide). @default 'auto' (pass `sheet={false}` to keep a popover on small screens) */
   sheet?: boolean | 'auto';
   className?: string;
+  /** Apps to a row. @default 3 */
+  columns?: 3 | 4;
+  /** Shown under the apps, outside their list, e.g. links to the person's access and settings. */
+  footer?: React.ReactNode;
 }
 
-const COLUMNS = 3;
+const GRID = { 3: 'grid-cols-3', 4: 'grid-cols-4' } as const;
 
 /** Apps by group, in order of each group's first app; `firstRow` numbers the grid rows across sections. */
-function groupApps(apps: AppLauncherApp[]) {
+function groupApps(apps: AppLauncherApp[], columns: number) {
   const sections: { group?: string; items: AppLauncherApp[]; firstRow: number }[] = [];
   for (const app of apps) {
     const s = sections.find((x) => x.group === app.group);
@@ -44,7 +48,7 @@ function groupApps(apps: AppLauncherApp[]) {
   let row = 0;
   for (const s of sections) {
     s.firstRow = row;
-    row += Math.ceil(s.items.length / COLUMNS);
+    row += Math.ceil(s.items.length / columns);
   }
   return sections;
 }
@@ -67,11 +71,11 @@ function AppIcon({ app }: { app: AppLauncherApp }) {
 }
 
 export const AppLauncher = React.forwardRef<HTMLButtonElement, AppLauncherProps>(
-  ({ apps, onNavigate, surface = 'solid', label = 'Nexub apps', sheet, className }, ref) => {
+  ({ apps, onNavigate, surface = 'solid', label = 'Nexub apps', sheet, className, columns = 3, footer }, ref) => {
     const [open, setOpen] = React.useState(false);
     const listRef = React.useRef<HTMLDivElement>(null);
     if (apps.length === 0) return null;
-    const sections = groupApps(apps);
+    const sections = groupApps(apps, columns);
 
     // Open on the current app's tile (else the first) so arrow keys work at once.
     const onOpenAutoFocus = (e: Event) => {
@@ -80,7 +84,7 @@ export const AppLauncher = React.forwardRef<HTMLButtonElement, AppLauncherProps>
       (list?.querySelector<HTMLAnchorElement>('a[aria-current]') ?? list?.querySelector('a'))?.focus();
     };
 
-    // Arrow keys move through the 3-column grid, section by section; Home/End jump to the ends.
+    // Arrow keys move through the grid, section by section; Home/End jump to the ends.
     const onKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
       const links = [...e.currentTarget.querySelectorAll<HTMLAnchorElement>('a')];
       const i = links.indexOf(document.activeElement as HTMLAnchorElement);
@@ -130,7 +134,7 @@ export const AppLauncher = React.forwardRef<HTMLButtonElement, AppLauncherProps>
             surface={surface}
             aria-label={label}
             onOpenAutoFocus={onOpenAutoFocus}
-            className="w-80 max-w-[calc(100vw-2rem)] p-2"
+            className={cn('max-w-[calc(100vw-2rem)] p-2', columns === 4 ? 'w-96' : 'w-80')}
           >
             <div ref={listRef} className="flex flex-col gap-2" onKeyDown={onKeyDown}>
               {sections.map(({ group, items, firstRow }) => (
@@ -138,14 +142,14 @@ export const AppLauncher = React.forwardRef<HTMLButtonElement, AppLauncherProps>
                   {group && (
                     <h3 className="px-2 py-1 text-label-sm text-[var(--color-on-surface-variant)]">{group}</h3>
                   )}
-                  <ul className="grid grid-cols-3 gap-1" aria-label={group}>
+                  <ul className={cn('grid gap-1', GRID[columns])} aria-label={group}>
                     {items.map((app, n) => (
                       <li key={app.id} {...accentAttrs(app.accent)}>
                         <a
                           href={safeHref(app.href)}
                           aria-current={app.current ? 'page' : undefined}
-                          data-row={firstRow + Math.floor(n / COLUMNS)}
-                          data-col={n % COLUMNS}
+                          data-row={firstRow + Math.floor(n / columns)}
+                          data-col={n % columns}
                           onClick={(e) => onClick(e, app)}
                           className={cn(
                             'flex flex-col items-center gap-1.5 rounded-[0.5rem] px-1 py-3 text-center text-label-sm font-normal text-[var(--color-on-surface)] transition-colors',
@@ -165,6 +169,9 @@ export const AppLauncher = React.forwardRef<HTMLButtonElement, AppLauncherProps>
                 </div>
               ))}
             </div>
+            {footer && (
+              <div className="mt-2 border-t border-[var(--color-outline-variant)] pt-2">{footer}</div>
+            )}
           </Popover.Content>
         </Popover.Portal>
       </Popover.Root>
