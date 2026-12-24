@@ -121,7 +121,7 @@
     "@babel/core": "7.29.13",
     "@nexub/themes": "workspace:*",
     "@nexub/tokens": "workspace:*",
-    "@playwright/test": "1.65.1",
+    "@playwright/test": "1.66.0",
     "@storybook/react": "10.6.9",
     "@storybook/react-vite": "10.6.9",
     "@tailwindcss/cli": "^4.3.5",
