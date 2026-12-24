@@ -11503,6 +11503,19 @@
           "description": ""
         },
         {
+          "name": "columns",
+          "type": "3 | 4",
+          "required": false,
+          "default": "3",
+          "description": "Apps to a row."
+        },
+        {
+          "name": "footer",
+          "type": "React.ReactNode",
+          "required": false,
+          "description": "Shown under the apps, outside their list, e.g. links to the person's access and settings."
+        },
+        {
           "name": "label",
           "type": "string",
           "required": false,

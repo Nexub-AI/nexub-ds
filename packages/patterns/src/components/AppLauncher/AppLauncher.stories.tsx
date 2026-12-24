@@ -58,5 +58,17 @@ export const ClientSideRouting: Story = {
   },
 };
 
+/** Four to a row, with links under the apps. */
+export const FourColumnsWithFooter: Story = {
+  args: {
+    columns: 4,
+    footer: (
+      <a href="#access" className="block rounded-[0.5rem] px-2 py-1.5 text-body-sm text-[var(--color-on-surface)]">
+        Your access and plans
+      </a>
+    ),
+  },
+};
+
 /** No apps: renders nothing. */
 export const Empty: Story = { args: { apps: [] } };

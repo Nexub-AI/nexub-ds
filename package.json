@@ -68,7 +68,10 @@
       "chromium-bidi>zod": "^4.6.6",
       "cross-spawn@7": "^7.1.1",
       "css-what@<8.1.0": "^8.1.0",
-      "semver@>=7.0.0 <7.8.6": "^7.8.6"
+      "semver@>=7.0.0 <7.8.6": "^7.8.6",
+      "plist@<5.0.1": "^5.0.1",
+      "parse5@>=7.0.0 <8.1.1": "^8.1.1",
+      "domutils@<4.1.0": "^4.1.0"
     },
     "auditConfig": {
       "ignoreGhsas": [
