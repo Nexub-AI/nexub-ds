@@ -1,5 +1,11 @@
 # @nexub/themes
 
+## 13.3.0
+
+### Patch Changes
+
+- @nexub/tokens@13.3.0
+
 ## 13.2.0
 
 ### Patch Changes
