@@ -1,5 +1,11 @@
 # @nexub/patterns
 
+## 13.3.0
+
+### Minor Changes
+
+- 7b1032a: `AppLauncher` takes `columns` (3, the default, or 4) and a `footer` under the apps.
+
 ## 13.2.0
 
 ### Minor Changes
