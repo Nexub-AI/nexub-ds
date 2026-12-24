@@ -1,5 +1,12 @@
 # @nexub/react
 
+## 13.3.0
+
+### Patch Changes
+
+- @nexub/icons@13.3.0
+- @nexub/core@13.3.0
+
 ## 13.2.0
 
 ### Minor Changes
