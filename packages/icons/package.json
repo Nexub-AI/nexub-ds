@@ -53,11 +53,11 @@
     "react-native-svg": ">=15.0.0"
   },
   "dependencies": {
-    "lucide-react": "^1.93.0"
+    "lucide-react": "^1.95.0"
   },
   "devDependencies": {
     "@types/react": "^19.3.4",
-    "lucide-react-native": "1.93.0",
+    "lucide-react-native": "1.95.0",
     "react-native": "0.89.1",
     "react-native-svg": "15.16.2",
     "tsup": "^9.0.0",
