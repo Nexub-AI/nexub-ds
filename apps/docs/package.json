@@ -21,7 +21,7 @@
     "@nexub/react": "workspace:*",
     "@nexub/themes": "workspace:*",
     "@nexub/tokens": "workspace:*",
-    "@xyflow/react": "^12.12.1",
+    "@xyflow/react": "^13.1.0",
     "html-to-image": "^1.11.13",
     "next": "^16.5.2",
     "react": "^19.3.1",
