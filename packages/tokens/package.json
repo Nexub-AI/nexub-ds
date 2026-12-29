@@ -66,7 +66,7 @@
     "test": "node --test scripts/*.test.mjs bin/*.test.mjs"
   },
   "devDependencies": {
-    "style-dictionary": "^5.8.0",
+    "style-dictionary": "^5.8.1",
     "tailwindcss": "^4.3.5",
     "typescript": "~6.0.3"
   },

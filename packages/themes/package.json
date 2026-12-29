@@ -67,7 +67,7 @@
     "@nexub/tokens": "workspace:*"
   },
   "devDependencies": {
-    "@fontsource-variable/plus-jakarta-sans": "^5.3.0",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
     "browserslist": "4.29.6",
     "lightningcss": "1.33.0"
   }
